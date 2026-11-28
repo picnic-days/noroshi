@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:39:17.067033+00:00",
+  "generated_at": "2026-11-28T21:23:16.232074+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -1618,7 +1618,7 @@
       "title": "",
       "description": "Improper input validation in Variations in Google Chrome prior to 158.0.8127.88 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
       "published": "2026-11-24T00:17:30.460",
-      "updated": "2026-11-25T19:24:34.530",
+      "updated": "2026-11-28T20:17:50.157",
       "cvss": 9.6,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
       "severity": "critical",
@@ -1629,15 +1629,16 @@
       "vendor_products": [],
       "references": [
         "https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html",
-        "https://issues.chromium.org/issues/554051967"
+        "https://issues.chromium.org/issues/554051967",
+        "https://lists.debian.org/debian-lts-announce/2026/11/msg00075.html"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.01133,
-      "epss_percentile": 0.66166,
+      "epss": 0.01138,
+      "epss_percentile": 0.66363,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -1660,7 +1661,7 @@
         "tier1_critical": 15,
         "epss": 0.2
       },
-      "ai_analysis": "【状況】Google Chrome の Variations コンポーネントに、入力検証不備の脆弱性（CVE-2026-134401）があります。細工した HTML ページでサンドボックス外のコード実行につながる可能性があります。Chromium の深刻度は Critical、CVSS は 9.6 です。KEV 未掲載、EPSS は 0.011 です。悪用の確認や公開された攻撃コードの情報は見当たりません。\n\n【原因の部品】Chrome 本体（Variations）です。開発元は Google です。Chromium ベースの他ブラウザ（Edge など）や Electron 製アプリへの影響は未確認です。\n\n【影響範囲】Chrome 158.0.8127.88 より前の版が対象です。修正版は次のとおりです（Google 公式ブログ、2026-11-23）。\n- Windows / Mac: 158.0.8127.88/.89\n- Linux: 158.0.8127.88\n- ロールアウトは数日〜数週間かけて行われます。\n- Android / iOS は未確認です。\n- 詳細なバグ情報は制限されている可能性があります。\n\n【対応策】\n1. 最優先でやること\n- 全端末の Chrome を 158.0.8127.88 以降に更新し、再起動してください。\n- 設定の「Chrome について」から更新できます。\n- 管理配布している環境（MDM や GPO）では、この版を配布してください。\n- 更新が反映されない端末は一覧にして追跡してください。\n2. すぐ更新できない場合の回避策\n- 有効な回避策は未確認です。\n- 更新までは、信頼できないサイトの閲覧を控えてください。\n- EDR で、Chrome から cmd や PowerShell などのシェルが起動していないか監視してください。\n\n【各告知の関係】\n- Google Chrome Releases（開発元）: 修正版の告知です。\n- Chromium の課題票 554051967: 同じ件のバグ票です。公開は制限される場合があります。\n- SOC Prime: 第三者による解説記事です。\n- 国内の注意喚起や、組み込み製品の別告知は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01734282054.html\nhttps://socprime.com/blog/cve-2026-134401-critical-google-chrome-flaw-can-enable-code-execution-outside-the-sandbox/"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-113078",
@@ -100229,7 +100230,7 @@
       "title": "OpenAirInterface oai-cn5g-udr Nudr_DR mysql_db.cpp sql injection",
       "description": "A weakness has been identified in OpenAirInterface oai-cn5g-udr up to 2.2.2. This vulnerability affects unknown code of the file src/udr_app/database/mysql_db.cpp of the component Nudr_DR. Executing a manipulation of the argument ueId can lead to sql injection. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure.",
       "published": "2026-11-28T13:15:22.390Z",
-      "updated": "2026-11-28T13:15:22.390Z",
+      "updated": "2026-11-28T14:17:50.407",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P",
       "severity": "medium",
@@ -100257,7 +100258,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -100320,6 +100322,118 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-11-28T13:39:17.067033+00:00",
+      "matched": [
+        "openai-tools"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 43.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "exploit_ref": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138052",
+      "aliases": [],
+      "title": "OpenAirInterface oai-cn5g-amf AMF amf_sbi.cpp discover_smf denial of service",
+      "description": "A vulnerability was detected in OpenAirInterface oai-cn5g-amf up to 2.2.2. Impacted is the function amf_sbi::discover_smf of the file src/amf-app/amf_sbi.cpp of the component AMF. The manipulation results in denial of service. The attack can be executed remotely. The exploit is now public and may be used. The patch is identified as 1eabe18bf0cb5a248e0429f4daac91dee51c8a43. It is best practice to apply a patch to resolve this issue.",
+      "published": "2026-11-28T13:45:16.341Z",
+      "updated": "2026-11-28T14:17:50.800",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P",
+      "severity": "medium",
+      "cpes": [
+        "openairinterface:oai-cn5g-amf"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "OpenAirInterface oai-cn5g-amf"
+      ],
+      "references": [
+        "https://vuldb.com/vuln/444967",
+        "https://vuldb.com/vuln/444967/cti",
+        "https://vuldb.com/cve/CVE-2026-138052",
+        "https://vuldb.com/submit/1068462",
+        "https://github.com/openairinterface/oai-cn5g-amf/issues/40",
+        "https://github.com/openairinterface/oai-cn5g-amf/pull/53",
+        "https://github.com/openairinterface/oai-cn5g-amf/commit/1eabe18bf0cb5a248e0429f4daac91dee51c8a43",
+        "https://github.com/openairinterface/oai-cn5g-amf/"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-28T21:23:16.232074+00:00",
+      "matched": [
+        "openai-tools"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 43.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "exploit_ref": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138051",
+      "aliases": [],
+      "title": "OpenAirInterface oai-cn5g-upf PFCP N4 User ID IE Type 141 3gpp_29.244.hpp load_from heap-based overflow",
+      "description": "A security vulnerability has been detected in OpenAirInterface oai-cn5g-upf up to 2.2.2. This issue affects the function pfcp_user_id_ie::load_from of the file pfcp/3gpp_29.244.hpp of the component PFCP N4 User ID IE Type 141 Parser. The manipulation leads to heap-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure.",
+      "published": "2026-11-28T13:30:19.424Z",
+      "updated": "2026-11-28T14:17:50.603",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P",
+      "severity": "medium",
+      "cpes": [
+        "openairinterface:oai-cn5g-upf"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "OpenAirInterface oai-cn5g-upf"
+      ],
+      "references": [
+        "https://vuldb.com/vuln/444966",
+        "https://vuldb.com/vuln/444966/cti",
+        "https://vuldb.com/cve/CVE-2026-138051",
+        "https://vuldb.com/submit/1068459",
+        "https://github.com/openairinterface/oai-cn5g-upf/issues/36",
+        "https://github.com/openairinterface/oai-cn5g-upf/"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-28T21:23:16.232074+00:00",
       "matched": [
         "openai-tools"
       ],
@@ -139717,6 +139831,88 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-cloudflare-gi1o8ptw764t",
+      "aliases": [],
+      "title": "Cloudflare: Increased HTTP 5xx Errors in Bangkok, Thailand region",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-11-28T14:33:43.305Z",
+      "updated": "2026-11-28T15:07:10.809Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/gi1o8ptw764t"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-11-28T15:07:10.809Z",
+      "first_seen": "2026-11-28T21:23:16.232074+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-m84r-3742-mc89",
+      "aliases": [],
+      "title": "Malware in skilldrop-cli",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,058",
+      "published": "2026-11-28T19:14:24Z",
+      "updated": "2026-11-28T19:14:25Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:skilldrop-cli"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-m84r-3742-mc89"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-11-28T21:23:16.232074+00:00",
+      "matched": [
+        "npm:skilldrop-cli"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-63011",
       "aliases": [],
       "title": "",
@@ -159842,6 +160038,59 @@
         "popularity": 21.0,
         "cvss": 15.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138084",
+      "aliases": [],
+      "title": "DefaultFuction Sales and Inventory Management System Project In PHP emp_edit.php sql injection",
+      "description": "A security flaw has been discovered in DefaultFuction Sales and Inventory Management System Project In PHP 1.0. Impacted is an unknown function of the file /pages/emp_edit.php. Performing a manipulation of the argument ID results in sql injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-28T20:45:16.118Z",
+      "updated": "2026-11-28T21:17:07.107",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P",
+      "severity": "medium",
+      "cpes": [
+        "defaultfuction:sales_and_inventory_management_system_project_in_php"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "DefaultFuction Sales and Inventory Management System Project In PHP"
+      ],
+      "references": [
+        "https://vuldb.com/vuln/445000",
+        "https://vuldb.com/vuln/445000/cti",
+        "https://vuldb.com/cve/CVE-2026-138084",
+        "https://vuldb.com/submit/1071332",
+        "https://github.com/DefaultFuction/Sales-and-Inventory-System/issues/5"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-28T21:23:16.232074+00:00",
+      "matched": [
+        "php"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 36.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 10.6,
+        "exploit_ref": 5
       },
       "ai_analysis": ""
     },
