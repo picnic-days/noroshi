@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:00:08.130416+00:00",
+  "generated_at": "2026-11-29T19:14:29.380493+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -146385,6 +146385,60 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-138275",
+      "aliases": [],
+      "title": "itsourcecode Sales and Inventory Management System Project In PHP emp_searchfrm.php sql injection",
+      "description": "A security vulnerability has been detected in itsourcecode Sales and Inventory Management System Project In PHP 1.0. The impacted element is an unknown function of the file /pages/emp_searchfrm.php. Such manipulation of the argument ID leads to sql injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.",
+      "published": "2026-11-29T13:45:13.528Z",
+      "updated": "2026-11-29T14:17:02.410",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P",
+      "severity": "medium",
+      "cpes": [
+        "itsourcecode:sales_and_inventory_management_system_project_in_php"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "itsourcecode Sales and Inventory Management System Project In PHP"
+      ],
+      "references": [
+        "https://vuldb.com/vuln/445101",
+        "https://vuldb.com/vuln/445101/cti",
+        "https://vuldb.com/cve/CVE-2026-138275",
+        "https://vuldb.com/submit/1071330",
+        "https://github.com/DefaultFuction/Sales-and-Inventory-System/issues/4",
+        "https://itsourcecode.com/"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "php"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 36.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 10.6,
+        "exploit_ref": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-93471",
       "aliases": [],
       "title": "",
@@ -153818,6 +153872,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-138406",
+      "aliases": [],
+      "title": "Another local user's pgenlist.dll runs in the application",
+      "description": "psqlODBC uses pgenlist.dll, which is installed with the driver, for MSDTC enlistment. It loads the DLL the first time an application enlists. On builds made with Visual C++ 14 or later, it loaded the DLL by name, not by its path. Windows then searched the application's directory, the current directory and the directories on PATH, and none of them is where the driver installs pgenlist.dll.\n\nSo another local user who could write to one of those directories could put their own pgenlist.dll there. The next time the application enlisted in MSDTC, that DLL's code ran in the application, under the application's account. On a server, that account can have more privileges than the attacker's own.\n\nAn application that never sets SQL_ATTR_ENLIST_IN_DTC does not load pgenlist.dll and is unaffected. Only the Windows builds of the driver use pgenlist.dll.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+      "published": "2026-11-29T18:01:25.385Z",
+      "updated": "2026-11-29T18:01:25.385Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PostgreSQL psqlODBC",
+        "psqlodbc"
+      ],
+      "references": [
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-xqhj-2prq-g662",
+        "https://odbc.postgresql.org/changelog/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-111770",
       "aliases": [],
       "title": "",
@@ -159903,6 +160004,107 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2025-71475",
+      "aliases": [],
+      "title": "FFmpeg 7.1 before 7.1.2 NULL Pointer Dereference via AAC USAC Decoder Initialization",
+      "description": "FFmpeg 7.1 before 7.1.2 contains a NULL pointer dereference vulnerability in the AAC decoder in libavcodec/aac/aacdec.c when initializing USAC configurations. Attackers can supply a crafted MP4 file with a malformed USAC audio configuration that causes frame_configure_elements() to write to a NULL ac->frame, crashing applications using libavcodec.",
+      "published": "2026-11-29T13:24:30.735Z",
+      "updated": "2026-11-29T14:16:59.363",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://trac.ffmpeg.org/ticket/11639",
+        "https://github.com/FFmpeg/FFmpeg/commit/fcf180d9ea27b7dc29658c9dc3488ae6fac3ebd9",
+        "https://github.com/FFmpeg/FFmpeg/commit/10c774906cdbb1e695f7b17791fae759396f65e9",
+        "https://github.com/FFmpeg/FFmpeg/blob/n7.1.1/libavcodec/aac/aacdec.c#L195",
+        "https://github.com/FFmpeg/FFmpeg/releases/tag/n7.1.2",
+        "https://www.vulncheck.com/advisories/ffmpeg-7.1-before-7.1.2-null-pointer-dereference-via-aac-usac-decoder-initialization"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2025-71476",
+      "aliases": [],
+      "title": "FFmpeg 7.1 before 8.1 NULL Pointer Dereference via HEVC Slice Segment State",
+      "description": "FFmpeg 7.1 before 8.1 contains a NULL pointer dereference vulnerability in decode_slice() in libavcodec/hevc/hevcdec.c that leaves a stale slice_initialized flag after early returns. Attackers can supply a crafted HEVC stream whose dependent slice segment decodes against inconsistent state, crashing hls_prediction_unit() and causing denial of service.",
+      "published": "2026-11-29T13:24:29.630Z",
+      "updated": "2026-11-29T14:16:59.570",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://trac.ffmpeg.org/ticket/11652",
+        "https://github.com/FFmpeg/FFmpeg/commit/76827a6f3bdc908a52b6f534c5b668e8e5f781b9",
+        "https://github.com/FFmpeg/FFmpeg/blob/n8.0.3/libavcodec/hevc/hevcdec.c#L3546-L3551",
+        "https://github.com/FFmpeg/FFmpeg/releases/tag/n8.1",
+        "https://www.vulncheck.com/advisories/ffmpeg-7.1-before-8.1-null-pointer-dereference-via-hevc-slice-segment-state"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-100290",
       "aliases": [],
       "title": "",
@@ -161955,6 +162157,53 @@
         "cvss": 13.6,
         "unauth_network": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138404",
+      "aliases": [],
+      "title": "Another local user can read the driver's log files or make it write into the victim's own files (incomplete fix for CVE-2026-120066)",
+      "description": "With Debug or CommLog on, psqlODBC writes its log files to a shared directory under predictable names. By default that is /tmp on Unix-like systems and C:\\ on Windows, and each file name holds the process ID. The logs hold SQL text, data and connection details.\n\nOn Unix-like systems, the fix for CVE-2026-120066 in 18.00.0006 made the driver refuse a symbolic link at the log path. It used an existing file only if it was a regular file owned by the user running the application. It did not check whether the file had other hard links. So another local user could create a hard link at the log path to a file the victim owns. The link passed every check, and the driver appended its log to the victim's file. A FIFO at the log path is a second case, which CVE-2026-120066 did not cover: opening it blocked the application until another process read from it.\n\nOn Windows, the fix for CVE-2026-120066 did not apply, and the driver opened the log file without any of these checks. A log file created in C:\\ by a service or an elevated process got that directory's permissions, which let other local users read it. In a log directory created under C:\\ with default permissions, they could also modify it. A file that another user had already created at the log path was used as it was. The MSDTC log in C:\\ or C:\\pgdtclog was opened the same way.\n\nDebug and CommLog are off by default, and only an administrator turns them on.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+      "published": "2026-11-29T18:01:24.076Z",
+      "updated": "2026-11-29T18:01:24.076Z",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PostgreSQL psqlODBC",
+        "psqlodbc"
+      ],
+      "references": [
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-g696-gg8r-7j45",
+        "https://odbc.postgresql.org/changelog/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 32.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 12.6
       },
       "ai_analysis": ""
     },
@@ -168763,6 +169012,101 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 10
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138405",
+      "aliases": [],
+      "title": "Debug log records the database password under several spellings of the keyword, and the length of masked passwords",
+      "description": "Before psqlODBC writes a connection string to its debug log, it masks the password. It masked only a keyword written exactly as PWD or Password. A password given under \" PWD\", \"PWD \", \"Passwd\" or \"sslpassword\" went into the log unmasked. The log line for each keyword also showed the value of any keyword the driver does not recognise, so a password under a misspelled keyword was logged as well.\n\nA masked secret was replaced one character at a time, so the log showed the length of the password, and of each secret in pqopt.\n\nCVE-2026-136504 covers two other ways the password reached the log: the setup dialog's Test button and the Unicode connect functions logged the connection string before it was masked. That is fixed in 18.00.0007. The faults described here are in the masking itself, and they remain in 18.00.0007.\n\nThe debug log is off by default, and only an administrator turns it on with the Debug setting. Only someone who later reads the log sees the password, which in practice means a log attached to a bug report or sent to support.\n\nVersions up to and including psqlODBC 18.00.0007 are affected.",
+      "published": "2026-11-29T18:01:24.717Z",
+      "updated": "2026-11-29T18:01:24.717Z",
+      "cvss": 5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PostgreSQL psqlODBC",
+        "psqlodbc"
+      ],
+      "references": [
+        "https://github.com/postgresql-interfaces/psqlodbc/security/advisories/GHSA-vj88-7qrf-48fg",
+        "https://odbc.postgresql.org/changelog/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 30,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 10
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-55m4-88pw-2875",
+      "aliases": [],
+      "title": "Remote DoS in vLLM via speculative-token padding to -1",
+      "description": "## Summary\n\nIn MRV1, structured speculative decoding could pass rejected draft-token padding into the model and crash the shared engine.\n\n## Impact\n\nAn affected request can terminate the engine worker and interrupt service for concurrent and subsequent requests until the worker is restarted.\n\n## Details\n\nThe scheduler pads slots that remain after grammar validation to preserve the scheduled draft layout. MRV1 copies the padded values into its worker input batch, where they can reach the draft and attention paths.\n\n## Root cause\n\nThe scheduler correctly notices that drafted tokens do not satisfy the active\ngrammar, but instead of removing those invalid speculative positions from the\nlater draft-token path, it pads the rejected slots with `-1` and keeps the\noriginal speculative layout alive. The worker-side draft / attention flow then\ncontinues consuming that padded speculative state and eventually crashes on GPU.\n\n## Affected versions\n\nThe report confirmed vLLM `0.17.1`. The verified affected range is `>= 0.17.1, < 0.34.0` when using MRV1. vLLM v0.34.0 removed Model Runner V1 (MRV1), disabling the affected runner.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/63373.",
+      "published": "2026-11-29T12:53:41Z",
+      "updated": "2026-11-29T12:53:42Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-55m4-88pw-2875"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 30.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 15.0,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -179503,6 +179847,54 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-11-29T11:00:08.130416+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 25.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 10.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-f2g9-pmwr-xwc7",
+      "aliases": [],
+      "title": "Validation error path sanitizer regex denial of service",
+      "description": "# Validation error path sanitizer regex denial of service\n\n## Summary\n\nSynchronous file-path redaction in validation-error responses can consume excessive CPU and stall a vLLM API worker.\n\n## Technical Details\n\nThe validation-error handler passes rejected input through `sanitize_message()` before sending the response. The path-redaction regex can backtrack excessively while searching that text. This work runs synchronously on the API worker.\n\n## Impact\n\nDeployments that expose affected validation endpoints can experience degraded availability or denial of service.\n\n## Affected Package/Versions\n\n- Package ecosystem: `pip`\n- Package name: `vllm`\n- Affected versions: `>= 0.26.0, < 0.34.0`\n- Patched version: `0.34.0`\n\n## Advisory History\n\nThe affected sanitizer was introduced in [#46415](https://github.com/vllm-project/vllm/pull/46415). Earlier reports about regular-expression processing in structured-output backends cover a separate validation path.\n\n## References\n\n- [`sanitize_message` at the tested revision](https://github.com/vllm-project/vllm/blob/7e724dca897dda9e3fd05abcfe5b0f6d77c564b1/vllm/entrypoints/serve/utils/api_utils.py#L312-L320)\n- [`validation_exception_handler` at the tested revision](https://github.com/vllm-project/vllm/blob/7e724dca897dda9e3fd05abcfe5b0f6d77c564b1/vllm/entrypoints/serve/utils/server_utils.py#L498-L541)\n- [OpenAI API registration of `validation_exception_handler`](https://github.com/vllm-project/vllm/blob/7e724dca897dda9e3fd05abcfe5b0f6d77c564b1/vllm/entrypoints/openai/api_server.py#L284-L299)\n- [vLLM pull request #46415](https://github.com/vllm-project/vllm/pull/46415)\n- [GHSA-rwxx-mrjm-wc2m / CVE-2026-55574](https://github.com/advisories/GHSA-rwxx-mrjm-wc2m)\n- [vLLM pull request #45118](https://github.com/vllm-project/vllm/pull/45118)\n- [GHSA-48jh-3gj7-fg8v](https://github.com/advisories/GHSA-48jh-3gj7-fg8v)\n- [CWE-1333: Inefficient Regular Expression Complexity](https://cwe.mitre.org/data/definitions/1333.html)\n- [CVSS v3.1 specification](https://www.first.org/cvss/v3.1/specification-document)\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/52120.",
+      "published": "2026-11-29T12:51:51Z",
+      "updated": "2026-11-29T12:51:51Z",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-f2g9-pmwr-xwc7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-29T19:14:29.380493+00:00",
       "matched": [
         "vllm"
       ],
