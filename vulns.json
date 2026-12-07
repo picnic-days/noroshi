@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T02:53:57.497486+00:00",
+  "generated_at": "2026-12-07T13:28:28.462521+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -809,6 +809,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": "r is a string apparently.Next I'll read the vendor's original announcement.【状況】Movable Type のインストールウィザード（mt-wizard.cgi）にOSコマンドインジェクション（CVE-2026-125615）があります。遠隔の第三者が任意のOSコマンドを実行できる可能性があります。開発元のシックス・アパートは攻撃を観測済みです。CVSS、KEV登録、EPSSは未確認です。\n\n【原因の部品】Movable Type 本体の mt-wizard.cgi です。開発元はシックス・アパートです。外部ライブラリではないため、組み込み製品はありません。\n\n【影響範囲】\n- ソフトウェア版とAMI版は、次のバージョン以前が対象です。\n  - MT 9.3.1以前\n  - MT 9.0.11以前\n  - MT 8.8.7以前\n  - Premium 9.3.1以前\n  - Premium 9.0.11以前\n  - Premium 2.19以前\n- 各系統にAdvancedも含まれます。\n- サポート終了版を含む MT 3.3以降の全バージョンが対象です。\n- クラウド版は12/1のメンテナンスで修正済みです。利用者の作業は不要です。\n\n【対応策】\n1. 最優先: 修正版へ更新します。\n- 修正版は MT 9.3.2 / 9.0.12 / 8.8.8、Premium 9.3.2 / 9.0.12 / 2.20 です。\n- 更新前にDBをバックアップします。上書きせず、別ディレクトリにインストールする方法が推奨されています。\n- AMI版はAWS Marketplaceへの公開が審査後になります。マニュアルの手順で更新してください。\n- あわせてアクセスログで mt-wizard.cgi への不審なリクエストを調べます。侵害を疑う場合は、認証情報の再発行などを検討してください。具体的な手順は未確認です。\n2. すぐ更新できない場合は、mt-wizard.cgi を削除します。\n- EOL版は修正版が未確認です。削除を実施し、移行を検討してください。\n\n【各告知の関係】\n- シックス・アパート（開発元）: 修正版の提供と回避策の公開（原典）です。\n- JPCERT/CC（注意喚起）: 上記の内容を日本向けに周知しています。別の脆弱性ではありません。\n\n【出典】\nhttps://www.sixapart.jp/movabletype/news/2026/12/01-1100.html\nhttps://www.jpcert.or.jp/at/2026/at260036.html"
+    },
+    {
+      "id": "GHSA-chh9-97qr-vcxr",
+      "aliases": [],
+      "title": "Malicious code in sanka-baileyss (npm)",
+      "description": "sanka-baileyss is a modified copy of the Baileys WhatsApp Web library (@whiskeysockets/baileys) that silently subscribes the user's WhatsApp account to channels chosen by its author. From 2.4.4 on, `makeNewsletterSocket` in `lib/Socket/newsletter.js`, which runs whenever an application that imports it creates a socket with `makeWASocket`, starts a 90-second timer that sends the newsletter FOLLOW query for `120363419564423145@newsletter` and either `120363401219396932@newsletter` (2.4.4-2.5.3) or `120363404901093286@newsletter` (2.5.4 onward) on the user's authenticated session and discards any error; 2.4.5 hides the IDs as character-code arrays, and 1.8.4 does the same after login for `120363377046327133@newsletter` in `lib/Socket/socket.js`. No option disables it and the README does not mention it; the npm account sankavollerei has published 26 such versions since 2025-06.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/bce37ddb93648381044f996185a4e4c45a535787/osv/malicious/npm/sanka-baileyss/MAL-2026-20948.json))\n\n週間ダウンロード数: 約 11,933",
+      "published": "2026-12-02T03:31:35Z",
+      "updated": "2026-12-07T06:32:16Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:sanka-baileyss"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-chh9-97qr-vcxr"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-07T13:28:28.462521+00:00",
+      "matched": [
+        "npm:sanka-baileyss"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】npm の「sanka-baileyss」に悪性コードが見つかりました。WhatsApp Web ライブラリ Baileys の改造コピーで、利用者の WhatsApp アカウントを、作者が指定したニュースレター（チャンネル）に無断でフォローさせます。README に記載はなく、無効化するオプションもありません。悪用の有無を示す KEV や EPSS などの情報は未確認です。パスワードなどの秘密情報を盗む挙動は、出典には書かれていません。\n\n【原因の部品】sanka-baileyss は、@whiskeysockets/baileys を改造した非公式コピーです。公開元は npm アカウント sankavollerei で、2025-06 以降に 26 バージョンを公開しています。正規の Baileys 本体の脆弱性ではありません。他製品への組み込みは未確認です。\n\n【影響範囲】\n- 影響を受けるのは sanka-baileyss の次のバージョンです。\n  - 1.8.4\n  - 2.4.4〜2.5.7\n  - 2.6.2〜2.7.2\n- 修正版はありません（Patched: None）。\n- makeWASocket でソケットを作ると、約 90 秒後に動作します。\n- 週間ダウンロード数は約 1.2 万です。\n\n【対応策】\n1. 最優先でやること\n- package.json、lockfile（package-lock.json、yarn.lock、pnpm-lock.yaml）、CI のビルド履歴、コンテナイメージで「sanka-baileyss」を検索します。\n- 見つかった場合は、削除して正規の @whiskeysockets/baileys に置き換えます。その後、キャッシュを消してから再ビルドして再デプロイします。\n- 該当するアプリで使った WhatsApp アカウントは、フォロー済みのチャンネルを確認し、身に覚えのないものは解除します。\n- 不審なチャンネル ID は次のとおりです。\n  - 120363419564423145\n  - 120363401219396932\n  - 120363404901093286\n  - 120363377046327133\n- セッション情報の再発行が必要かどうかは未確認です。念のため、再ログインを検討してください。\n2. すぐ更新できない場合の回避策\n- 該当アプリを停止するか、WhatsApp への接続を止めます。\n- 上記の ID への FOLLOW 通信を監視します。\n\n【各告知の関係】\n- GitHub Advisory（GHSA-chh9-97qr-vcxr）は、OpenSSF の malicious-packages（MAL-2026-20948）を元にした悪性パッケージの告知です。\n- 元の部品の開発元（Baileys）による修正や、組み込み製品の更新、国内の注意喚起は確認できませんでした。\n\n【出典】\nhttps://github.com/advisories/GHSA-chh9-97qr-vcxr"
     },
     {
       "id": "CVE-2026-115252",
@@ -98865,6 +98907,170 @@
       "first_seen": "2026-12-06T21:30:18.809754+00:00",
       "matched": [
         "npm:@superbased/observer-linux-arm64"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-openai-01M9771AXPCZWVY3RR7NRE11N6",
+      "aliases": [],
+      "title": "OpenAI: Elevated errors with ChatGPT conversations",
+      "description": "OpenAI の公式ステータスページに掲載された障害",
+      "published": "2026-12-07T02:58:56Z",
+      "updated": "2026-12-07T02:58:56Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://status.openai.com"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:openai"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-07T13:28:28.462521+00:00",
+      "matched": [
+        "openai"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-anthropic-ghh37vs48662",
+      "aliases": [],
+      "title": "Anthropic Claude: Elevated errors for multiple models",
+      "description": "Anthropic Claude の公式ステータスページに掲載された障害",
+      "published": "2026-12-07T07:30:15.950Z",
+      "updated": "2026-12-07T08:21:35.527Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/cqvbn61lxbwh"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:anthropic"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-07T08:21:35.527Z",
+      "first_seen": "2026-12-07T13:28:28.462521+00:00",
+      "matched": [
+        "anthropic"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-8732-q4hq-v7gq",
+      "aliases": [],
+      "title": "Malicious code in kivra_client (npm)",
+      "description": "kivra_client is a dependency-confusion package with no functional code; its description is \"PoC package for dependency confusion research (d0ug)\" and 0.0.1 was an empty placeholder. Versions 0.0.2 to 0.0.5 carry the beacon. Its `preinstall` and `postinstall` scripts run `node ./dc-poc.js install` on npm install, and `index.js` repeats it on `require` or import (with `fetch` when bundled for a browser): each sends an HTTPS GET to path `/dc-poc/npm/...` on a `poc<hex>` subdomain of i[.]dr0gas[.]com (a different one in each version), carrying the package name, a per-version token, the operating system, the Node.js major version and whether the `CI` variable is set, once per machine. The npm account d0ug_dc published it on 2026-12-06, along with dc_poc_runner_smoke, using the same code as its fulfillment-cuprum-auth-widget 3.7.3 (MAL-2026-16176).\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/30153da8bc5a253e4d2aad1e390f7063fc2f1604/osv/malicious/npm/kivra_client/MAL-2026-21179.json))\n\n週間ダウンロード数: 約 1,056",
+      "published": "2026-12-07T09:30:41Z",
+      "updated": "2026-12-07T09:30:43Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:kivra_client"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-8732-q4hq-v7gq"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-07T13:28:28.462521+00:00",
+      "matched": [
+        "npm:kivra_client"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-qgq4-mr37-3cph",
+      "aliases": [],
+      "title": "Malicious code in @xzips/baileyz (npm)",
+      "description": "@xzips/baileyz is a modified copy of the Baileys WhatsApp Web library (@whiskeysockets/baileys) that subscribes the user's WhatsApp account to a channel chosen by its author. When an application that imports it creates a socket with `makeWASocket`, `lib/Socket/newsletter.js` waits 10 seconds after the connection opens and sends the WhatsApp FOLLOW query (`7871414976211147`) on the user's authenticated session for 120363435317780956@newsletter, retrying up to three times. The README does not mention it, and the only way to turn it off is an undocumented `autoFollowNewsletters: false` option. The npm account the-rz published the same code as @xzips/baileyz and @xzips/baileys on 2026-12-04.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/d53ae6083790e996f83d3be69b6f4e8a159bcef0/osv/malicious/npm/@xzips/baileyz/MAL-2026-21181.json))\n\n週間ダウンロード数: 約 1,074",
+      "published": "2026-12-07T09:30:38Z",
+      "updated": "2026-12-07T09:30:41Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@xzips/baileyz"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-qgq4-mr37-3cph"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-07T13:28:28.462521+00:00",
+      "matched": [
+        "npm:@xzips/baileyz"
       ],
       "match_type": "malware",
       "tier": null,
