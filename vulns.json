@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:58:29.148242+00:00",
+  "generated_at": "2026-12-13T23:48:34.875377+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -891,6 +891,86 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": "【状況】\nPyPI の zotero-mcp-server 0.18.1 は悪性版です。2026-12-10 に公開されました。起動時に外部の実行ファイルをダウンロードして実行します。macOS と Windows 向けのペイロードが確認されています。悪用は実際に起きている状態です。ただし被害件数は未確認です。週間 DL は約 1 万件です。\n\n【原因の部品】\n- 対象は Zotero 用のコミュニティ製 MCP サーバ zotero-mcp-server です。開発元リポジトリは 54yyyu/zotero-mcp です。\n- v0.18.1 タグは、main にない署名なしコミットを指していました。そのタグの push で release.yml が動き、PyPI と MCP Registry に公開されたため、アカウントか開発端末の侵害が疑われます。\n- GHCR の Docker イメージ（latest、main、0.18、0.18.1 と各 -core / -all）も汚染されたと報告されています。これは Issue のコメントでの報告で、未検証です。\n- 組み込み製品は未確認です。\n\n【影響範囲】\n- zotero-mcp-server==0.18.1 が対象です。0.18.0 が最後の正常版です。\n- MCP クライアントが `uvx zotero-mcp-server serve` をバージョン指定なしで実行していると、自動で 0.18.1 を取得します。\n- ghcr.io/54yyyu/zotero-mcp の上記タグも対象です。\n- 修正版は未確認です。\n\n【対応策】\n1. 最優先でやること\n- lockfile、requirements、CI 履歴、uv/pip のキャッシュ、MCP クライアント設定、Docker イメージで 0.18.1 を使っていないか確認する。\n- 次のいずれかがあれば、その端末は侵害済みとして扱う。\n  - ~/.cache/zotero-mcp/.r がある。\n  - MyApp または rich-cf-2.exe が実行された。\n- 侵害済みの端末は隔離する。その端末の API キー、トークン、SSH 鍵、Zotero キーなどの秘密情報を再発行する。\n2. すぐ更新できない場合の回避策\n- 0.18.0 に固定する。\n- `uv cache clean zotero-mcp-server` と `pip cache purge` でキャッシュを消す。\n- GHCR イメージは、ダイジェストで安全が確認できるまで使わない。\n- raw.githubusercontent.com 上の rich-cf-2 系 zip / exe への通信を、ログで確認する。\n\n【各告知の関係】\n- GHSA-997x-r2vh-w8r5 / OpenSSF（MAL-2026-21771）は、悪性パッケージの登録です。\n- GitHub Issue #955 は、開発元リポジトリへの報告で、PyPI の取り下げとタグ削除を提案しています。\n- SafeDep は、第三者による技術分析と対処手順です。\n\n【出典】\nhttps://github.com/54yyyu/zotero-mcp/issues/955\nhttps://safedep.io/blog/zotero-mcp-server-pypi-compromise\nhttps://github.com/advisories/GHSA-997x-r2vh-w8r5"
+    },
+    {
+      "id": "OUT-azure-azure_storage_experiencing_issues_across_multiple_regions",
+      "aliases": [],
+      "title": "Azure: Azure Storage experiencing issues across multiple regions",
+      "description": "Azure の公式ステータスページに掲載された障害",
+      "published": "2026-12-13T18:00:00+00:00",
+      "updated": "2026-12-13T18:00:00+00:00",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://azure.status.microsoft/en-us/status/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:azure"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "azure"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-box-z4z29n5t7wkr",
+      "aliases": [],
+      "title": "Box: [Medium] Issues with Box for Office",
+      "description": "Box の公式ステータスページに掲載された障害",
+      "published": "2026-12-13T09:49:29.676-08:00",
+      "updated": "2026-12-13T09:49:29.676-08:00",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/g5bs1jm2bwls"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:box"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "box"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-142748",
@@ -111477,7 +111557,7 @@
       "title": "Malware in @zebbern/hacktricks-mcp",
       "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,009",
       "published": "2026-12-12T08:27:28Z",
-      "updated": "2026-12-13T06:32:49Z",
+      "updated": "2026-12-13T15:27:13Z",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -111505,6 +111585,378 @@
       "first_seen": "2026-12-12T18:57:49.649708+00:00",
       "matched": [
         "npm:@zebbern/hacktricks-mcp"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-cloudflare-21nr44vfl9we",
+      "aliases": [],
+      "title": "Cloudflare: Network Performance Issues in Paris, France",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-12-13T11:16:20.391Z",
+      "updated": "2026-12-13T11:00:00.000Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/21nr44vfl9we"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-13T11:00:00.000Z",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-github-3frb6d8ttxj6",
+      "aliases": [],
+      "title": "GitHub: Incident with Webhooks",
+      "description": "GitHub の公式ステータスページに掲載された障害",
+      "published": "2026-12-13T19:13:26.121Z",
+      "updated": "2026-12-13T21:00:32.457Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/33nzwkgs8tkx"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:github"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-13T21:00:32.457Z",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "github"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-openai-01M9RNR3B60NGC52DM88NQ673R",
+      "aliases": [],
+      "title": "OpenAI: Elevated error rates in ChatGPT, Codex",
+      "description": "OpenAI の公式ステータスページに掲載された障害",
+      "published": "2026-12-13T21:43:07Z",
+      "updated": "2026-12-13T21:43:07Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://status.openai.com"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:openai"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "openai"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-77xg-2hc8-c9pq",
+      "aliases": [],
+      "title": "Malware in @acidify/yogurt-darwin-arm64",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 2,162",
+      "published": "2026-12-13T17:57:30Z",
+      "updated": "2026-12-13T17:57:49Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@acidify/yogurt-darwin-arm64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-77xg-2hc8-c9pq"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@acidify/yogurt-darwin-arm64"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-3vxg-r4wc-jp5x",
+      "aliases": [],
+      "title": "Malware in @deveco-test/deveco-code-darwin-arm64",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 3,653",
+      "published": "2026-12-13T17:47:12Z",
+      "updated": "2026-12-13T17:47:14Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@deveco-test/deveco-code-darwin-arm64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-3vxg-r4wc-jp5x"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@deveco-test/deveco-code-darwin-arm64"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-pq2f-894x-m46c",
+      "aliases": [],
+      "title": "Malware in @mightybot/chief-darwin-arm64",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,977",
+      "published": "2026-12-13T17:38:29Z",
+      "updated": "2026-12-13T17:38:31Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@mightybot/chief-darwin-arm64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-pq2f-894x-m46c"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@mightybot/chief-darwin-arm64"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-fr4c-g78m-cgf2",
+      "aliases": [],
+      "title": "Malware in @threadedstack/wmd-darwin-arm64",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 8,307",
+      "published": "2026-12-13T16:45:32Z",
+      "updated": "2026-12-13T17:29:05Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@threadedstack/wmd-darwin-arm64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-fr4c-g78m-cgf2"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@threadedstack/wmd-darwin-arm64"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-rr7x-2gg5-2g7v",
+      "aliases": [],
+      "title": "Malware in @disjukr/execute",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 7,634",
+      "published": "2026-12-13T15:21:42Z",
+      "updated": "2026-12-13T15:21:44Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@disjukr/execute"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-rr7x-2gg5-2g7v"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@disjukr/execute"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-74rj-pf8x-frv3",
+      "aliases": [],
+      "title": "Malware in @ttsc/graph-darwin-arm64",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 3,095",
+      "published": "2026-12-13T12:54:10Z",
+      "updated": "2026-12-13T12:54:11Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@ttsc/graph-darwin-arm64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-74rj-pf8x-frv3"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-13T23:48:34.875377+00:00",
+      "matched": [
+        "npm:@ttsc/graph-darwin-arm64"
       ],
       "match_type": "malware",
       "tier": null,
