@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:07:25.256447+00:00",
+  "generated_at": "2026-12-16T20:37:27.087398+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -275,6 +275,60 @@
         "epss": 12.4
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-131524",
+      "aliases": [],
+      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "description": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.",
+      "published": "2026-12-16T17:17:53.093",
+      "updated": "2026-12-16T20:35:01.790",
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "cisco:adaptive_security_appliance_software",
+        "cisco:secure_firewall_threat_defense"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
+      ],
+      "references": [
+        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:37:26.335341+00:00",
+      "matched": [
+        "cisco-asa"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 95.0,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 20.0,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "kev": 20
+      },
+      "ai_analysis": "Let me look for fixed versions and details.【状況】Cisco ASA / FTD の VPN Web サーバに、認証なしで遠隔から root 権限のコード実行や DoS を起こせる脆弱性（CVE-2026-131524、CVSS 10.0）があります。Cisco PSIRT は 2026年11月に実際の悪用を把握しており、CISA KEV にも登録済みです（ランサムウェア利用は情報なし）。\n\n【原因の部品】ASA ソフトウェアと FTD ソフトウェア自体の脆弱性です。外部ライブラリ経由ではありません。FMC は影響を受けないと Cisco が確認しています。\n\n【影響範囲】\n- 脆弱なリリースを使い、かつ次のいずれかを有効にしている ASA / FTD が対象です。\n  - SSL VPN（`webvpn` で `enable <interface>`）\n  - IKEv2 リモートアクセス VPN（client-services 有効）\n- 対象機種は ASA 5500-X、Firepower 1000/2100/4100/9000、Secure Firewall 1200/3100/4200、ISA 3000、ASAv、ASA Service Module などです。\n- 影響を受けるバージョンの一覧は未確認です。修正バージョン番号も未確認です。\n\n【対応策】\n1. 最優先\n - Cisco Software Checker に現在のバージョンを入力し、\"First Fixed\" 以上に更新してください。\n - 更新前に、VPN を公開している機器を最優先で洗い出してください。\n - 侵害されている可能性を考え、再起動、クラッシュ、設定変更、不審なログを確認してください。\n - 関連の SSL VPN 脆弱性アドバイザリ（cisco-sa-asaftd-authbypass-h79qD82x）の修正も必要です。本件の修正は September 2026 のハードニングリリースに含まれる first fixed に入っていますが、そのリリースには上記アドバイザリの修正は含まれません。両方の修正を含むリリースを選んでください。\n2. 回避策\n - Cisco は回避策なしとしています。\n - 暫定的に、VPN 機能を使わないなら無効化することが考えられます。これは私の見解で、Cisco の公式回避策ではありません。\n\n【各告知の関係】\n- Cisco（開発元・修正）: 本アドバイザリ cisco-sa-asaftd-vpn-rce が修正版を提供しています。\n- Cisco（関連）: authbypass の SSL VPN アドバイザリは別件で、最も網羅的な修正リリースが載っています。\n- CISA: KEV に登録し、悪用を確認しています。\n- NVD: 登録のみです。\n- 国内の注意喚起: 未確認です。\n\n【出典】\nhttps://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\nhttps://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
     },
     {
       "id": "GHSA-q2mc-9hgr-vmx2",
@@ -2926,6 +2980,58 @@
         "epss": 0.6
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-142383",
+      "aliases": [],
+      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "description": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiWeb 8.0.2 through 8.0.5, FortiWeb 7.6.5 through 7.6.9, FortiWeb 7.4.10 through 7.4.13, FortiWeb 7.2.12 may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator.",
+      "published": "2026-12-09T22:17:45.913",
+      "updated": "2026-12-16T20:34:54.853",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "fortinet:fortiweb"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Fortinet FortiWeb"
+      ],
+      "references": [
+        "https://fortiguard.fortinet.com/psirt/#7607",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.02469,
+      "epss_percentile": 0.85287,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-10T04:09:31.089069+00:00",
+      "matched": [
+        "fortinet"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 75.0,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.4
+      },
+      "ai_analysis": "【状況】FortiWeb(WAF)の管理GUIにパストラバーサルがあり、認証なしで管理者として要求を実行できる可能性があります。CVSS 9.8です。CISA KEVに2026-12-16付で登録されており、悪用が確認されています。ランサムウェア利用の情報はありません。Fortinetは詳細な仕組みを公表していません。\n\n【原因の部品】FortiWeb自体の不具合です。外部ライブラリ経由の影響ではありません。\n\n【影響範囲】\n- 8.0.2〜8.0.5\n- 7.6.5〜7.6.9\n- 7.4.10〜7.4.13\n- 7.2.12\n\n7.4.13は当初の記載では対象外でしたが、Fortinetは12月14日に7.4の範囲を7.4.13まで拡大しました。7.4.13は修正版ではありません。\n\n【対応策】\n1. 最優先:修正版は8.0.6、7.6.10、7.4.14、7.2.13です。稼働中のブランチに合わせて、この版以降へ更新してください。あわせて、管理GUIがインターネットに公開されていないか確認してください。未知の管理者アカウントや設定変更がないかもログで点検してください。\n2. 回避策:Fortinetは回避策を公表していません。更新までは、管理GUIへのアクセスを管理用の閉じた経路(IP制限、VPN経由)に限定してください。これは一般的な緩和策で、完全な防御ではありません。\n\n【各告知の関係】\n- Fortinet PSIRT:開発元・ベンダーとしての一次告知です。修正版を提示しています。\n- CISA KEV:悪用確認の注意喚起です。\n- Censys、Brandefenseなど:第三者の解説です。\n- 国内の注意喚起や他の関連告知:未確認です。\n\n【出典】\nhttps://fortiguard.fortinet.com/psirt/#7607(本文の詳細は取得できず、修正版の確認は第三者記事による)\nhttps://censys.com/advisory/cve-2026-142383/\nhttps://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-142383/"
     },
     {
       "id": "CVE-2026-135202",
@@ -5742,7 +5848,7 @@
         "tier1_critical": 15,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】\nCVE-2026-141685 は、Chrome の Input コンポーネントにある解放後使用(UAF)の脆弱性です。ソーシャルエンジニアリングで細工した HTML ページを開かせると、サンドボックス外で任意コードを実行される恐れがあります。CVSS は 9.6、Chromium の重大度は High です。悪用の確認は見当たりません。CISA KEV には未掲載で、EPSS は 0.7% です。\n\n【原因の部品】\nGoogle Chrome 本体(Input)の問題で、外部ライブラリが原因ではありません。ただし Chromium ベースの他製品(Edge、Brave、Opera、Electron 製アプリなど)への波及は未確認です。\n\n【影響範囲】\n- Chrome 158.0.8127.107 より前のバージョンが対象です。\n- 修正版は、Windows と Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 です。これは Google の 2026/12/1 付 Stable 更新で確認しました。\n- 展開は数日から数週間かけて段階的に行われます。\n- 上記の更新ページ(229 件の修正を含む)で、取得できた範囲には本 CVE の記載を確認できませんでした。この CVE が上記ビルドで修正されたことは、公式ページ上では未確認です。参照先の Chromium issue(590071823)も未確認です。\n- Chromium 系の他ブラウザの修正版は未確認です。\n\n【対応策】\n1. 最優先でやること\n - 社内の Chrome を 158.0.8127.107 以降へ更新します。「設定 > Chrome について」で更新を実行し、再起動まで済ませてください。\n - 資産管理ツールや MDM で、古いバージョンの端末を洗い出します。\n2. すぐ更新できない場合の回避策\n - 公式の回避策は未確認です。\n - 当面は、不審なリンクや添付ファイルを開かないよう利用者に周知してください。\n - 更新の強制適用や再起動の期限設定を行ってください。\n - Edge など Chromium 系ブラウザは、各ベンダーの更新情報を確認してください。\n\n【各告知の関係】\n- Google Chrome Releases: 製品の開発元による修正版の告知です。\n- 国内の注意喚起や他ベンダーの告知: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-126842",
@@ -18880,53 +18986,6 @@
         "cvss": 19.6,
         "unauth_network": 5,
         "epss": 1.3
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-142383",
-      "aliases": [],
-      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
-      "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
-      "published": "2026-12-16",
-      "updated": "2026-12-16",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Fortinet FortiWeb"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02469,
-      "epss_percentile": 0.85287,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-10T04:09:31.089069+00:00",
-      "matched": [
-        "fortinet"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 55.4,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 30,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -121098,51 +121157,6 @@
         "cvss": 15.0,
         "unauth_network": 5,
         "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-131524",
-      "aliases": [],
-      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
-      "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
-      "published": "2026-12-16",
-      "updated": "2026-12-16",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T18:37:26.335341+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 40,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -356032,6 +356046,161 @@
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
         "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 14.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154488",
+      "aliases": [],
+      "title": "containerd CRI plugin: mount and snapshot leak when container checkpoint restore fails",
+      "description": "In containerd 2.2 before 2.2.10 and 2.3 before 2.3.7 on Linux, the CRI plugin leaks read-only mounts and pinned snapshots when restoring a container from a checkpoint image fails. Repeatedly creating containers from a checkpoint image with malformed metadata, or with a base image that cannot be pulled, can exhaust the host mount table and disk space. In Kubernetes this can prevent containerd and the kubelet from pulling images or starting new pods on the node. containerd 2.4 does not support restore through the CRI plugin and is not affected.",
+      "published": "2026-12-16T20:19:44.645Z",
+      "updated": "2026-12-16T20:19:44.645Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "containerd containerd",
+        "github.com/containerd/containerd/v2"
+      ],
+      "references": [
+        "https://github.com/containerd/containerd/security/advisories/GHSA-5p7c-hggf-c748",
+        "https://github.com/containerd/containerd/commit/2e17e62e2c1559489ce12489e7aa11e697e9e6ce",
+        "https://github.com/containerd/containerd/commit/c3b7534edc4a508b78c15ac97bd78acdd8d128fe",
+        "https://github.com/containerd/containerd/releases/tag/v2.3.7",
+        "https://github.com/containerd/containerd/releases/tag/v2.2.10"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T20:37:27.087398+00:00",
+      "matched": [
+        "kubernetes",
+        "docker"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 14.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154489",
+      "aliases": [],
+      "title": "containerd: host disk exhaustion when pulling an image with an unbounded layer stream",
+      "description": "In containerd 2.0 before 2.0.14, 2.2 before 2.2.10, 2.3 before 2.3.7 and 2.4 before 2.4.2, an image pull writes layer data into the content store without limiting the incoming bytes to the layer's declared size before it is validated. A crafted image or a malicious registry can make containerd keep writing data to the host filesystem until the disk is full. In Kubernetes this can cause node disk pressure, make the kubelet and containerd unresponsive, and block new pod startup.",
+      "published": "2026-12-16T20:19:45.708Z",
+      "updated": "2026-12-16T20:19:45.708Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "containerd containerd",
+        "github.com/containerd/containerd/v2"
+      ],
+      "references": [
+        "https://github.com/containerd/containerd/security/advisories/GHSA-hc94-p972-ch66",
+        "https://github.com/containerd/containerd/commit/7f0c0b822e20abc52d21b71aa211f991a816b913",
+        "https://github.com/containerd/containerd/commit/80885a94d1886ff98a2ea5f7c60c678fe64daaae",
+        "https://github.com/containerd/containerd/commit/5f8c507a2b01be28b825a1fb5a37a6d68c24292c",
+        "https://github.com/containerd/containerd/commit/21fd0a996b9cf97752d28c0d98290759f7ad9732",
+        "https://github.com/containerd/containerd/releases/tag/v2.4.2",
+        "https://github.com/containerd/containerd/releases/tag/v2.3.7",
+        "https://github.com/containerd/containerd/releases/tag/v2.2.10",
+        "https://github.com/containerd/containerd/releases/tag/v2.0.14"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T20:37:27.087398+00:00",
+      "matched": [
+        "kubernetes",
+        "docker"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 14.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154490",
+      "aliases": [],
+      "title": "containerd: daemon crash when pulling an image with a crafted Content-Length header",
+      "description": "In containerd 2.2 before 2.2.10, 2.3 before 2.3.7 and 2.4 before 2.4.2, a registry can crash the containerd daemon during an image pull when parallel layer fetch is enabled. A crafted Content-Length header in the registry's response causes an unhandled memory allocation panic. Only configurations that enable parallel layer fetch by setting concurrent_layer_fetch_buffer are affected; it is disabled by default. The crash interrupts in-flight container operations and blocks new pod startup until containerd is restarted. Running containers are not affected.",
+      "published": "2026-12-16T20:19:46.787Z",
+      "updated": "2026-12-16T20:19:46.787Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "containerd containerd",
+        "github.com/containerd/containerd/v2"
+      ],
+      "references": [
+        "https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc",
+        "https://github.com/containerd/containerd/commit/44fd201a89b74fb0f7f41b95ec4622ebd38571f0",
+        "https://github.com/containerd/containerd/commit/9621a5f9cd80984d2a821e4229b7c632e28e1dd8",
+        "https://github.com/containerd/containerd/commit/70c8ae49e440c62ab1797a144ede5cd75f4b46e7",
+        "https://github.com/containerd/containerd/releases/tag/v2.4.2",
+        "https://github.com/containerd/containerd/releases/tag/v2.3.7",
+        "https://github.com/containerd/containerd/releases/tag/v2.2.10"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T20:37:27.087398+00:00",
+      "matched": [
+        "docker"
       ],
       "match_type": "keyword",
       "tier": 2,
