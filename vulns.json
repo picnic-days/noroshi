@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:37:27.087398+00:00",
+  "generated_at": "2026-12-16T21:07:27.721033+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -328,7 +328,7 @@
         "tier1_critical": 15,
         "kev": 20
       },
-      "ai_analysis": "Let me look for fixed versions and details.【状況】Cisco ASA / FTD の VPN Web サーバに、認証なしで遠隔から root 権限のコード実行や DoS を起こせる脆弱性（CVE-2026-131524、CVSS 10.0）があります。Cisco PSIRT は 2026年11月に実際の悪用を把握しており、CISA KEV にも登録済みです（ランサムウェア利用は情報なし）。\n\n【原因の部品】ASA ソフトウェアと FTD ソフトウェア自体の脆弱性です。外部ライブラリ経由ではありません。FMC は影響を受けないと Cisco が確認しています。\n\n【影響範囲】\n- 脆弱なリリースを使い、かつ次のいずれかを有効にしている ASA / FTD が対象です。\n  - SSL VPN（`webvpn` で `enable <interface>`）\n  - IKEv2 リモートアクセス VPN（client-services 有効）\n- 対象機種は ASA 5500-X、Firepower 1000/2100/4100/9000、Secure Firewall 1200/3100/4200、ISA 3000、ASAv、ASA Service Module などです。\n- 影響を受けるバージョンの一覧は未確認です。修正バージョン番号も未確認です。\n\n【対応策】\n1. 最優先\n - Cisco Software Checker に現在のバージョンを入力し、\"First Fixed\" 以上に更新してください。\n - 更新前に、VPN を公開している機器を最優先で洗い出してください。\n - 侵害されている可能性を考え、再起動、クラッシュ、設定変更、不審なログを確認してください。\n - 関連の SSL VPN 脆弱性アドバイザリ（cisco-sa-asaftd-authbypass-h79qD82x）の修正も必要です。本件の修正は September 2026 のハードニングリリースに含まれる first fixed に入っていますが、そのリリースには上記アドバイザリの修正は含まれません。両方の修正を含むリリースを選んでください。\n2. 回避策\n - Cisco は回避策なしとしています。\n - 暫定的に、VPN 機能を使わないなら無効化することが考えられます。これは私の見解で、Cisco の公式回避策ではありません。\n\n【各告知の関係】\n- Cisco（開発元・修正）: 本アドバイザリ cisco-sa-asaftd-vpn-rce が修正版を提供しています。\n- Cisco（関連）: authbypass の SSL VPN アドバイザリは別件で、最も網羅的な修正リリースが載っています。\n- CISA: KEV に登録し、悪用を確認しています。\n- NVD: 登録のみです。\n- 国内の注意喚起: 未確認です。\n\n【出典】\nhttps://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\nhttps://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
+      "ai_analysis": ""
     },
     {
       "id": "GHSA-q2mc-9hgr-vmx2",
@@ -3031,7 +3031,7 @@
         "kev": 20,
         "epss": 0.4
       },
-      "ai_analysis": "【状況】FortiWeb(WAF)の管理GUIにパストラバーサルがあり、認証なしで管理者として要求を実行できる可能性があります。CVSS 9.8です。CISA KEVに2026-12-16付で登録されており、悪用が確認されています。ランサムウェア利用の情報はありません。Fortinetは詳細な仕組みを公表していません。\n\n【原因の部品】FortiWeb自体の不具合です。外部ライブラリ経由の影響ではありません。\n\n【影響範囲】\n- 8.0.2〜8.0.5\n- 7.6.5〜7.6.9\n- 7.4.10〜7.4.13\n- 7.2.12\n\n7.4.13は当初の記載では対象外でしたが、Fortinetは12月14日に7.4の範囲を7.4.13まで拡大しました。7.4.13は修正版ではありません。\n\n【対応策】\n1. 最優先:修正版は8.0.6、7.6.10、7.4.14、7.2.13です。稼働中のブランチに合わせて、この版以降へ更新してください。あわせて、管理GUIがインターネットに公開されていないか確認してください。未知の管理者アカウントや設定変更がないかもログで点検してください。\n2. 回避策:Fortinetは回避策を公表していません。更新までは、管理GUIへのアクセスを管理用の閉じた経路(IP制限、VPN経由)に限定してください。これは一般的な緩和策で、完全な防御ではありません。\n\n【各告知の関係】\n- Fortinet PSIRT:開発元・ベンダーとしての一次告知です。修正版を提示しています。\n- CISA KEV:悪用確認の注意喚起です。\n- Censys、Brandefenseなど:第三者の解説です。\n- 国内の注意喚起や他の関連告知:未確認です。\n\n【出典】\nhttps://fortiguard.fortinet.com/psirt/#7607(本文の詳細は取得できず、修正版の確認は第三者記事による)\nhttps://censys.com/advisory/cve-2026-142383/\nhttps://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-142383/"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-135202",
@@ -134055,6 +134055,46 @@
       "first_seen": "2026-12-16T18:37:26.335341+00:00",
       "matched": [
         "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-github-d3qyz0m9fr1n",
+      "aliases": [],
+      "title": "GitHub: Disruption with some GitHub services due to Docker outage",
+      "description": "GitHub の公式ステータスページに掲載された障害",
+      "published": "2026-12-16T21:05:45.256Z",
+      "updated": "2026-12-16T21:05:45.256Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/hg6l0hwynzn8"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:github"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T21:07:27.721033+00:00",
+      "matched": [
+        "github"
       ],
       "match_type": "status",
       "tier": null,
