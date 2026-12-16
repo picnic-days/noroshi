@@ -174,7 +174,7 @@ python3 -m unittest discover -s tests
 
 ## 制限事項
 
-- GitHub Actions の schedule は混雑時に間引かれ、実際の間隔が 1〜数時間になることがある。このため [`external-cron/`](external-cron/) の外部 cron（cron-job.org やサーバの crontab）から 30 分ごとに `workflow_dispatch` で起動し、`schedule` は予備として残している。日次まとめも、JST 9 時以降の最初の実行で送られる
+- GitHub Actions の schedule は混雑時に間引かれ、実際の間隔が 1〜数時間になることがある。このため [`external-cron/`](external-cron/) の外部 cron（AWS Lambda + EventBridge Scheduler）から 30 分ごとに `workflow_dispatch` で起動し、`schedule` は予備として残している。日次まとめも、JST 9 時以降の最初の実行で送られる
 - 脆弱性は CVE 確定のものだけを扱う（SNS 上の未確認情報は対象外）
 - Microsoft 365 は公開のステータス API が無いので対象外
 - Anthropic は RSS が無いため、sitemap の新規 URL のスラッグで判定している。URL にキーワードが無い発表は拾えない
