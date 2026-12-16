@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:03:37.326136+00:00",
+  "generated_at": "2026-12-16T23:07:39.857264+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -1162,59 +1162,6 @@
         "epss": 15.0
       },
       "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-145705",
-      "aliases": [],
-      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
-      "description": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
-      "published": "2026-12-08T18:24:07.037",
-      "updated": "2026-12-16T22:22:09.533",
-      "cvss": 7.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Microsoft Windows"
-      ],
-      "references": [
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
-        "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
-        "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.76908,
-      "epss_percentile": 0.99562,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T21:37:31.691044+00:00",
-      "matched": [
-        "windows"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 81.5,
-      "level": "critical",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 15.0,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 11.5
-      },
-      "ai_analysis": "State seems reset each time. Retry in one cell.【状況】Windows の HTTP.sys に境界外読み取りの脆弱性があります（通称 iis2bleed）。認証なしでネットワーク越しにメモリ内容を読み取られる恐れがあります（CVSS 7.5）。CISA KEV に 2026-12-16 付で追加されたため、悪用ありとして扱ってください。EPSS は 0.77 です。一部の解説記事は「悪用報告なし」としていますが、KEV を優先します。\n\n【原因の部品】HTTP.sys は Windows 標準の HTTP ドライバで、IIS などが使います。開発元は Microsoft です。HTTP/2 と HTTP/3 の範囲指定応答の処理に問題があるとされます。IIS では別の条件が揃うとコード実行につながる可能性が報告されています。\n\n【影響範囲】解説記事によると、Windows 10、Windows 11、Server 2019、Server 2022、Server 2025 が対象です。Server 2016 は対象外とされています。Microsoft 公式ページは JavaScript 必須で読めなかったため、正確な対象一覧は未確認です。Siemens 製品への影響範囲も未確認です。\n\n【対応策】\n1. 2026-12-08 公開の更新プログラムを適用してください。インターネットに公開している IIS サーバを最優先にし、次に HTTP.sys を使う他のサーバを更新します。解説記事で確認できた KB は次のとおりです。\n- Server 2025: KB5134635\n- Server 2022: KB5133464\n- Server 2019: KB5134640\n- Win11 24H2/25H2: KB5135566\n- Win10 21H2/22H2: KB5134642\nKB 番号は二次情報なので、Microsoft の公式ページで照合してください。\n2. 回避策は未確認です。適用できない場合は、公開範囲を絞ることや WAF の利用を検討してください。\n\n【各告知の関係】\n- Microsoft（MSRC）: 修正の一次告知です。\n- Siemens SSA-774070: Siemens 製品向けの告知で、iis2bleed と .NET の NemesIIS（CVE-2026-142748）を扱います。\n- Siemens SSA-476645: 取得できず、内容は未確認です。\n- CISA KEV: 悪用の注意喚起です。\n\n【出典】\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\nhttps://cert-portal.siemens.com/productcert/html/ssa-774070.html\nhttps://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-145705/"
     },
     {
       "id": "CVE-2026-123890",
@@ -7209,6 +7156,53 @@
         "rce": 5,
         "kev": 20,
         "epss": 8.5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145705",
+      "aliases": [],
+      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Microsoft Windows"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.76908,
+      "epss_percentile": 0.99562,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T21:37:31.691044+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 66.5,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 11.5
       },
       "ai_analysis": ""
     },
