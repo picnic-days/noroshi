@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:07:26.101477+00:00",
+  "generated_at": "2026-12-16T13:37:38.778216+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -2412,6 +2412,57 @@
         "epss": 0.1
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148106",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer overflow in ANGLE in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:23:36.747",
+      "updated": "2026-12-16T13:18:47.677",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/573984635"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0044,
+      "epss_percentile": 0.39933,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 79.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】Chrome の描画ライブラリ ANGLE にバッファオーバーフロー（CVE-2026-148106）があります。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。深刻度は Chromium 基準で High、CVSS は 9.6 です。悪用は未確認で、CISA KEV には未掲載です。EPSS は 0.44% です。公開 PoC への参照は付いていますが、内容は未確認です。なお、Google の告知ページは取得がタイムアウトし、本文を読めていません。\n\n【原因の部品】ANGLE（Chromium 同梱の GL 変換層）で、開発元は Google です。ANGLE は Chromium ベースのブラウザに組み込まれています。Debian の chromium パッケージも同じ CVE を追跡しています（Debian の追跡ページで確認）。Edge や Brave など他の Chromium 系ブラウザ、Electron 製アプリへの影響と修正版は未確認です。\n\n【影響範囲】Google Chrome 159.0.8154.58 未満が対象です。プラットフォーム別の差はデスクトップ版の告知本文を読めていないため未確認です。Debian chromium の修正状況も未確認です。\n\n【対応策】\n1. 最優先は Chrome を 159.0.8154.58 以降へ更新し、ブラウザを再起動することです。chrome://settings/help で版を確認し、資産管理ツールや MDM で未更新の端末を洗い出してください。\n2. すぐ更新できない場合は、信頼できないサイトの閲覧を控えてください。更新を適用する前に、再起動を強制するポリシーを設定しておくと反映が早まります。他の Chromium 系ブラウザや Electron アプリは、各ベンダーの更新を確認してください。\n\n【各告知の関係】\n- Google Chrome Releases：元の部品である ANGLE の修正を、Chrome 159.0.8154.58 として提供しています。\n- Debian Security Tracker：組み込み製品（chromium パッケージ）の追跡で、状況は未確認です。\n- 国内の注意喚起：未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html\nhttps://security-tracker.debian.org/tracker/source-package/chromium"
     },
     {
       "id": "CVE-2026-148093",
@@ -8831,6 +8882,106 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-148098",
+      "aliases": [],
+      "title": "",
+      "description": "Privilege elevation in Chromoting in Google Chrome prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via crafted network traffic. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:35.217",
+      "updated": "2026-12-16T13:25:58.850",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/574906195"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00342,
+      "epss_percentile": 0.29466,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 61.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148100",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer overflow in CrashReporting in Google Chrome on on Windows prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:35.593",
+      "updated": "2026-12-16T13:22:33.760",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/581367648"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0061,
+      "epss_percentile": 0.50837,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 61.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-130919",
       "aliases": [],
       "title": "",
@@ -14625,6 +14776,104 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-148105",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in WebGL in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:23:36.527",
+      "updated": "2026-12-16T13:19:36.350",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/583036777"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00454,
+      "epss_percentile": 0.41087,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 57.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148107",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in DOM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:23:36.977",
+      "updated": "2026-12-16T13:16:28.273",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/584675198"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00359,
+      "epss_percentile": 0.31521,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 57.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-126921",
       "aliases": [],
       "title": "",
@@ -20250,6 +20499,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-148104",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in Core in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
+      "published": "2026-12-09T07:23:36.360",
+      "updated": "2026-12-16T13:20:31.360",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/576606057"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00478,
+      "epss_percentile": 0.42907,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.1,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147961",
       "aliases": [],
       "title": "",
@@ -21025,6 +21323,104 @@
       "ssvc_exploitation": "",
       "epss": 0.00314,
       "epss_percentile": 0.25983,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148099",
+      "aliases": [],
+      "title": "",
+      "description": "Information leak in Editing in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:35.440",
+      "updated": "2026-12-16T13:23:18.530",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/578051925"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00283,
+      "epss_percentile": 0.22135,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148101",
+      "aliases": [],
+      "title": "",
+      "description": "Confused deputy in FedCM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:35.807",
+      "updated": "2026-12-16T13:22:06.143",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/574633825"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00313,
+      "epss_percentile": 0.25894,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -28042,54 +28438,6 @@
       "references": [
         "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
         "https://issues.chromium.org/issues/581340668"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 50.2,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 19.2,
-        "unauth_network": 5,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148106",
-      "aliases": [],
-      "title": "",
-      "description": "Buffer overflow in ANGLE in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T00:07:06.842Z",
-      "updated": "2026-12-09T01:16:25.365Z",
-      "cvss": 9.6,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/573984635"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -35382,100 +35730,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148105",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in WebGL in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:23:36.527",
-      "updated": "2026-12-10T05:20:07.093",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/583036777"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00454,
-      "epss_percentile": 0.41124,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 48.7,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 17.6,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148107",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in DOM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:23:36.977",
-      "updated": "2026-12-10T05:20:07.330",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/584675198"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00359,
-      "epss_percentile": 0.31578,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 48.7,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 17.6,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148117",
       "aliases": [],
       "title": "",
@@ -41979,102 +42233,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148098",
-      "aliases": [],
-      "title": "",
-      "description": "Privilege elevation in Chromoting in Google Chrome prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via crafted network traffic. (Chromium security severity: Medium)",
-      "published": "2026-12-09T00:07:20.204Z",
-      "updated": "2026-12-09T01:11:12.521Z",
-      "cvss": 8.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/574906195"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 47.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 16.6,
-        "unauth_network": 5,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148100",
-      "aliases": [],
-      "title": "",
-      "description": "Buffer overflow in CrashReporting in Google Chrome on on Windows prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T00:07:24.505Z",
-      "updated": "2026-12-09T01:05:16.524Z",
-      "cvss": 8.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/581367648"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 47.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 16.6,
-        "unauth_network": 5,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148103",
       "aliases": [],
       "title": "",
@@ -47144,6 +47302,54 @@
       "ssvc_exploitation": "",
       "epss": 0.00246,
       "epss_percentile": 0.16642,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 10.8,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148102",
+      "aliases": [],
+      "title": "",
+      "description": "Improper input validation in Extensions in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to spoof UI elements via a crafted Chrome extension. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:35.963",
+      "updated": "2026-12-16T13:21:31.753",
+      "cvss": 5.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/559691619"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00212,
+      "epss_percentile": 0.11905,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -87037,6 +87243,54 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 13.6,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148008",
+      "aliases": [],
+      "title": "",
+      "description": "Information leak in Media in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:18.317",
+      "updated": "2026-12-16T13:26:16.663",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/574903436"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0025,
+      "epss_percentile": 0.17257,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.6,
+        "unauth_network": 5,
         "epss": 0.0
       },
       "ai_analysis": ""
@@ -129934,52 +130188,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148104",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in Core in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
-      "published": "2026-12-09T07:23:36.360",
-      "updated": "2026-12-14T22:19:03.353",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/576606057"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00478,
-      "epss_percentile": 0.42907,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148110",
       "aliases": [],
       "title": "",
@@ -130335,52 +130543,6 @@
       "first_seen": "2026-12-02T11:19:52.905800+00:00",
       "matched": [
         "openssl"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148099",
-      "aliases": [],
-      "title": "",
-      "description": "Information leak in Editing in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:35.440",
-      "updated": "2026-12-09T15:18:54.887",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/578051925"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00217,
-      "epss_percentile": 0.12769,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
       ],
       "match_type": "keyword",
       "tier": 1,
@@ -130970,52 +131132,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00317,
       "epss_percentile": 0.26384,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148101",
-      "aliases": [],
-      "title": "",
-      "description": "Confused deputy in FedCM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:35.807",
-      "updated": "2026-12-15T17:17:54.900",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/574633825"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00313,
-      "epss_percentile": 0.25894,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -141013,52 +141129,6 @@
       "ssvc_exploitation": "",
       "epss": 0.0031,
       "epss_percentile": 0.25534,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 36.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 10.8,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148102",
-      "aliases": [],
-      "title": "",
-      "description": "Improper input validation in Extensions in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to spoof UI elements via a crafted Chrome extension. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:35.963",
-      "updated": "2026-12-14T20:18:36.117",
-      "cvss": 5.4,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/559691619"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00212,
-      "epss_percentile": 0.11905,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -167730,52 +167800,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00237,
       "epss_percentile": 0.15564,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 34.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 8.6,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148008",
-      "aliases": [],
-      "title": "",
-      "description": "Information leak in Media in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:18.317",
-      "updated": "2026-12-09T21:41:41.403",
-      "cvss": 4.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/574903436"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00217,
-      "epss_percentile": 0.12766,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -336951,7 +336975,7 @@
       "title": "Apache Tomcat: WebSocket permessage-deflate LZ77 window de-sync",
       "description": "(Incomplete Internal State Distinction) vulnerability in Apache Tomcat when processing WebSocket messages using permessage-deflate and a message is received for which the application has not configured a handler.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: from 8.5.0 through 8.5.100, from 7.0.56 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
       "published": "2026-12-16T12:59:33.652Z",
-      "updated": "2026-12-16T12:59:33.652Z",
+      "updated": "2026-12-16T13:08:56.656Z",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
