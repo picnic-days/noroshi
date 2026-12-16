@@ -1,0 +1,154 @@
+# noroshi の collect ワークフローを 30 分ごとに workflow_dispatch で起動する（AWS Lambda + EventBridge Scheduler）。
+# GitHub Actions の schedule は混雑時に間引かれるため。手順は external-cron/README.md。
+AWSTemplateFormatVersion: "2010-09-09"
+Description: noroshi external cron (EventBridge Scheduler -> Lambda -> GitHub workflow_dispatch)
+
+Parameters:
+  GitHubRepo:
+    Type: String
+    Default: picnic-days/noroshi
+  Workflow:
+    Type: String
+    Default: collect.yml
+  Ref:
+    Type: String
+    Default: main
+  TokenParameterName:
+    Type: String
+    Default: /noroshi/github-dispatch-token
+    Description: GitHub の fine-grained PAT を入れた SSM パラメータ（SecureString）
+  ScheduleExpression:
+    Type: String
+    # GitHub 側の schedule（17・47 分）とずらす
+    Default: cron(7,37 * * * ? *)
+
+Resources:
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: read-token
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${TokenParameterName}
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: FunctionLogGroup
+    Properties:
+      FunctionName: noroshi-dispatch
+      Runtime: python3.13
+      Handler: index.handler
+      Timeout: 30
+      MemorySize: 128
+      Role: !GetAtt FunctionRole.Arn
+      Environment:
+        Variables:
+          GITHUB_REPO: !Ref GitHubRepo
+          WORKFLOW: !Ref Workflow
+          REF: !Ref Ref
+          TOKEN_PARAMETER: !Ref TokenParameterName
+      Code:
+        ZipFile: |
+          # GitHub の workflow_dispatch API を呼ぶ。HTTP 204 以外は例外
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          import boto3
+
+          _token = None
+
+
+          def _get_token():
+              global _token
+              if _token is None:
+                  ssm = boto3.client("ssm")
+                  res = ssm.get_parameter(Name=os.environ["TOKEN_PARAMETER"], WithDecryption=True)
+                  _token = res["Parameter"]["Value"]
+              return _token
+
+
+          def handler(event, context):
+              url = "https://api.github.com/repos/{}/actions/workflows/{}/dispatches".format(
+                  os.environ["GITHUB_REPO"], os.environ["WORKFLOW"]
+              )
+              req = urllib.request.Request(
+                  url,
+                  method="POST",
+                  data=json.dumps({"ref": os.environ.get("REF", "main")}).encode(),
+                  headers={
+                      "Authorization": "Bearer " + _get_token(),
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json",
+                      "User-Agent": "noroshi-dispatch",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as res:
+                      status = res.status
+              except urllib.error.HTTPError as e:
+                  # 失敗は例外にして CloudWatch Logs とエラー数メトリクスに残す
+                  raise RuntimeError(
+                      "workflow_dispatch failed: {} {}".format(e.code, e.read()[:500].decode("utf-8", "replace"))
+                  ) from e
+              if status != 204:
+                  raise RuntimeError("workflow_dispatch failed: HTTP {}".format(status))
+              return {"status": status}
+
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/noroshi-dispatch
+      RetentionInDays: 14
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: scheduler.amazonaws.com }
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: invoke
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt Function.Arn
+
+  Schedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: noroshi-dispatch
+      ScheduleExpression: !Ref ScheduleExpression
+      FlexibleTimeWindow: { Mode: "OFF" }
+      Target:
+        Arn: !GetAtt Function.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        RetryPolicy:
+          MaximumRetryAttempts: 2
+          MaximumEventAgeInSeconds: 600
+
+Outputs:
+  FunctionName:
+    Value: !Ref Function
