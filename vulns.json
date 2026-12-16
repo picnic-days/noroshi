@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T11:37:26.140269+00:00",
+  "generated_at": "2026-12-16T12:07:35.942988+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -178626,23 +178626,20 @@
     {
       "id": "CVE-2026-152713",
       "aliases": [],
-      "title": "Denial of Service in symfony/ux-calendar-link via an Endless Loop When Folding Malformed UTF-8",
+      "title": "",
       "description": "Malformed UTF-8 in the text of an event can make the pages that render its .ics link end with a fatal error. 74 consecutive UTF-8 continuation bytes (0x80 to 0xBF) in the title, description, location, URL or reminder description are enough. Each render then uses the whole memory_limit and about 3 seconds of CPU. When the text is stored, the page stays broken for every visitor until the event is fixed.\n\nIcsBuilder::fold() cuts the long lines of an ICS file with mb_strcut(). In a run of 74 or more continuation bytes, mb_strcut() returns an empty chunk. The loop then never advanced, and appended line breaks until PHP ran out of memory.\n\nApplications are not affected when malformed UTF-8 can't reach the event. For example, a Length constraint refuses it, and PostgreSQL or MySQL in strict mode refuse to store it.\n\nMalformed UTF-8 is now replaced before the line is folded.",
-      "published": "2026-12-16T10:37:50.346Z",
+      "published": "2026-12-16T11:17:56.353",
       "updated": "2026-12-16T11:17:56.353",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/ux-calendar-link",
-        "symfony/ux-calendar-link"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-152713",
+        "https://github.com/symfony/ux/commit/069c841f1e4b2320741b042b14805f3c5635f255",
         "https://github.com/symfony/ux/security/advisories/GHSA-c956-7cgr-vh3q",
-        "https://github.com/symfony/ux/commit/069c841f1e4b2320741b042b14805f3c5635f255"
+        "https://symfony.com/cve-2026-152713"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -178653,7 +178650,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
