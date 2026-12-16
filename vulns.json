@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:37:38.778216+00:00",
+  "generated_at": "2026-12-16T14:07:26.393700+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -2462,7 +2462,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】Chrome の描画ライブラリ ANGLE にバッファオーバーフロー（CVE-2026-148106）があります。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。深刻度は Chromium 基準で High、CVSS は 9.6 です。悪用は未確認で、CISA KEV には未掲載です。EPSS は 0.44% です。公開 PoC への参照は付いていますが、内容は未確認です。なお、Google の告知ページは取得がタイムアウトし、本文を読めていません。\n\n【原因の部品】ANGLE（Chromium 同梱の GL 変換層）で、開発元は Google です。ANGLE は Chromium ベースのブラウザに組み込まれています。Debian の chromium パッケージも同じ CVE を追跡しています（Debian の追跡ページで確認）。Edge や Brave など他の Chromium 系ブラウザ、Electron 製アプリへの影響と修正版は未確認です。\n\n【影響範囲】Google Chrome 159.0.8154.58 未満が対象です。プラットフォーム別の差はデスクトップ版の告知本文を読めていないため未確認です。Debian chromium の修正状況も未確認です。\n\n【対応策】\n1. 最優先は Chrome を 159.0.8154.58 以降へ更新し、ブラウザを再起動することです。chrome://settings/help で版を確認し、資産管理ツールや MDM で未更新の端末を洗い出してください。\n2. すぐ更新できない場合は、信頼できないサイトの閲覧を控えてください。更新を適用する前に、再起動を強制するポリシーを設定しておくと反映が早まります。他の Chromium 系ブラウザや Electron アプリは、各ベンダーの更新を確認してください。\n\n【各告知の関係】\n- Google Chrome Releases：元の部品である ANGLE の修正を、Chrome 159.0.8154.58 として提供しています。\n- Debian Security Tracker：組み込み製品（chromium パッケージ）の追跡で、状況は未確認です。\n- 国内の注意喚起：未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html\nhttps://security-tracker.debian.org/tracker/source-package/chromium"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-148093",
@@ -23158,6 +23158,64 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 52.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122630",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Remote Assistance allows an unauthorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:19:19.563",
+      "updated": "2026-12-16T14:04:34.407",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122630"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00691,
+      "epss_percentile": 0.54535,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T14:07:26.393700+00:00",
       "matched": [
         "windows"
       ],
@@ -45025,6 +45083,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 46.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.4,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122632",
+      "aliases": [],
+      "title": "",
+      "description": "Improper authorization in Console Window Host allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:19.807",
+      "updated": "2026-12-16T13:51:11.537",
+      "cvss": 8.2,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122632"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0039,
+      "epss_percentile": 0.35147,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T14:07:26.393700+00:00",
       "matched": [
         "windows"
       ],
