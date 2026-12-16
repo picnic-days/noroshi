@@ -1,0 +1,12 @@
+name = "noroshi-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# GitHub 側の schedule（17,47 分）とずらす。重なっても collect の concurrency で順番待ちになるだけ
+[triggers]
+crons = ["7,37 * * * *"]
+
+[vars]
+GITHUB_REPO = "picnic-days/noroshi"
+WORKFLOW = "collect.yml"
+REF = "main"

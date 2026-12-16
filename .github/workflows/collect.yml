@@ -1,4 +1,5 @@
-# 30 分ごと（GitHub の混雑で間引かれることがある）に収集し、緊急案件を LINE に通知する。
+# 30 分ごとに収集し、緊急案件を LINE に通知する。
+# schedule は混雑で間引かれるので、本番の起動は external-cron/ の外部 cron からの workflow_dispatch。schedule は予備。
 # 運用状態（通知済み ID など）は main ではなく `data` ブランチに保存する（無ければ初回実行時に作る）。
 # 必要な Secrets: LINE_CHANNEL_ACCESS_TOKEN, LINE_TO（任意: ANTHROPIC_API_KEY, NVD_API_KEY, X_BEARER_TOKEN）
 name: collect
