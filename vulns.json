@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:37:27.152621+00:00",
+  "generated_at": "2026-12-16T18:07:27.412505+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -6022,6 +6022,56 @@
         "kev": 20
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-149818",
+      "aliases": [],
+      "title": "Remote Code Execution and Denial of Service in gRPC Python (grpcio) AsyncIO Server",
+      "description": "A use after free and an uncaught exception in the AsyncIO server (grpc.aio) of gRPC Python (grpcio) allow a remote attacker who can connect to the server to cause a denial of service and, on servers with registered methods, memory corruption that can lead to remote code execution, via an HTTP/2 request whose :path header (the method name) is not valid UTF-8. The request is processed before server interceptors and handlers run, including any authentication they perform. Turning the memory corruption into code execution also requires other RPCs that the attacker has open on the same server.",
+      "published": "2026-12-16T17:43:05.598Z",
+      "updated": "2026-12-16T17:43:05.598Z",
+      "cvss": 9.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Google gRPC Python (grpcio)",
+        "grpcio"
+      ],
+      "references": [
+        "https://github.com/grpc/grpc/security/advisories/GHSA-7cp4-9h55-9589",
+        "https://github.com/grpc/grpc/commit/2bed7b30629f078bd24d29658aef6d585d754b30"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 73.4,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 18.4,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15
+      },
+      "ai_analysis": "Result is a string; parse it.【状況】gRPC Python(grpcio)の AsyncIO サーバ(grpc.aio)に脆弱性があります。HTTP/2 の :path(メソッド名)が不正な UTF-8 だと、DoS が起きます。メソッドを登録しているサーバでは、メモリ破壊が起きます。これはリモートコード実行(RCE)につながる可能性があります。この処理は、インターセプタやハンドラ(認証を含む)より前に行われます。そのため、接続できる相手なら認証なしで攻撃できます。RCE にするには、攻撃者が同じサーバ上で他の RPC も開いている必要があります。CVSS 4.0 は 9.2 です。悪用の有無は、KEV 未掲載、EPSS 未取得、公開エクスプロイト参照なしです。実際の悪用は未確認です。\n\n【原因の部品】gRPC Python(grpcio)で、開発元は gRPC プロジェクト(grpc/grpc)です。原因は use-after-free と、捕捉されない例外です。grpcio を組み込んだ他社製品や、各ディストリビューションの対応状況は未確認です。\n\n【影響範囲】\n- grpc.aio のサーバを使う Python アプリが対象です。\n- 影響バージョンの範囲は未確認です。\n- 修正バージョンも未確認です。\n- 同期型サーバ(grpc.server)とクライアントが影響を受けるかは未確認です。アドバイザリの記述は AsyncIO サーバに限られています。\n\n【対応策】\n1. 最優先でやること\n - `pip freeze` や lockfile、コンテナイメージで grpcio の使用箇所を洗い出してください。\n - その中から `grpc.aio.server` を使うサービスを特定してください。\n - 該当サービスは、GHSA-7cp4-9h55-9589 に記載の修正版へ早急に更新してください。修正版の番号は、私が確認できていません。\n - 修正コミットは 2bed7b30 です。\n - 外部やインターネットに公開しているサービスを優先してください。\n2. すぐ更新できない場合の回避策\n - 公式の回避策は未確認です。\n - 暫定対策として、gRPC ポートへの接続元を信頼できる範囲に絞ってください。\n - 可能なら、不正な :path を拒否するプロキシやゲートウェイ(Envoy など)を前段に置いてください。ただし、この方法の有効性は未検証です。\n - クラッシュや異常終了を監視してください。\n\n【各告知の関係】\n- 元の部品の修正: gRPC 開発元の GHSA と修正コミットです。これが唯一確認できた告知です。\n- 組み込み製品の更新・国内の注意喚起: 確認できませんでした。related_notices も空です。\n\n【出典】\nhttps://github.com/grpc/grpc/security/advisories/GHSA-7cp4-9h55-9589\nhttps://github.com/grpc/grpc/commit/2bed7b30629f078bd24d29658aef6d585d754b30\n\n(注)ツールの利用上限のため、アドバイザリ本文の影響バージョンと修正版を読み取れませんでした。実施前に出典で確認してください。"
     },
     {
       "id": "CVE-2026-131020",
@@ -55629,6 +55679,175 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122560",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Host Guardian Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:11.097",
+      "updated": "2026-12-16T17:44:42.003",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.29326,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122563",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows MultiPoint Services allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:11.537",
+      "updated": "2026-12-16T17:43:49.097",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122563"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00348,
+      "epss_percentile": 0.30105,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122566",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows exFAT File System allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:11.783",
+      "updated": "2026-12-16T17:37:25.683",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122566"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.29329,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119847",
       "aliases": [],
       "title": "",
@@ -83546,6 +83765,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122555",
+      "aliases": [],
+      "title": "",
+      "description": "Null pointer dereference in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:10.867",
+      "updated": "2026-12-16T17:45:40.243",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122555"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20126,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-122205",
       "aliases": [],
       "title": "",
@@ -109637,6 +109913,120 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122550",
+      "aliases": [],
+      "title": "",
+      "description": "Access of resource using incompatible type ('type confusion') in Client Server Run-time Subsystem (CSRSS) allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:10.230",
+      "updated": "2026-12-16T17:47:33.020",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122550"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37571,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122554",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows Hello allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:10.637",
+      "updated": "2026-12-16T17:46:36.173",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122554"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37567,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:07:27.412505+00:00",
       "matched": [
         "windows"
       ],
