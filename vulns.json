@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:07:33.494837+00:00",
+  "generated_at": "2026-12-16T23:03:37.326136+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -273,61 +273,6 @@
         "tier1_critical": 15,
         "kev": 20,
         "epss": 12.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-131524",
-      "aliases": [],
-      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
-      "description": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.",
-      "published": "2026-12-16T17:17:53.093",
-      "updated": "2026-12-16T21:21:24.260",
-      "cvss": 10.0,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [
-        "cisco:adaptive_security_appliance_software",
-        "cisco:secure_firewall_threat_defense"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
-      ],
-      "references": [
-        "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T18:37:26.335341+00:00",
-      "matched": [
-        "cisco-asa"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 95.0,
-      "level": "critical",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 20.0,
-        "unauth_network": 5,
-        "rce": 5,
-        "tier1_critical": 15,
-        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -1217,6 +1162,59 @@
         "epss": 15.0
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145705",
+      "aliases": [],
+      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+      "description": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+      "published": "2026-12-08T18:24:07.037",
+      "updated": "2026-12-16T22:22:09.533",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Microsoft Windows"
+      ],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+        "https://cert-portal.siemens.com/productcert/html/ssa-476645.html",
+        "https://cert-portal.siemens.com/productcert/html/ssa-774070.html",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145705",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.76908,
+      "epss_percentile": 0.99562,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T21:37:31.691044+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 81.5,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 11.5
+      },
+      "ai_analysis": "State seems reset each time. Retry in one cell.【状況】Windows の HTTP.sys に境界外読み取りの脆弱性があります（通称 iis2bleed）。認証なしでネットワーク越しにメモリ内容を読み取られる恐れがあります（CVSS 7.5）。CISA KEV に 2026-12-16 付で追加されたため、悪用ありとして扱ってください。EPSS は 0.77 です。一部の解説記事は「悪用報告なし」としていますが、KEV を優先します。\n\n【原因の部品】HTTP.sys は Windows 標準の HTTP ドライバで、IIS などが使います。開発元は Microsoft です。HTTP/2 と HTTP/3 の範囲指定応答の処理に問題があるとされます。IIS では別の条件が揃うとコード実行につながる可能性が報告されています。\n\n【影響範囲】解説記事によると、Windows 10、Windows 11、Server 2019、Server 2022、Server 2025 が対象です。Server 2016 は対象外とされています。Microsoft 公式ページは JavaScript 必須で読めなかったため、正確な対象一覧は未確認です。Siemens 製品への影響範囲も未確認です。\n\n【対応策】\n1. 2026-12-08 公開の更新プログラムを適用してください。インターネットに公開している IIS サーバを最優先にし、次に HTTP.sys を使う他のサーバを更新します。解説記事で確認できた KB は次のとおりです。\n- Server 2025: KB5134635\n- Server 2022: KB5133464\n- Server 2019: KB5134640\n- Win11 24H2/25H2: KB5135566\n- Win10 21H2/22H2: KB5134642\nKB 番号は二次情報なので、Microsoft の公式ページで照合してください。\n2. 回避策は未確認です。適用できない場合は、公開範囲を絞ることや WAF の利用を検討してください。\n\n【各告知の関係】\n- Microsoft（MSRC）: 修正の一次告知です。\n- Siemens SSA-774070: Siemens 製品向けの告知で、iis2bleed と .NET の NemesIIS（CVE-2026-142748）を扱います。\n- Siemens SSA-476645: 取得できず、内容は未確認です。\n- CISA KEV: 悪用の注意喚起です。\n\n【出典】\nhttps://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\nhttps://cert-portal.siemens.com/productcert/html/ssa-774070.html\nhttps://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-145705/"
     },
     {
       "id": "CVE-2026-123890",
@@ -3234,60 +3232,6 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 0.6
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-142383",
-      "aliases": [],
-      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
-      "description": "An improper limitation of a pathname to a restricted directory ('path traversal') vulnerability in Fortinet FortiWeb 8.0.2 through 8.0.5, FortiWeb 7.6.5 through 7.6.9, FortiWeb 7.4.10 through 7.4.13, FortiWeb 7.2.12 may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator.",
-      "published": "2026-12-09T22:17:45.913",
-      "updated": "2026-12-16T21:21:30.743",
-      "cvss": 9.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [
-        "fortinet:fortiweb"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Fortinet FortiWeb"
-      ],
-      "references": [
-        "https://fortiguard.fortinet.com/psirt/#7607",
-        "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02469,
-      "epss_percentile": 0.85287,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-10T04:09:31.089069+00:00",
-      "matched": [
-        "fortinet"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 75.0,
-      "level": "critical",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 19.6,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -7097,6 +7041,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-133968",
+      "aliases": [
+        "GHSA-qc22-rmgc-vg94"
+      ],
+      "title": "MONAILabel: Path traversal in datastore upload endpoints allows arbitrary file write",
+      "description": "Originally reported by @aws-sec-vdp at https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-cxx7-378q-5622\n\nSolved here (https://github.com/Project-MONAI/MONAILabel/pull/1915) and re-reported to generate CVE in the correct repository. \n### Impact\n\nThe `PUT /datastore/image` endpoint accepts a caller-controlled `image` query parameter that is used as the image ID without validation. `LocalDatastore.add_image()` appends the file extension to this ID, joins it onto the datastore image directory, and writes the uploaded file to the resulting path with `shutil.copy()`. Because the resolved path is never checked to be inside the datastore, a value such as `../../../tmp/x` writes the uploaded content to any location the MONAI Label process can write to. `LocalDatastore.save_label()` (`PUT /datastore/label`) builds its destination from the image ID and label tag in the same way.\n\nAn arbitrary file write can lead to remote code execution (for example by overwriting application code or adding entries to `.ssh/authorized_keys` or cron), or to denial of service by overwriting configuration files.\n\nAuthentication is disabled by default (`MONAI_LABEL_AUTH_ENABLE=False`), so in the default configuration any network client that can reach the server can exploit this. With authentication enabled, the `ANNOTATOR` role is sufficient.\n\nThis issue was originally reported privately against the MONAI repository (GHSA-cxx7-378q-5622) and is tracked here because the affected code is in MONAI Label.\n\n### Patches\n\nFixed in https://github.com/Project-MONAI/MONAILabel/pull/1915. Both `add_image()` and `save_label()` now resolve the destination (including the label tag directory) and reject any path outside the datastore image/labels directories. The `/datastore/image` endpoint also reduces the image ID to its basename and rejects empty or dot-prefixed IDs with HTTP 400. The fix will be included in the next MONAI Label release.\n\n### Workarounds\n\nUntil you can upgrade:\n\n- Enable authentication (`MONAI_LABEL_AUTH_ENABLE=True`) and do not grant the `ANNOTATOR` role to untrusted users.\n- Do not expose the MONAI Label server to untrusted networks.\n- Run the server as an unprivileged user with write access limited to the datastore directory.",
+      "published": "2026-12-16T21:47:55Z",
+      "updated": "2026-12-16T22:15:54Z",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [
+        "pip:monailabel"
+      ],
+      "vendor_products": [
+        "Project MONAI MONAI Label"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-qc22-rmgc-vg94",
+        "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+        "https://github.com/Project-MONAI/MONAILabel/pull/1915",
+        "https://github.com/Project-MONAI/MONAILabel/commit/113527bf638585ee5de6a1839b985829331ea272",
+        "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-11-23",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.78206,
+      "epss_percentile": 0.99591,
+      "x_mentions": null,
+      "sources": [
+        "ghsa",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-23T22:15:47.592639+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 70.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20,
+        "epss": 11.7
+      },
+      "ai_analysis": "【状況】MONAI Label の `PUT /datastore/image` と `/datastore/label` にパストラバーサルがあり、任意の場所にファイルを書き込めます。その結果、リモートコード実行やDoSにつながる恐れがあります。CISA KEVに登録済み（2026-11-23）なので、悪用が確認されています。EPSSは0.78、CVSS 4.0は9.3です。認証はデフォルトで無効（`MONAI_LABEL_AUTH_ENABLE=False`）です。そのため、サーバに到達できるクライアントなら認証なしで攻撃できます。ランサムウェアでの利用は確認されていません。\n\n【原因の部品】MONAI Label（開発元は Project-MONAI。pip の `monailabel`）の `LocalDatastore.add_image()` と `save_label()` に原因があります。組み込み製品は未確認です。\n\n【影響範囲】`pip:monailabel` が対象です。影響を受けるバージョンの範囲は未確認です。認証を有効にしても、ANNOTATOR ロールがあれば悪用できます。\n\n【対応策】\n1. 最優先: 次のとおり対応してください。\n・`pip list` や lockfile で `monailabel` を使っているか確認します。\n・サーバがネットワークに公開されていないか確認します。\n・修正は PR #1915 で入りましたが、正式リリース版の番号は未確認です。公開記述では「次のリリースに含まれる」とされています。\n・PyPIや GitHub のリリースを確認して、修正版へ更新してください。\n・修正版が出ていない間は、PR #1915 を含むコミット（113527bf）を取り込む方法があります。\n・公開済みの環境では、侵害の有無も調べてください。具体的には次を確認します。\n　- datastore 外への不審なファイル作成\n　- `.ssh/authorized_keys` や cron の改ざん\n　- 不審なアプリコードの変更\n　- `PUT /datastore/image` と `/datastore/label` のアクセスログにある `../`\n2. 回避策:\n・`MONAI_LABEL_AUTH_ENABLE=True` にし、ANNOTATOR ロールを信頼できないユーザーに付与しないでください。\n・信頼できないネットワークには公開しないでください。\n・サーバは非特権ユーザーで動かし、書き込み権限は datastore ディレクトリだけにしてください。\n\n【各告知の関係】\n・MONAI Label GHSA-qc22-rmgc-vg94（元の部品の修正）: こちらが CVE を割り当てたリポジトリの正式な告知です。\n・MONAI GHSA-cxx7-378q-5622（元の報告）: AWS の脆弱性報告窓口 @aws-sec-vdp が最初に報告したものです。MONAI Label 側へ再報告され、同じ件として扱われています。\n・AWS ブログ: 関連する解説と見られますが、取得できず内容は未確認です。\n・国内の注意喚起や組み込み製品のベンダー告知: 未確認です。\n\n【出典】\nhttps://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94\nhttps://github.com/Project-MONAI/MONAILabel/pull/1915\n\n注: 取得ツールの利用上限に達したため、上記は通知データの記載に基づきます。ページ本体は確認できていません。"
+    },
+    {
       "id": "CVE-2026-132165",
       "aliases": [
         "GHSA-rxxp-22w8-2353"
@@ -7150,62 +7151,6 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 2.5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-133968",
-      "aliases": [],
-      "title": "Project MONAI MONAI Label Path Traversal Vulnerability",
-      "description": "monailabel (aka MONAI Label) before 0.8.6 allows directory traversal, with resultant remote code execution, via the image parameter to the PUT /datastore/image endpoint, as exploited in the wild starting in September 2026.",
-      "published": "2026-11-20T19:18:51.670",
-      "updated": "2026-11-24T15:17:20.847",
-      "cvss": 9.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [
-        "monai:monai_label"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Project MONAI MONAI Label"
-      ],
-      "references": [
-        "https://github.com/Project-MONAI/MONAILabel/pull/1915",
-        "https://github.com/Project-MONAI/MONAILabel/releases/tag/0.8.6",
-        "https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94",
-        "https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382",
-        "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133968",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-133968"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-11-23",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.49795,
-      "epss_percentile": 0.98916,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-23T22:15:47.592639+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 67.1,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 10,
-        "cvss": 19.6,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20,
-        "epss": 7.5
       },
       "ai_analysis": ""
     },
@@ -7264,53 +7209,6 @@
         "rce": 5,
         "kev": 20,
         "epss": 8.5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-145705",
-      "aliases": [],
-      "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
-      "description": "Microsoft Windows contains an out-of-bounds read vulnerability in HTTP.sys that allows an unauthenticated remote attacker to disclose sensitive memory by sending crafted HTTP requests.",
-      "published": "2026-12-16",
-      "updated": "2026-12-16",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Microsoft Windows"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-16",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.76908,
-      "epss_percentile": 0.99562,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T21:37:31.691044+00:00",
-      "matched": [
-        "windows"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 66.5,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 30,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 11.5
       },
       "ai_analysis": ""
     },
@@ -19589,6 +19487,53 @@
         "cvss": 19.6,
         "unauth_network": 5,
         "epss": 1.3
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-142383",
+      "aliases": [],
+      "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+      "description": "Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may allow an unauthenticated remote attacker to bypass authentication and execute requests as an administrator.",
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Fortinet FortiWeb"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.02469,
+      "epss_percentile": 0.85287,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-10T04:09:31.089069+00:00",
+      "matched": [
+        "fortinet"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 55.4,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -74940,6 +74885,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-149647",
+      "aliases": [],
+      "title": "",
+      "description": "PSR-7 doesn't keep the query params of a server request in sync with its URI. HttpFoundationFactory::createRequest() took the QUERY_STRING server parameter from the URI, and the query bag from the params. With RoadRunner and runtime/roadrunner-symfony-nyholm, a # in the request target ends the query of the URI, but not the query params. nginx, Caddy and Traefik forward such a # with their default configuration. UriSigner and the cache key of HttpCache then read other values than FragmentListener and the controllers.\n\nA client can add parameters after a # to a signed URL, and the signature still matches:\n- A signed /_fragment URL, like the URL of a hinclude fragment in a page, runs another controller with chosen arguments. On 6.4, the controller resolver only triggers a deprecation when the callable isn't an allowed controller. So adding #&_path=... lets the client call any PHP callable, like system(). On 7.4 and later, the client can only call the controllers of the application.\n- A signed link accepts parameters chosen by the client.\n- HttpCache stores a page under the URL of another page.\n\nApplications that don't use the PSR-7 bridge aren't affected. Versions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nQUERY_STRING is now built from the query params when they differ from the query of the URI. It's kept as is when the params are empty, since some implementations don't fill them. PsrHttpFactory also encodes a # of the query string, instead of letting it start a fragment of the URI.",
+      "published": "2026-12-16T09:17:52.927",
+      "updated": "2026-12-16T22:22:14.743",
+      "cvss": 9.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/e2f2a86d3ff392a2838a5ac2f44192f511143b4f",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-2gcx-4v3c-p5jr",
+        "https://symfony.com/cve-2026-149647"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00653,
+      "epss_percentile": 0.52923,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 44.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 18.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-135150",
       "aliases": [],
       "title": "",
@@ -75418,52 +75410,6 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 14.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-149647",
-      "aliases": [],
-      "title": "",
-      "description": "PSR-7 doesn't keep the query params of a server request in sync with its URI. HttpFoundationFactory::createRequest() took the QUERY_STRING server parameter from the URI, and the query bag from the params. With RoadRunner and runtime/roadrunner-symfony-nyholm, a # in the request target ends the query of the URI, but not the query params. nginx, Caddy and Traefik forward such a # with their default configuration. UriSigner and the cache key of HttpCache then read other values than FragmentListener and the controllers.\n\nA client can add parameters after a # to a signed URL, and the signature still matches:\n- A signed /_fragment URL, like the URL of a hinclude fragment in a page, runs another controller with chosen arguments. On 6.4, the controller resolver only triggers a deprecation when the callable isn't an allowed controller. So adding #&_path=... lets the client call any PHP callable, like system(). On 7.4 and later, the client can only call the controllers of the application.\n- A signed link accepts parameters chosen by the client.\n- HttpCache stores a page under the URL of another page.\n\nApplications that don't use the PSR-7 bridge aren't affected. Versions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nQUERY_STRING is now built from the query params when they differ from the query of the URI. It's kept as is when the params are empty, since some implementations don't fill them. PsrHttpFactory also encodes a # of the query string, instead of letting it start a fragment of the URI.",
-      "published": "2026-12-16T09:17:52.927",
-      "updated": "2026-12-16T09:17:52.927",
-      "cvss": 9.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/symfony/symfony/commit/e2f2a86d3ff392a2838a5ac2f44192f511143b4f",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-2gcx-4v3c-p5jr",
-        "https://symfony.com/cve-2026-149647"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 44.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 18.4,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -91081,6 +91027,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-125505",
+      "aliases": [],
+      "title": "",
+      "description": "Null pointer dereference in Microsoft Windows Search Component allows an authorized attacker to execute code locally.",
+      "published": "2026-12-08T18:20:28.143",
+      "updated": "2026-12-16T22:12:11.483",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125505"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.2012,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-122205",
       "aliases": [],
       "title": "",
@@ -95902,6 +95905,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-151736",
+      "aliases": [],
+      "title": "",
+      "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. As the HTML5 specification says, this parser creates the unclosed formatting elements, like <b>, again in each block that follows them. The specification caps the copies of identical elements at three, but not the copies of elements that have distinct attributes. The default input limit, maxInputLength, then doesn't bound the size of the tree.\n\n8 KB of input, like 400 distinct <b id=N> tags followed by <p> tags, exhaust a memory limit of 128 MB. 20 KB take about 30 seconds and 1.8 GB. This happens with the default configuration, in every context and whatever the allowed elements. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, isn't affected.\n\nNativeParser now renames the formatting tags before parsing, so that the parser handles them as ordinary elements, and renames them back after. Well-formed documents give the same output. For badly nested formatting tags, the output is now close to the one of MastermindsParser.",
+      "published": "2026-12-16T09:18:00.280",
+      "updated": "2026-12-16T22:22:18.420",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/60bcba07ad0fd2ba2440e3aa3ea90fe90a273e7a",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-q77m-ghh9-xjvj",
+        "https://symfony.com/cve-2026-151736"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00653,
+      "epss_percentile": 0.52923,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "php"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 43.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 17.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-141116",
       "aliases": [],
       "title": "",
@@ -97235,52 +97285,6 @@
         "cvss": 18.2,
         "unauth_network": 5,
         "epss": 0.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-151736",
-      "aliases": [],
-      "title": "",
-      "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. As the HTML5 specification says, this parser creates the unclosed formatting elements, like <b>, again in each block that follows them. The specification caps the copies of identical elements at three, but not the copies of elements that have distinct attributes. The default input limit, maxInputLength, then doesn't bound the size of the tree.\n\n8 KB of input, like 400 distinct <b id=N> tags followed by <p> tags, exhaust a memory limit of 128 MB. 20 KB take about 30 seconds and 1.8 GB. This happens with the default configuration, in every context and whatever the allowed elements. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, isn't affected.\n\nNativeParser now renames the formatting tags before parsing, so that the parser handles them as ordinary elements, and renames them back after. Well-formed documents give the same output. For badly nested formatting tags, the output is now close to the one of MastermindsParser.",
-      "published": "2026-12-16T09:18:00.280",
-      "updated": "2026-12-16T09:18:00.280",
-      "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/symfony/symfony/commit/60bcba07ad0fd2ba2440e3aa3ea90fe90a273e7a",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-q77m-ghh9-xjvj",
-        "https://symfony.com/cve-2026-151736"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "php"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 43.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 17.4,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -122775,6 +122779,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-131524",
+      "aliases": [],
+      "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+      "description": "Cisco Secure Firewall ASA Software and Secure Firewall FTD Software contain a heap-based buffer overflow vulnerability that could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.",
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-16",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:37:26.335341+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 40,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "GHSA-chh9-97qr-vcxr",
       "aliases": [],
       "title": "Malicious code in sanka-baileyss (npm)",
@@ -141993,6 +142042,285 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-149630",
+      "aliases": [],
+      "title": "",
+      "description": "ErrorListener of HttpKernel and ErrorHandler log exceptions with a message that quotes the message of the exception. They pass the exception itself as the exception entry of the context. PSR-3 loggers replace placeholders like {exception} in the logged message with the entries of the context. Each {exception} in the message of the exception was then replaced with the whole exception, trace included.\n\nMany exception messages quote client input. On Symfony 5.4 to 8.1, a GET request to an unknown URL is enough. The 404 error quotes the path and the Referer header, and ErrorListener logs this error at the error level. With the default logger of FrameworkBundle, 15 KB of path and Referer log 38 MB, and 22 KB exhaust a memory limit of 128 MB. Monolog does the same when a handler uses PsrLogMessageProcessor. MonologBundle adds this processor by default to the handlers that don't wrap another handler, like stream handlers. The production config of the MonologBundle recipe doesn't log 404 errors, but it logs other errors, like 5xx ones. At the default header limits of nginx and Apache, one request still logs about 2400 times its size, which can fill a disk.\n\nSymfony 8.2 logs 4xx errors at the warning level, which the default logger doesn't record. With the default logger, the attack then needs an uncaught exception whose message quotes client input. Loggers that record warnings still log the 404 error.\n\nConsoleFormatter of the Monolog bridge formats the logs that console commands print. Since Symfony 5.4.54, 6.4.45, 7.4.18 and 8.1.6, it removed control characters from a message before it replaced placeholders. {exception\\x01} then became {exception} after the message was logged, whatever the code that logged it did.\n\nSince version 3.2, the symfony/debug package has the same code in its ErrorHandler. This package isn't maintained anymore.\n\nErrorListener and ErrorHandler now write {exception} as { exception } in the message they log, so that loggers don't replace it. The exception itself is unchanged. On 8.2, InlineFragmentRenderer does the same when it logs the failure of a fragment that has an alt URI. ConsoleFormatter now looks for placeholders in the message as it was logged, before it removes control characters.",
+      "published": "2026-12-16T09:17:51.487",
+      "updated": "2026-12-16T22:22:13.620",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/3c147e45e7379f9895048e62a76e929e675fc44d",
+        "https://github.com/symfony/symfony/commit/d22346d6a6c5156579ca5f5b8fa030461d9e7ebb",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-2hvp-j574-xwc3",
+        "https://symfony.com/cve-2026-149630"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.007,
+      "epss_percentile": 0.54884,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 12.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-149648",
+      "aliases": [],
+      "title": "",
+      "description": "PSR-7 keeps X_Forwarded_For and X-Forwarded-For apart, but HeaderBag reads _ as -. So HttpFoundationFactory::createRequest() let a header sent by the client replace a header set by the trusted proxy, or take its place. RoadRunner also copies every header to the HTTP_* server parameters.\n\nHAProxy and Envoy forward header names that contain underscores by default. Behind them, a client can send X_Forwarded_Host and choose the host of each request, even when the proxy removes the X-Forwarded-* headers. With X_Forwarded_For, the client chooses its IP on part of the requests, since RoadRunner orders headers at random. When X-Forwarded-Host is trusted and trusted_hosts isn't set, the client also chooses the host of absolute URLs, like the links of password reset emails. nginx, Traefik and Caddy drop such header names, so applications behind them aren't affected.\n\nVersions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nLike web servers do, the bridge now ignores header names that contain an underscore, and the HTTP_* server parameters they map to. Applications that received such headers through the bridge, like X_Api_Key, no longer see them, as behind nginx or Apache.",
+      "published": "2026-12-16T09:17:53.077",
+      "updated": "2026-12-16T22:22:14.883",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/42127b059b8d217b92b7c629298a594b0701e146",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-r463-gxvq-f2vj",
+        "https://symfony.com/cve-2026-149648"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00653,
+      "epss_percentile": 0.52919,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 12.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-135902",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect implementation of authentication algorithm vulnerability in Apache Tomcat allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M5 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected:\nfrom 8.5.71 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T17:17:51.480",
+      "updated": "2026-12-16T22:21:18.237",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/35"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00448,
+      "epss_percentile": 0.40626,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-136767",
+      "aliases": [],
+      "title": "",
+      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat due to processing a bare LF.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M20 through 11.0.29, from 10.1.24 through 10.1.62, from 9.0.89 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 90.125, which fixes the issue.",
+      "published": "2026-12-15T17:17:51.877",
+      "updated": "2026-12-16T22:21:21.610",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/wdnj1fkyhhsocj5y1723xfskk0o39qyo",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/37"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0038,
+      "epss_percentile": 0.33936,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-136989",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect object recycling and re-use vulnerability in Apache Tomcat when an HTTP/2 stream is closed during async processing can lead to request/response mix-up.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M23 through 11.0.29, from 10.1.27 through 10.1.62, from 9.0.92 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
+      "published": "2026-12-15T17:17:52.097",
+      "updated": "2026-12-16T22:21:21.770",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/gwthv2l8fj3k6d47nxyyqvpsscstxhch",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/39"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00423,
+      "epss_percentile": 0.38427,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138046",
+      "aliases": [],
+      "title": "",
+      "description": "Authentication bypass using an alternate path or channel vulnerability in Apache Tomcat processing requests with a trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.1 through 11.0.29, from 10.1.32 through 10.1.62, from 9.0.97 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
+      "published": "2026-12-15T18:17:53.063",
+      "updated": "2026-12-16T22:21:25.310",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/43"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00507,
+      "epss_percentile": 0.44896,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 38.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-129291",
       "aliases": [],
       "title": "",
@@ -143789,95 +144117,47 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-149630",
+      "id": "CVE-2026-94232",
       "aliases": [],
       "title": "",
-      "description": "ErrorListener of HttpKernel and ErrorHandler log exceptions with a message that quotes the message of the exception. They pass the exception itself as the exception entry of the context. PSR-3 loggers replace placeholders like {exception} in the logged message with the entries of the context. Each {exception} in the message of the exception was then replaced with the whole exception, trace included.\n\nMany exception messages quote client input. On Symfony 5.4 to 8.1, a GET request to an unknown URL is enough. The 404 error quotes the path and the Referer header, and ErrorListener logs this error at the error level. With the default logger of FrameworkBundle, 15 KB of path and Referer log 38 MB, and 22 KB exhaust a memory limit of 128 MB. Monolog does the same when a handler uses PsrLogMessageProcessor. MonologBundle adds this processor by default to the handlers that don't wrap another handler, like stream handlers. The production config of the MonologBundle recipe doesn't log 404 errors, but it logs other errors, like 5xx ones. At the default header limits of nginx and Apache, one request still logs about 2400 times its size, which can fill a disk.\n\nSymfony 8.2 logs 4xx errors at the warning level, which the default logger doesn't record. With the default logger, the attack then needs an uncaught exception whose message quotes client input. Loggers that record warnings still log the 404 error.\n\nConsoleFormatter of the Monolog bridge formats the logs that console commands print. Since Symfony 5.4.54, 6.4.45, 7.4.18 and 8.1.6, it removed control characters from a message before it replaced placeholders. {exception\\x01} then became {exception} after the message was logged, whatever the code that logged it did.\n\nSince version 3.2, the symfony/debug package has the same code in its ErrorHandler. This package isn't maintained anymore.\n\nErrorListener and ErrorHandler now write {exception} as { exception } in the message they log, so that loggers don't replace it. The exception itself is unchanged. On 8.2, InlineFragmentRenderer does the same when it logs the failure of a fragment that has an alt URI. ConsoleFormatter now looks for placeholders in the message as it was logged, before it removes control characters.",
-      "published": "2026-12-16T09:17:51.487",
-      "updated": "2026-12-16T09:17:51.487",
-      "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
+      "description": "Improper input validation vulnerability in Apache Tomcat due to incomplete fix for CVE-2026-65637.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.25 through 11.0.29, from 10.1.58 through 10.1.62, from 9.0.121 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T17:17:59.777",
+      "updated": "2026-12-16T22:22:34.467",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
       "cpes": [],
       "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/symfony/symfony/commit/3c147e45e7379f9895048e62a76e929e675fc44d",
-        "https://github.com/symfony/symfony/commit/d22346d6a6c5156579ca5f5b8fa030461d9e7ebb",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-2hvp-j574-xwc3",
-        "https://symfony.com/cve-2026-149630"
+        "https://lists.apache.org/thread.html/w09fr7bl10hbmd08x0vw5xhvcn3y5khg"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00279,
+      "epss_percentile": 0.21452,
       "x_mentions": null,
       "sources": [
         "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
-        "nginx"
+        "tomcat"
       ],
       "match_type": "keyword",
-      "tier": 1,
+      "tier": 2,
       "score": 38.6,
       "level": "medium",
       "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 12.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-149648",
-      "aliases": [],
-      "title": "",
-      "description": "PSR-7 keeps X_Forwarded_For and X-Forwarded-For apart, but HeaderBag reads _ as -. So HttpFoundationFactory::createRequest() let a header sent by the client replace a header set by the trusted proxy, or take its place. RoadRunner also copies every header to the HTTP_* server parameters.\n\nHAProxy and Envoy forward header names that contain underscores by default. Behind them, a client can send X_Forwarded_Host and choose the host of each request, even when the proxy removes the X-Forwarded-* headers. With X_Forwarded_For, the client chooses its IP on part of the requests, since RoadRunner orders headers at random. When X-Forwarded-Host is trusted and trusted_hosts isn't set, the client also chooses the host of absolute URLs, like the links of password reset emails. nginx, Traefik and Caddy drop such header names, so applications behind them aren't affected.\n\nVersions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nLike web servers do, the bridge now ignores header names that contain an underscore, and the HTTP_* server parameters they map to. Applications that received such headers through the bridge, like X_Api_Key, no longer see them, as behind nginx or Apache.",
-      "published": "2026-12-16T09:17:53.077",
-      "updated": "2026-12-16T09:17:53.077",
-      "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/symfony/symfony/commit/42127b059b8d217b92b7c629298a594b0701e146",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-r463-gxvq-f2vj",
-        "https://symfony.com/cve-2026-149648"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 38.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 12.6,
-        "unauth_network": 5
+        "popularity": 14.0,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -147841,6 +148121,190 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-118580",
+      "aliases": [],
+      "title": "",
+      "description": "Improper neutralization of whitespace vulnerability in Apache Tomcat allowed the LockoutRealm to be bypassed.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.\nNote: Tomcat 11.0.28 was not released",
+      "published": "2026-12-15T17:17:49.087",
+      "updated": "2026-12-16T22:19:07.347",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/xbrmv3lpwjkc3tfyvr7b22zqztxnpfz6",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/29"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00392,
+      "epss_percentile": 0.35287,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-135281",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer under-read vulnerability in Apache Tomcat meant that a large non-blocking write could result in the response body being split between the current request and the next request received on that connection leading most likely to failure of the second request and possibly leakage of data from the first response to the second.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 and 9.0.125, which fixes the issue.",
+      "published": "2026-12-15T17:17:51.210",
+      "updated": "2026-12-16T22:21:12.550",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/y54j4rdgj7gknsz5jh8r9kkjc758vyqd",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/33"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00369,
+      "epss_percentile": 0.32621,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-135329",
+      "aliases": [],
+      "title": "",
+      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat's AJP connector.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.2.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.55 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T17:17:51.353",
+      "updated": "2026-12-16T22:21:15.637",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/hlkg9dzkl2vj8tjlcm7c61bykpfk77r2",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/34"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00387,
+      "epss_percentile": 0.34762,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-137115",
+      "aliases": [],
+      "title": "",
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat caused by incorrect processing of the request URL during an asynchronous dispatch.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M22 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: from 8.5.16 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T18:17:52.543",
+      "updated": "2026-12-16T22:21:21.920",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/bjbjxfxwvkmxo5x6yctn3234x6bnkwpk",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/41"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00387,
+      "epss_percentile": 0.34761,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-95691",
       "aliases": [],
       "title": "",
@@ -148208,6 +148672,52 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 16.2,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-140028",
+      "aliases": [],
+      "title": "",
+      "description": "Improper enforcement of message integrity during transmission in a communication channel vulnerability in Apache Tomcat allowed unencrypted cluster messages to be processed when TLS encryption and multicast membership was configured.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.28 through 11.0.29, 10.1.62, 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fixes the issue.",
+      "published": "2026-12-15T18:17:53.323",
+      "updated": "2026-12-16T22:21:28.260",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/qgqsmm0hrdg9mlz15mw934r7db201py8",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/44"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0021,
+      "epss_percentile": 0.11554,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
         "epss": 0.0
       },
       "ai_analysis": ""
@@ -166160,7 +166670,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Sentinel, the Redis transport of Messenger connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the messages then went in clear to anyone on the network path to the master. The same happened when the sentinel is reached through a Unix socket.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. This also applies when the sentinel is reached through a Unix socket. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
       "published": "2026-12-16T09:17:53.760",
-      "updated": "2026-12-16T09:17:53.760",
+      "updated": "2026-12-16T22:22:15.567",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -166177,8 +166687,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00275,
+      "epss_percentile": 0.20893,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -166196,7 +166706,8 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.4,
-        "unauth_network": 5
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -166206,7 +166717,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Cluster, the Redis transport of Messenger connected to the seed nodes over TLS. But with phpredis, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. The password and all the messages then went in clear to anyone on the network path to the nodes.\n\nThe connections to the nodes of a Redis Cluster now use TLS too. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
       "published": "2026-12-16T09:17:53.883",
-      "updated": "2026-12-16T09:17:53.883",
+      "updated": "2026-12-16T22:22:15.680",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -166223,8 +166734,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00275,
+      "epss_percentile": 0.20893,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -166242,7 +166753,8 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.4,
-        "unauth_network": 5
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -166992,7 +167504,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Sentinel, Symfony connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the data then went in clear to anyone on the network path to the master.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Predis and Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
       "published": "2026-12-16T09:17:52.220",
-      "updated": "2026-12-16T09:17:52.220",
+      "updated": "2026-12-16T22:22:14.077",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -167009,8 +167521,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00275,
+      "epss_percentile": 0.20893,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -167028,7 +167540,8 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.4,
-        "unauth_network": 5
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -167038,7 +167551,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Cluster, Symfony connected to the seed nodes over TLS. But with phpredis RedisCluster, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. phpredis older than 5.3.2 can't use TLS for the nodes of a cluster, with or without these options. The password and all the data then went in clear to anyone on the network path to the nodes.\n\nWith Predis < 2.4, the connections to the nodes reached through MOVED redirects used plain TCP too, even with ssl[...] options.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nThe connections to the nodes of a Redis Cluster now use TLS too, with phpredis and with Predis. With phpredis older than 5.3.2, a rediss: DSN with Redis Cluster now throws a CacheException, since these versions can't use TLS for the nodes. Upgrade the extension to 5.3.2 or higher, or use Predis. The Predis part is fixed by the patch for GHSA-85w3-pj39-qc55. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
       "published": "2026-12-16T09:17:52.523",
-      "updated": "2026-12-16T09:17:52.523",
+      "updated": "2026-12-16T22:22:14.357",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -167055,8 +167568,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00275,
+      "epss_percentile": 0.20892,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -167074,7 +167587,8 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.4,
-        "unauth_network": 5
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -167084,7 +167598,7 @@
       "title": "",
       "description": "PdoSessionHandler accepts a database URL, like the DATABASE_URL that Doctrine DBAL uses, and turns it into a PDO DSN. For PostgreSQL, it ignored the query string of the URL. The sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options were then dropped silently. For example, pgsql://app:secret@db.example/app?sslmode=verify-full&sslrootcert=/etc/ca.pem became pgsql:host=db.example;dbname=app;.\n\nlibpq then used its default mode, prefer. In this mode, libpq doesn't verify the certificate of the server, and connects without TLS when the server refuses TLS. An attacker on the network path between the application and PostgreSQL could refuse TLS or present any certificate. They then got the password of the database and could read and change the session data. Doctrine DBAL keeps these options for the same URL, so the connections of the application looked protected.\n\nApplications are affected when they configure PdoSessionHandler with a PostgreSQL URL that sets these options, for example with framework.session.handler_id: '%env(DATABASE_URL)%'.\n\nPdoSessionHandler now keeps the sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options of PostgreSQL URLs, like Doctrine DBAL. A server that doesn't satisfy the requested mode now fails the connection.",
       "published": "2026-12-16T09:17:58.790",
-      "updated": "2026-12-16T09:17:58.790",
+      "updated": "2026-12-16T22:22:17.017",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -167101,8 +167615,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00264,
+      "epss_percentile": 0.19234,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -167120,7 +167634,8 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.4,
-        "unauth_network": 5
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -173649,49 +174164,6 @@
         "popularity": 21.0,
         "cvss": 14.0,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-125505",
-      "aliases": [],
-      "title": "",
-      "description": "Null pointer dereference in Microsoft Windows Search Component allows an authorized attacker to execute code locally.",
-      "published": "2026-12-08T18:20:28.143",
-      "updated": "2026-12-08T23:18:13.880",
-      "cvss": 7.0,
-      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125505"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "windows"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 35.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 14.0
       },
       "ai_analysis": ""
     },
@@ -181028,6 +181500,190 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-132614",
+      "aliases": [],
+      "title": "",
+      "description": "Missing release of resource after effective lifetime vulnerability in Apache Tomcat enables DoS via connection exhaustion when HTTP/2 sendfile is used.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.19 through 9.0.124. \n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T17:17:49.667",
+      "updated": "2026-12-16T22:20:58.393",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/fxp0qgv78d2ww3xj7l9ynjjycycx7s0y",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/30"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00399,
+      "epss_percentile": 0.36002,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 34.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-133868",
+      "aliases": [],
+      "title": "",
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M26 through 11.0.29, from 10.1.30 through 10.1.62, 9.0.95 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.",
+      "published": "2026-12-15T17:17:50.253",
+      "updated": "2026-12-16T22:21:04.150",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/ds5j824dswo71f7cqcwjy9ydrtd4hc02",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/31"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0038,
+      "epss_percentile": 0.33936,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 34.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-137599",
+      "aliases": [],
+      "title": "",
+      "description": "Inefficient Algorithmic Complexity vulnerability in Apache Tomact when normalizing the context path after a call to AsyncContext.dispatch() could trigger a DoS.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124,.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: from 8.5.0 through 8.5.100, from 7.0.58 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
+      "published": "2026-12-15T18:17:52.840",
+      "updated": "2026-12-16T22:21:24.993",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/9sxgll3gpmxs94dt11cznt8vl9n7wbt4",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/40"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00423,
+      "epss_percentile": 0.38427,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 34.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-137918",
+      "aliases": [],
+      "title": "",
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0-M14 through 9.0.124, from 8.5.9 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30. 10.1.63, 9.0.125, which fix the issue.",
+      "published": "2026-12-15T18:17:52.953",
+      "updated": "2026-12-16T22:21:25.157",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://lists.apache.org/thread.html/7tz0h068kck2brfmjf8zlhwcxnoyp16y",
+        "http://www.openwall.com/lists/oss-security/2026/12/15/42"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00435,
+      "epss_percentile": 0.39484,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 34.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-59374",
       "aliases": [],
       "title": "",
@@ -187980,6 +188636,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-140286",
+      "aliases": [],
+      "title": "",
+      "description": "An attacker who can reach an exposed Beats listener on port 5044, such as one deployed behind one of the public Kubernetes ingress examples, connects without presenting a client certificate. Because client authentication was optional, the TLS handshake completes and the attacker can submit arbitrary Beats-compatible events directly into the Logstash pipeline, or send malformed or high-volume traffic to the open port.",
+      "published": "2026-12-15T22:19:42.947",
+      "updated": "2026-12-16T22:21:28.593",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00476,
+      "epss_percentile": 0.427,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 32.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147856",
       "aliases": [],
       "title": "",
@@ -188528,53 +189229,6 @@
         "cvss": 6.8,
         "unauth_network": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-140286",
-      "aliases": [],
-      "title": "CISA Malcolm Missing Authentication for Critical Function",
-      "description": "An attacker who can reach an exposed Beats listener on port 5044, such as one deployed behind one of the public Kubernetes ingress examples, connects without presenting a client certificate. Because client authentication was optional, the TLS handshake completes and the attacker can submit arbitrary Beats-compatible events directly into the Logstash pipeline, or send malformed or high-volume traffic to the open port.",
-      "published": "2026-12-15T20:15:21.823Z",
-      "updated": "2026-12-15T22:19:42.947",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "CISA Malcolm"
-      ],
-      "references": [
-        "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 32.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 13.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -195333,6 +195987,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-151732",
+      "aliases": [],
+      "title": "",
+      "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. This parser calls the SVG link attribute xlink:href. This name wasn't in the list of URL attributes, so no URL policy applied to it. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, calls the same attribute href, so the URL policy applies there.\n\nWhen an application allows the svg element and the xlink:href attribute, <svg><a xlink:href=\"javascript:alert(1)\"> is kept as is. A click on the link runs the script in the origin of the page. The allowed link schemes and hosts are bypassed too.\n\nxlink:href is now sanitized like href.",
+      "published": "2026-12-16T09:17:59.703",
+      "updated": "2026-12-16T22:22:17.887",
+      "cvss": 2.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/193c65033a731e0e7d941eaacf457924af0f1839",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-8w3v-hpwf-3rjg",
+        "https://symfony.com/cve-2026-151732"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00725,
+      "epss_percentile": 0.55784,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "php"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 30.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 4.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-16132",
       "aliases": [],
       "title": "Drupal Icon API (Icon API: Menu) Stored XSS via unsanitized Title Wrapper Class",
@@ -195592,52 +196293,6 @@
       "first_seen": "2026-12-16T09:43:36.440123+00:00",
       "matched": [
         "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 30.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 4.2,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-151732",
-      "aliases": [],
-      "title": "",
-      "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. This parser calls the SVG link attribute xlink:href. This name wasn't in the list of URL attributes, so no URL policy applied to it. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, calls the same attribute href, so the URL policy applies there.\n\nWhen an application allows the svg element and the xlink:href attribute, <svg><a xlink:href=\"javascript:alert(1)\"> is kept as is. A click on the link runs the script in the origin of the page. The allowed link schemes and hosts are bypassed too.\n\nxlink:href is now sanitized like href.",
-      "published": "2026-12-16T09:17:59.703",
-      "updated": "2026-12-16T09:17:59.703",
-      "cvss": 2.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/symfony/symfony/commit/193c65033a731e0e7d941eaacf457924af0f1839",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-8w3v-hpwf-3rjg",
-        "https://symfony.com/cve-2026-151732"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "php"
       ],
       "match_type": "keyword",
       "tier": 1,
@@ -201088,57 +201743,6 @@
         "popularity": 14.0,
         "cvss": 14.8,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-154355",
-      "aliases": [],
-      "title": "vLLM 0.34.0 through 0.35.0 ReDoS via sanitize_message Path Redaction",
-      "description": "vLLM 0.34.0 through 0.35.0 contains an inefficient regular expression vulnerability in sanitize_message() that allows unauthenticated attackers to block API workers by triggering superlinear backtracking. Attackers can send API requests with a long /a/a/a model field string, producing an error message that stalls the worker for seconds to minutes, causing denial of service.",
-      "published": "2026-12-16T18:04:03.927Z",
-      "updated": "2026-12-16T18:19:20.713",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "vllm-project vllm"
-      ],
-      "references": [
-        "https://github.com/vllm-project/vllm/pull/60233",
-        "https://github.com/vllm-project/vllm/security/advisories/GHSA-f2g9-pmwr-xwc7",
-        "https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/serve/exception_handling/utils.py#L7-L16",
-        "https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/openai/models/serving.py#L55-L62",
-        "https://www.vulncheck.com/advisories/vllm-0.34.0-through-0.35.0-redos-via-sanitize-message-path-redaction"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T18:37:26.335341+00:00",
-      "matched": [
-        "vllm"
-      ],
-      "match_type": "exact",
-      "tier": 3,
-      "score": 28.8,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 10,
-        "cvss": 13.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -208039,6 +208643,54 @@
         "cvss": 13.8,
         "unauth_network": 5,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154355",
+      "aliases": [],
+      "title": "",
+      "description": "vLLM 0.34.0 through 0.35.0 contains an inefficient regular expression vulnerability in sanitize_message() that allows unauthenticated attackers to block API workers by triggering superlinear backtracking. Attackers can send API requests with a long /a/a/a model field string, producing an error message that stalls the worker for seconds to minutes, causing denial of service.",
+      "published": "2026-12-16T18:19:20.510",
+      "updated": "2026-12-16T22:22:24.063",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/openai/models/serving.py#L55-L62",
+        "https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/serve/exception_handling/utils.py#L7-L16",
+        "https://github.com/vllm-project/vllm/pull/60233",
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-f2g9-pmwr-xwc7",
+        "https://www.vulncheck.com/advisories/vllm-0.34.0-through-0.35.0-redos-via-sanitize-message-path-redaction"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T18:37:26.335341+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "keyword",
+      "tier": 3,
+      "score": 25.8,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 7.0,
+        "cvss": 13.8,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -355245,6 +355897,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-154578",
+      "aliases": [],
+      "title": "Rhacm2/volsync-rhel9: volsync: olmv0 rbac aggregation authorization review and hardening",
+      "description": "This issue tracks authorization boundaries and hardening opportunities related to OLMv0 RBAC aggregation in backube/volsync. Both owned CRDs are Namespaced and OLM-aggregation tenant-reachable, but every effect of a tenant-created ReplicationSource/ReplicationDestination is pinned to the CR's own namespace by deliberate, consistently applied same-namespace controls, so the CVE-2026-133354 escalation path has no ungated elevated target here. Two gated primitives remain and are recorded as low-severity findings: an unconditional copy of operator-namespace registry pull secrets into the requesting tenant's namespace (active only when deployed with --mover-image-pull-secrets, non-default, plausibly set in downstream builds), and the per-CR mover ServiceAccount in tenant namespaces granted use of a loose-but-host-denying SCC (active only in admin-annotated namespaces).\n\nAlthough there is no evidence of an additional exploitable path for the findings reviewed in this record, the engineering team must double-check the shipped implementation, supported installation modes, and tenant-controlled inputs. Preserve or strengthen the documented authorization boundaries.\n\nRelated issue and scope: CVE-2026-141515 (existing flaw 475f070d-f627-4d88-bf5a-58c96e4cf70e) already tracks a confirmed VolSync volume-populator prime-PVC forgery and cross-namespace PersistentVolume hijack. Its tenant PVC input path is separate from the audit notes reviewed here. CVE-2026-18874 (flaw 0354d1d5-ce8f-46fc-a81b-b8db09a3a6d5) concerns YAML injection in the separate volsync-addon-controller, which is excluded from this record's affect mapping. The absence of additional exploitability evidence for this record must not be read as a claim that VolSync has no known exploitable issues.",
+      "published": "2026-12-16T22:10:32.081Z",
+      "updated": "2026-12-16T22:22:27.743",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [
+        "acm:2",
+        "acm:5"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 2",
+        "rhacm2/volsync-rhel9",
+        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 5"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-154578",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2598104"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T23:03:37.326136+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 20,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-123862",
       "aliases": [],
       "title": "",
@@ -355730,7 +356433,7 @@
       "title": "",
       "description": "Apps can encrypt their sessions by decorating the session.marshaller service with SodiumMarshaller. When they used a native session handler, the session data was stored in plaintext each time PHP only updated the timestamp of the session.\n\nMarshallingSessionHandler::updateTimestamp() passed the data to the inner handler without marshalling it. StrictSessionHandler::updateTimestamp() then called write() with this data. FrameworkBundle's session.handler.native and session.handler.native_file services use StrictSessionHandler, and so do file:// DSNs. PHP calls updateTimestamp() instead of write() when session.lazy_write is on and the session data didn't change. session.lazy_write is on by default, and most requests don't change the session.\n\nSince 5.4.54, 6.4.45, 7.4.18 and 8.1.6, the next request fails to decrypt the plaintext and drops the session. Before these versions, SodiumMarshaller returned the data that it could not decrypt as is. The session then kept working, and stayed in plaintext until a request changed it.\n\nThe Redis, Memcached, PDO and MongoDB handlers only refresh the expiration time in updateTimestamp(), so they're not affected.\n\nMarshallingSessionHandler::updateTimestamp() now marshalls the data like write() does. Empty data is still passed unchanged, so that the inner handler can destroy the session.",
       "published": "2026-12-16T09:17:54.347",
-      "updated": "2026-12-16T09:17:54.347",
+      "updated": "2026-12-16T22:22:16.160",
       "cvss": 2.0,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -355747,8 +356450,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00145,
+      "epss_percentile": 0.03798,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -355765,7 +356468,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 4.0
+        "cvss": 4.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -355899,607 +356603,6 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T13:07:26.101477+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-118580",
-      "aliases": [],
-      "title": "",
-      "description": "Improper neutralization of whitespace vulnerability in Apache Tomcat allowed the LockoutRealm to be bypassed.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.\nNote: Tomcat 11.0.28 was not released",
-      "published": "2026-12-15T17:17:49.087",
-      "updated": "2026-12-15T22:19:11.420",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/xbrmv3lpwjkc3tfyvr7b22zqztxnpfz6",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/29"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-132614",
-      "aliases": [],
-      "title": "",
-      "description": "Missing release of resource after effective lifetime vulnerability in Apache Tomcat enables DoS via connection exhaustion when HTTP/2 sendfile is used.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.19 through 9.0.124. \n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T17:17:49.667",
-      "updated": "2026-12-15T22:19:39.870",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/fxp0qgv78d2ww3xj7l9ynjjycycx7s0y",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/30"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-133868",
-      "aliases": [],
-      "title": "",
-      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M26 through 11.0.29, from 10.1.30 through 10.1.62, 9.0.95 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issue.",
-      "published": "2026-12-15T17:17:50.253",
-      "updated": "2026-12-15T22:19:40.113",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/ds5j824dswo71f7cqcwjy9ydrtd4hc02",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/31"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-135281",
-      "aliases": [],
-      "title": "",
-      "description": "Buffer under-read vulnerability in Apache Tomcat meant that a large non-blocking write could result in the response body being split between the current request and the next request received on that connection leading most likely to failure of the second request and possibly leakage of data from the first response to the second.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 and 9.0.125, which fixes the issue.",
-      "published": "2026-12-15T17:17:51.210",
-      "updated": "2026-12-15T22:19:40.347",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/y54j4rdgj7gknsz5jh8r9kkjc758vyqd",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/33"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-135329",
-      "aliases": [],
-      "title": "",
-      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat's AJP connector.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.2.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are known to be affected: from 8.5.0 through 8.5.100, from 7.0.55 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T17:17:51.353",
-      "updated": "2026-12-15T22:19:40.447",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/hlkg9dzkl2vj8tjlcm7c61bykpfk77r2",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/34"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-135902",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect implementation of authentication algorithm vulnerability in Apache Tomcat allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M5 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected:\nfrom 8.5.71 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T17:17:51.480",
-      "updated": "2026-12-15T22:19:40.713",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/35"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-136767",
-      "aliases": [],
-      "title": "",
-      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat due to processing a bare LF.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M20 through 11.0.29, from 10.1.24 through 10.1.62, from 9.0.89 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 90.125, which fixes the issue.",
-      "published": "2026-12-15T17:17:51.877",
-      "updated": "2026-12-15T22:19:41.203",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/wdnj1fkyhhsocj5y1723xfskk0o39qyo",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/37"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-136989",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect object recycling and re-use vulnerability in Apache Tomcat when an HTTP/2 stream is closed during async processing can lead to request/response mix-up.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M23 through 11.0.29, from 10.1.27 through 10.1.62, from 9.0.92 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
-      "published": "2026-12-15T17:17:52.097",
-      "updated": "2026-12-15T22:19:41.297",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/gwthv2l8fj3k6d47nxyyqvpsscstxhch",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/39"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-94232",
-      "aliases": [],
-      "title": "",
-      "description": "Improper input validation vulnerability in Apache Tomcat due to incomplete fix for CVE-2026-65637.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.25 through 11.0.29, from 10.1.58 through 10.1.62, from 9.0.121 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T17:17:59.777",
-      "updated": "2026-12-15T17:17:59.777",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/w09fr7bl10hbmd08x0vw5xhvcn3y5khg"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-137115",
-      "aliases": [],
-      "title": "",
-      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat caused by incorrect processing of the request URL during an asynchronous dispatch.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M22 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: from 8.5.16 through 8.5.100, from 7.0.0 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T18:17:52.543",
-      "updated": "2026-12-15T22:19:41.393",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/bjbjxfxwvkmxo5x6yctn3234x6bnkwpk",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/41"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-137599",
-      "aliases": [],
-      "title": "",
-      "description": "Inefficient Algorithmic Complexity vulnerability in Apache Tomact when normalizing the context path after a call to AsyncContext.dispatch() could trigger a DoS.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124,.\n\n\n\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: from 8.5.0 through 8.5.100, from 7.0.58 through 7.0.109. Older unsupported versions may also be affected.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.",
-      "published": "2026-12-15T18:17:52.840",
-      "updated": "2026-12-15T22:19:41.497",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/9sxgll3gpmxs94dt11cznt8vl9n7wbt4",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/40"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-137918",
-      "aliases": [],
-      "title": "",
-      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0-M14 through 9.0.124, from 8.5.9 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30. 10.1.63, 9.0.125, which fix the issue.",
-      "published": "2026-12-15T18:17:52.953",
-      "updated": "2026-12-15T22:19:41.590",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/7tz0h068kck2brfmjf8zlhwcxnoyp16y",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/42"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-138046",
-      "aliases": [],
-      "title": "",
-      "description": "Authentication bypass using an alternate path or channel vulnerability in Apache Tomcat processing requests with a trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.1 through 11.0.29, from 10.1.32 through 10.1.62, from 9.0.97 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63, 9.0.125, which fix the issue.",
-      "published": "2026-12-15T18:17:53.063",
-      "updated": "2026-12-15T22:19:41.687",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/43"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "tomcat"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-140028",
-      "aliases": [],
-      "title": "",
-      "description": "Improper enforcement of message integrity during transmission in a communication channel vulnerability in Apache Tomcat allowed unencrypted cluster messages to be processed when TLS encryption and multicast membership was configured.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.28 through 11.0.29, 10.1.62, 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fixes the issue.",
-      "published": "2026-12-15T18:17:53.323",
-      "updated": "2026-12-15T22:19:42.513",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://lists.apache.org/thread.html/qgqsmm0hrdg9mlz15mw934r7db201py8",
-        "http://www.openwall.com/lists/oss-security/2026/12/15/44"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
         "tomcat"
       ],
