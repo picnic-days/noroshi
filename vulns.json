@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:43:36.440123+00:00",
+  "generated_at": "2026-12-16T10:11:12.328718+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -64290,25 +64290,20 @@
     {
       "id": "CVE-2026-149647",
       "aliases": [],
-      "title": "PSR-7 Bridge Lets Clients Bypass UriSigner and Poison HttpCache With a # in the Query String",
+      "title": "",
       "description": "PSR-7 doesn't keep the query params of a server request in sync with its URI. HttpFoundationFactory::createRequest() took the QUERY_STRING server parameter from the URI, and the query bag from the params. With RoadRunner and runtime/roadrunner-symfony-nyholm, a # in the request target ends the query of the URI, but not the query params. nginx, Caddy and Traefik forward such a # with their default configuration. UriSigner and the cache key of HttpCache then read other values than FragmentListener and the controllers.\n\nA client can add parameters after a # to a signed URL, and the signature still matches:\n- A signed /_fragment URL, like the URL of a hinclude fragment in a page, runs another controller with chosen arguments. On 6.4, the controller resolver only triggers a deprecation when the callable isn't an allowed controller. So adding #&_path=... lets the client call any PHP callable, like system(). On 7.4 and later, the client can only call the controllers of the application.\n- A signed link accepts parameters chosen by the client.\n- HttpCache stores a page under the URL of another page.\n\nApplications that don't use the PSR-7 bridge aren't affected. Versions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nQUERY_STRING is now built from the query params when they differ from the query of the URI. It's kept as is when the params are empty, since some implementations don't fill them. PsrHttpFactory also encodes a # of the query string, instead of letting it start a fragment of the URI.",
-      "published": "2026-12-16T08:54:38.729Z",
+      "published": "2026-12-16T09:17:52.927",
       "updated": "2026-12-16T09:17:52.927",
       "cvss": 9.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "critical",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/psr-http-message-bridge",
-        "symfony/psr-http-message-bridge",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149647",
+        "https://github.com/symfony/symfony/commit/e2f2a86d3ff392a2838a5ac2f44192f511143b4f",
         "https://github.com/symfony/symfony/security/advisories/GHSA-2gcx-4v3c-p5jr",
-        "https://github.com/symfony/symfony/commit/e2f2a86d3ff392a2838a5ac2f44192f511143b4f"
+        "https://symfony.com/cve-2026-149647"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -64319,7 +64314,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -85543,25 +85537,20 @@
     {
       "id": "CVE-2026-151736",
       "aliases": [],
-      "title": "Unclosed Formatting Elements Make HtmlSanitizer Exhaust the Memory on PHP 8.4 and Higher",
+      "title": "",
       "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. As the HTML5 specification says, this parser creates the unclosed formatting elements, like <b>, again in each block that follows them. The specification caps the copies of identical elements at three, but not the copies of elements that have distinct attributes. The default input limit, maxInputLength, then doesn't bound the size of the tree.\n\n8 KB of input, like 400 distinct <b id=N> tags followed by <p> tags, exhaust a memory limit of 128 MB. 20 KB take about 30 seconds and 1.8 GB. This happens with the default configuration, in every context and whatever the allowed elements. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, isn't affected.\n\nNativeParser now renames the formatting tags before parsing, so that the parser handles them as ordinary elements, and renames them back after. Well-formed documents give the same output. For badly nested formatting tags, the output is now close to the one of MastermindsParser.",
-      "published": "2026-12-16T08:55:04.257Z",
+      "published": "2026-12-16T09:18:00.280",
       "updated": "2026-12-16T09:18:00.280",
       "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/html-sanitizer",
-        "symfony/html-sanitizer",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-151736",
+        "https://github.com/symfony/symfony/commit/60bcba07ad0fd2ba2440e3aa3ea90fe90a273e7a",
         "https://github.com/symfony/symfony/security/advisories/GHSA-q77m-ghh9-xjvj",
-        "https://github.com/symfony/symfony/commit/60bcba07ad0fd2ba2440e3aa3ea90fe90a273e7a"
+        "https://symfony.com/cve-2026-151736"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -85572,7 +85561,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -94783,27 +94771,20 @@
     {
       "id": "CVE-2026-149628",
       "aliases": [],
-      "title": "Parameter Names That PHP Reads Differently Let Clients Change URIs Signed by UriSigner",
+      "title": "",
       "description": "UriSigner checks the hash of a URI against its query string, as parse_url() and parse_str() read it. These functions rewrite control characters to _, and parse_str() also turns ., spaces and [ in parameter names into _. PHP doesn't always do the same when it fills the query parameters of the request. For example, it keeps a control character in a parameter name. A client could then add a parameter whose name differs from a signed one only by such a byte, like \\x01path next to _path. UriSigner checked the signed value, while the application read the value chosen by the client.\n\nFragmentListener uses UriSigner to check the URIs of fragments, like the ones that render_hinclude() writes in pages. With framework.fragments enabled, an anonymous client needed a single signed fragment URI to run a controller of their choice. The access_control rules of the route of that controller didn't apply. On 5.4 and 6.4, that includes any PHP callable, like system(). On 7.4 and later, the client can only run the controllers of the application. #[IsSignatureValid] is affected too: the holder of a signed URI could change its signed parameters.\n\nThis needs a front server that forwards raw control characters in the query string. Current versions of nginx (1.21.1 and later), Apache httpd, Caddy and FrankenPHP reject them. nginx 1.18 and 1.20, the versions of Ubuntu 22.04 and RHEL 9, forward them, and so does php-cgi without a front server. Under a single-byte locale, like fr_FR.ISO-8859-1, parse_url() also rewrites the bytes 0x80 to 0x9F. Apache httpd and FrankenPHP forward these bytes. The locale is single-byte when the application calls setlocale() with such a locale. On PHP 7, the LC_ALL, LC_CTYPE or LANG environment variables can also set such a locale.\n\nPHP also ignores some pairs of a query string, lets a later pair replace an earlier one, and stops reading after max_input_vars pairs. UriSigner didn't hash these pairs, while other readers of the query string could use them, like Request::create() for ESI and SSI includes.\n\nUriSigner now rejects a URI that contains a byte that parse_url() rewrites, whatever the locale of the process. It also rejects a URI whose parameter names differ from their raw spelling. A URI whose query string has more pairs than values to hash is rejected too. This covers a pair that PHP ignores, the same pair twice, and the pairs after max_input_vars. sign() never creates such URIs, so genuine signed URIs keep working.\n\nOn a PSR-7 runtime, like RoadRunner, the fix of symfony/psr-http-message-bridge for GHSA-2gcx-4v3c-p5jr is needed too.\n\nOn 6.4 and later, UriSigner is in symfony/http-foundation. The patched versions of symfony/http-kernel require the patched symfony/http-foundation.",
-      "published": "2026-12-16T08:54:27.948Z",
+      "published": "2026-12-16T09:17:51.160",
       "updated": "2026-12-16T09:17:51.160",
       "cvss": 8.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-kernel",
-        "symfony/http-kernel",
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149628",
+        "https://github.com/symfony/symfony/commit/2e1ad1b33ae3e080118ee32d6fe83051e31aab8c",
         "https://github.com/symfony/symfony/security/advisories/GHSA-37r6-p6wq-5762",
-        "https://github.com/symfony/symfony/commit/2e1ad1b33ae3e080118ee32d6fe83051e31aab8c"
+        "https://symfony.com/cve-2026-149628"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -94814,7 +94795,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -98450,110 +98430,6 @@
         "cvss": 15.0,
         "unauth_network": 5,
         "epss": 0.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-149653",
-      "aliases": [],
-      "title": "Redis Transport of Messenger Connects Without TLS to the Master Returned by Redis Sentinel, Sending the Password in Clear",
-      "description": "With a rediss: or valkeys: DSN and Redis Sentinel, the Redis transport of Messenger connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the messages then went in clear to anyone on the network path to the master. The same happened when the sentinel is reached through a Unix socket.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. This also applies when the sentinel is reached through a Unix socket. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
-      "published": "2026-12-16T08:54:46.205Z",
-      "updated": "2026-12-16T09:17:53.760",
-      "cvss": 8.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Symfony symfony/redis-messenger",
-        "symfony/redis-messenger",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
-      "references": [
-        "https://symfony.com/cve-2026-149653",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-8mxv-gx35-vr9q",
-        "https://github.com/symfony/symfony/commit/97afd4d13498d25881eb7a9f25c3f9e7dcd7b49b"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 41.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 16.4,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-149654",
-      "aliases": [],
-      "title": "Redis Transport of Messenger Connects Without TLS to Redis Cluster Nodes, Sending the Password in Clear",
-      "description": "With a rediss: or valkeys: DSN and Redis Cluster, the Redis transport of Messenger connected to the seed nodes over TLS. But with phpredis, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. The password and all the messages then went in clear to anyone on the network path to the nodes.\n\nThe connections to the nodes of a Redis Cluster now use TLS too. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
-      "published": "2026-12-16T08:54:47.256Z",
-      "updated": "2026-12-16T09:17:53.883",
-      "cvss": 8.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Symfony symfony/redis-messenger",
-        "symfony/redis-messenger",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
-      "references": [
-        "https://symfony.com/cve-2026-149654",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-3934-cmmx-4p9f",
-        "https://github.com/symfony/symfony/commit/9437181283f8f7e9e9a31d459e28a7714e73ef79"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T09:43:36.440123+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 41.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 16.4,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -131467,25 +131343,20 @@
     {
       "id": "CVE-2026-149602",
       "aliases": [],
-      "title": "Malformed or Long Values in a Trusted Forwarded Header Let Clients Choose Their IP",
+      "title": "",
       "description": "When the Forwarded header is trusted (Request::HEADER_FORWARDED, or forwarded in framework.trusted_headers), Symfony reads its chain from the right. Each proxy appends what it saw to the value it received. HeaderUtils::split() lets a quoted-string that isn't closed run to the end of the header. A client could end its own value with an unterminated quoted-string, so that the values appended by the next proxies became part of that string:\n\nForwarded: for=6.6.6.6, for=\", for=1.2.3.4\n\nThe real client address 1.2.3.4 was then dropped as invalid, and Request::getClientIp() returned 6.6.6.6, an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nA long quoted-string that is closed had the same effect. Past about 8 KB, or 3 KB on PHP 7.2, the regular expression of HeaderUtils::split() failed. The method then returned the values parsed so far, without the ones appended by the next proxies. Some proxies accept headers of that size.\n\nApplications that don't trust the Forwarded header aren't affected, and neither are those behind a proxy that replaces this header.\n\nHeaderUtils::split() now parses long quoted-strings in full, and returns nothing rather than a partial result. A trusted Forwarded header that can't be parsed in full, like one with an unclosed quoted-string, now makes Request::getClientIps() throw a ConflictingHeadersException. Symfony turns this exception into a 400 response, as for conflicting headers. The other methods that read this header, like getHost() or isSecure(), throw too.",
-      "published": "2026-12-16T08:54:03.549Z",
+      "published": "2026-12-16T09:17:46.970",
       "updated": "2026-12-16T09:17:46.970",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149602",
+        "https://github.com/symfony/symfony/commit/a336ff687c859247b19af2618a65aa8b8ee9b14b",
         "https://github.com/symfony/symfony/security/advisories/GHSA-m4pr-6pc7-mv3m",
-        "https://github.com/symfony/symfony/commit/a336ff687c859247b19af2618a65aa8b8ee9b14b"
+        "https://symfony.com/cve-2026-149602"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -131496,7 +131367,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -131519,25 +131389,20 @@
     {
       "id": "CVE-2026-149622",
       "aliases": [],
-      "title": "Trusted Forwarded Headers Sent on Several Lines Let Clients Choose Their IP",
+      "title": "",
       "description": "When X-Forwarded-For or Forwarded is a trusted header, Symfony reads the client IP from the chain of addresses that the proxies append to it. A proxy can append its value as a new line of the header, instead of adding it to the existing line. HAProxy does so with its usual option forwardfor. PHP-FPM joins these lines into one value, but servers that build the request from PSR-7, like RoadRunner, pass them to Symfony as separate lines.\n\nRequest::getTrustedValues() only read the first line, which is the line sent by the client. Request::getClientIp() then returned an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nApplications that don't trust these headers aren't affected. Neither are those behind a proxy that merges or replaces the header, like nginx, Caddy, Traefik or Envoy.\n\nRequest now reads all the lines of a trusted header as a single comma-separated list, as RFC 9110 defines them.",
-      "published": "2026-12-16T08:54:22.486Z",
+      "published": "2026-12-16T09:17:49.903",
       "updated": "2026-12-16T09:17:49.903",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149622",
+        "https://github.com/symfony/symfony/commit/0f67473cecd6ed7a2368e40d0c0fffc558f46de0",
         "https://github.com/symfony/symfony/security/advisories/GHSA-qv5c-256r-43qx",
-        "https://github.com/symfony/symfony/commit/0f67473cecd6ed7a2368e40d0c0fffc558f46de0"
+        "https://symfony.com/cve-2026-149622"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -131548,7 +131413,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -131572,30 +131436,21 @@
     {
       "id": "CVE-2026-149630",
       "aliases": [],
-      "title": "\"{exception}\" in Exception Messages Makes ErrorListener and ErrorHandler Log the Whole Exception Once per Occurrence",
+      "title": "",
       "description": "ErrorListener of HttpKernel and ErrorHandler log exceptions with a message that quotes the message of the exception. They pass the exception itself as the exception entry of the context. PSR-3 loggers replace placeholders like {exception} in the logged message with the entries of the context. Each {exception} in the message of the exception was then replaced with the whole exception, trace included.\n\nMany exception messages quote client input. On Symfony 5.4 to 8.1, a GET request to an unknown URL is enough. The 404 error quotes the path and the Referer header, and ErrorListener logs this error at the error level. With the default logger of FrameworkBundle, 15 KB of path and Referer log 38 MB, and 22 KB exhaust a memory limit of 128 MB. Monolog does the same when a handler uses PsrLogMessageProcessor. MonologBundle adds this processor by default to the handlers that don't wrap another handler, like stream handlers. The production config of the MonologBundle recipe doesn't log 404 errors, but it logs other errors, like 5xx ones. At the default header limits of nginx and Apache, one request still logs about 2400 times its size, which can fill a disk.\n\nSymfony 8.2 logs 4xx errors at the warning level, which the default logger doesn't record. With the default logger, the attack then needs an uncaught exception whose message quotes client input. Loggers that record warnings still log the 404 error.\n\nConsoleFormatter of the Monolog bridge formats the logs that console commands print. Since Symfony 5.4.54, 6.4.45, 7.4.18 and 8.1.6, it removed control characters from a message before it replaced placeholders. {exception\\x01} then became {exception} after the message was logged, whatever the code that logged it did.\n\nSince version 3.2, the symfony/debug package has the same code in its ErrorHandler. This package isn't maintained anymore.\n\nErrorListener and ErrorHandler now write {exception} as { exception } in the message they log, so that loggers don't replace it. The exception itself is unchanged. On 8.2, InlineFragmentRenderer does the same when it logs the failure of a fragment that has an alt URI. ConsoleFormatter now looks for placeholders in the message as it was logged, before it removes control characters.",
-      "published": "2026-12-16T08:54:29.776Z",
+      "published": "2026-12-16T09:17:51.487",
       "updated": "2026-12-16T09:17:51.487",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/error-handler",
-        "symfony/error-handler",
-        "Symfony symfony/http-kernel",
-        "symfony/http-kernel",
-        "Symfony symfony/monolog-bridge",
-        "symfony/monolog-bridge",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149630",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-2hvp-j574-xwc3",
+        "https://github.com/symfony/symfony/commit/3c147e45e7379f9895048e62a76e929e675fc44d",
         "https://github.com/symfony/symfony/commit/d22346d6a6c5156579ca5f5b8fa030461d9e7ebb",
-        "https://github.com/symfony/symfony/commit/3c147e45e7379f9895048e62a76e929e675fc44d"
+        "https://github.com/symfony/symfony/security/advisories/GHSA-2hvp-j574-xwc3",
+        "https://symfony.com/cve-2026-149630"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -131606,7 +131461,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -131629,25 +131483,20 @@
     {
       "id": "CVE-2026-149648",
       "aliases": [],
-      "title": "PSR-7 Bridge Lets Clients Spoof Headers of Trusted Proxies With Underscores in Header Names",
+      "title": "",
       "description": "PSR-7 keeps X_Forwarded_For and X-Forwarded-For apart, but HeaderBag reads _ as -. So HttpFoundationFactory::createRequest() let a header sent by the client replace a header set by the trusted proxy, or take its place. RoadRunner also copies every header to the HTTP_* server parameters.\n\nHAProxy and Envoy forward header names that contain underscores by default. Behind them, a client can send X_Forwarded_Host and choose the host of each request, even when the proxy removes the X-Forwarded-* headers. With X_Forwarded_For, the client chooses its IP on part of the requests, since RoadRunner orders headers at random. When X-Forwarded-Host is trusted and trusted_hosts isn't set, the client also chooses the host of absolute URLs, like the links of password reset emails. nginx, Traefik and Caddy drop such header names, so applications behind them aren't affected.\n\nVersions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nLike web servers do, the bridge now ignores header names that contain an underscore, and the HTTP_* server parameters they map to. Applications that received such headers through the bridge, like X_Api_Key, no longer see them, as behind nginx or Apache.",
-      "published": "2026-12-16T08:54:39.636Z",
+      "published": "2026-12-16T09:17:53.077",
       "updated": "2026-12-16T09:17:53.077",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/psr-http-message-bridge",
-        "symfony/psr-http-message-bridge",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149648",
+        "https://github.com/symfony/symfony/commit/42127b059b8d217b92b7c629298a594b0701e146",
         "https://github.com/symfony/symfony/security/advisories/GHSA-r463-gxvq-f2vj",
-        "https://github.com/symfony/symfony/commit/42127b059b8d217b92b7c629298a594b0701e146"
+        "https://symfony.com/cve-2026-149648"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -131658,7 +131507,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -153999,6 +153847,98 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-149653",
+      "aliases": [],
+      "title": "",
+      "description": "With a rediss: or valkeys: DSN and Redis Sentinel, the Redis transport of Messenger connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the messages then went in clear to anyone on the network path to the master. The same happened when the sentinel is reached through a Unix socket.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. This also applies when the sentinel is reached through a Unix socket. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
+      "published": "2026-12-16T09:17:53.760",
+      "updated": "2026-12-16T09:17:53.760",
+      "cvss": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/97afd4d13498d25881eb7a9f25c3f9e7dcd7b49b",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-8mxv-gx35-vr9q",
+        "https://symfony.com/cve-2026-149653"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 35.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 16.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-149654",
+      "aliases": [],
+      "title": "",
+      "description": "With a rediss: or valkeys: DSN and Redis Cluster, the Redis transport of Messenger connected to the seed nodes over TLS. But with phpredis, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. The password and all the messages then went in clear to anyone on the network path to the nodes.\n\nThe connections to the nodes of a Redis Cluster now use TLS too. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
+      "published": "2026-12-16T09:17:53.883",
+      "updated": "2026-12-16T09:17:53.883",
+      "cvss": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/symfony/commit/9437181283f8f7e9e9a31d459e28a7714e73ef79",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-3934-cmmx-4p9f",
+        "https://symfony.com/cve-2026-149654"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 35.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 16.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-135801",
       "aliases": [],
       "title": "",
@@ -155017,25 +154957,20 @@
     {
       "id": "CVE-2026-149635",
       "aliases": [],
-      "title": "RedisAdapter Connects Without TLS to the Master Returned by Redis Sentinel, Sending the Password in Clear",
+      "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Sentinel, Symfony connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the data then went in clear to anyone on the network path to the master.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Predis and Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
-      "published": "2026-12-16T08:54:34.274Z",
+      "published": "2026-12-16T09:17:52.220",
       "updated": "2026-12-16T09:17:52.220",
       "cvss": 8.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/cache",
-        "symfony/cache",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149635",
+        "https://github.com/symfony/symfony/commit/019f8537c7828dee5af36d82810eb675b46bb602",
         "https://github.com/symfony/symfony/security/advisories/GHSA-85w3-pj39-qc55",
-        "https://github.com/symfony/symfony/commit/019f8537c7828dee5af36d82810eb675b46bb602"
+        "https://symfony.com/cve-2026-149635"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -155046,7 +154981,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -155069,25 +155003,20 @@
     {
       "id": "CVE-2026-149637",
       "aliases": [],
-      "title": "RedisAdapter Connects Without TLS to Redis Cluster Nodes, Sending the Password in Clear",
+      "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Cluster, Symfony connected to the seed nodes over TLS. But with phpredis RedisCluster, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. phpredis older than 5.3.2 can't use TLS for the nodes of a cluster, with or without these options. The password and all the data then went in clear to anyone on the network path to the nodes.\n\nWith Predis < 2.4, the connections to the nodes reached through MOVED redirects used plain TCP too, even with ssl[...] options.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nThe connections to the nodes of a Redis Cluster now use TLS too, with phpredis and with Predis. With phpredis older than 5.3.2, a rediss: DSN with Redis Cluster now throws a CacheException, since these versions can't use TLS for the nodes. Upgrade the extension to 5.3.2 or higher, or use Predis. The Predis part is fixed by the patch for GHSA-85w3-pj39-qc55. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
-      "published": "2026-12-16T08:54:36.037Z",
+      "published": "2026-12-16T09:17:52.523",
       "updated": "2026-12-16T09:17:52.523",
       "cvss": 8.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/cache",
-        "symfony/cache",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149637",
+        "https://github.com/symfony/symfony/commit/7b604e0e73502341af5418dec9fe04ec98daf6d8",
         "https://github.com/symfony/symfony/security/advisories/GHSA-8h6x-mcjj-6x39",
-        "https://github.com/symfony/symfony/commit/7b604e0e73502341af5418dec9fe04ec98daf6d8"
+        "https://symfony.com/cve-2026-149637"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -155098,7 +155027,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -155121,25 +155049,20 @@
     {
       "id": "CVE-2026-151726",
       "aliases": [],
-      "title": "PdoSessionHandler Drops the TLS Options of PostgreSQL URLs, Sending the Password in Clear to an Attacker on the Network Path",
+      "title": "",
       "description": "PdoSessionHandler accepts a database URL, like the DATABASE_URL that Doctrine DBAL uses, and turns it into a PDO DSN. For PostgreSQL, it ignored the query string of the URL. The sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options were then dropped silently. For example, pgsql://app:secret@db.example/app?sslmode=verify-full&sslrootcert=/etc/ca.pem became pgsql:host=db.example;dbname=app;.\n\nlibpq then used its default mode, prefer. In this mode, libpq doesn't verify the certificate of the server, and connects without TLS when the server refuses TLS. An attacker on the network path between the application and PostgreSQL could refuse TLS or present any certificate. They then got the password of the database and could read and change the session data. Doctrine DBAL keeps these options for the same URL, so the connections of the application looked protected.\n\nApplications are affected when they configure PdoSessionHandler with a PostgreSQL URL that sets these options, for example with framework.session.handler_id: '%env(DATABASE_URL)%'.\n\nPdoSessionHandler now keeps the sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options of PostgreSQL URLs, like Doctrine DBAL. A server that doesn't satisfy the requested mode now fails the connection.",
-      "published": "2026-12-16T08:54:54.279Z",
+      "published": "2026-12-16T09:17:58.790",
       "updated": "2026-12-16T09:17:58.790",
       "cvss": 8.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-151726",
+        "https://github.com/symfony/symfony/commit/94d234ceed1067915f2d4aabccf5be7798139e65",
         "https://github.com/symfony/symfony/security/advisories/GHSA-h97q-4pp5-xh9v",
-        "https://github.com/symfony/symfony/commit/94d234ceed1067915f2d4aabccf5be7798139e65"
+        "https://symfony.com/cve-2026-151726"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -155150,7 +155073,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -177873,25 +177795,20 @@
     {
       "id": "CVE-2026-149601",
       "aliases": [],
-      "title": "Session Handlers That Don't Lock Let a Concurrent Request Recreate a Session Destroyed by a Logout",
+      "title": "",
       "description": "RedisSessionHandler, MemcachedSessionHandler and MongoDbSessionHandler don't lock the session while a request runs, and neither does PdoSessionHandler with the LOCK_NONE lock mode. Their writes create the session when it's missing. When a request reads the session before a logout and saves it after, the save recreates the session under the same ID. Whoever has that ID is then logged in again.\n\nAn attacker who stole a session ID, for example from a cookie, can then keep using the session after the victim logs out. Any request with that ID that is in flight during the logout works, and the attacker can send such requests in a loop. The session is saved when its data changed, which happens on every request that starts in a new second with the default metadata_update_threshold of 0. The native file handler isn't affected, nor is PdoSessionHandler with its default locking, since the logout waits for the other request.\n\nWhen the session existed at read time, these handlers now update it without creating it. That's SET ... XX for Redis, replace() for Memcached, no upsert for MongoDB, and only UPDATE for PDO. When a session expires during a request, the last write of that request is now dropped instead of recreating the session.\n\nThis only covers the sessions that a logout destroys. With invalidate_session: false, the logout keeps the session, and a concurrent request can still write the token back into it. During a migration with MigratingSessionHandler, the handler that only receives writes can still recreate the session in the new store.",
-      "published": "2026-12-16T08:54:02.492Z",
+      "published": "2026-12-16T09:17:46.800",
       "updated": "2026-12-16T09:17:46.800",
       "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149601",
+        "https://github.com/symfony/symfony/commit/f6d8e69b56454f01d7ccf8f3420119a324e3f95b",
         "https://github.com/symfony/symfony/security/advisories/GHSA-x5cx-7px6-whv4",
-        "https://github.com/symfony/symfony/commit/f6d8e69b56454f01d7ccf8f3420119a324e3f95b"
+        "https://symfony.com/cve-2026-149601"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -177902,7 +177819,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -182002,25 +181918,20 @@
     {
       "id": "CVE-2026-149616",
       "aliases": [],
-      "title": "Requests Larger Than post_max_size Skip the CSRF Check of Forms Submitted With Form::submit()",
+      "title": "",
       "description": "CsrfValidationListener didn't check the CSRF token of a POST form when the request exceeded post_max_size. It relied on the request handler to make the form invalid in that case. But only handleRequest() goes through a request handler. A form submitted with Form::submit() was accepted without a token.\n\nPHP leaves $_POST empty when a request exceeds post_max_size, but the whole body is still available from php://input. For example, Request::getPayload() decodes this body as JSON whatever its content type. An attacker can then pad a text/plain JSON body past post_max_size and choose the submitted values. This allows cross-site request forgery on forms submitted with $form->submit($request->getPayload()->all()), as the documentation shows since Symfony 6.4.\n\nThe front server must accept bodies larger than post_max_size. Apache does by default, nginx doesn't. With the default SameSite=Lax session cookie, the attacker also needs a page on the same site.\n\nCsrfValidationListener now always checks the token. On an oversized submission, handleRequest() still reports only the \"too large\" error.",
-      "published": "2026-12-16T08:54:16.820Z",
+      "published": "2026-12-16T09:17:48.960",
       "updated": "2026-12-16T09:17:48.960",
       "cvss": 2.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/form",
-        "symfony/form",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149616",
+        "https://github.com/symfony/symfony/commit/7db3f3e1d3cbccff66f872d07c9aa1e7b9b311af",
         "https://github.com/symfony/symfony/security/advisories/GHSA-cr96-r7jp-2fg3",
-        "https://github.com/symfony/symfony/commit/7db3f3e1d3cbccff66f872d07c9aa1e7b9b311af"
+        "https://symfony.com/cve-2026-149616"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -182031,7 +181942,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -182054,25 +181964,20 @@
     {
       "id": "CVE-2026-151732",
       "aliases": [],
-      "title": "HtmlSanitizer Applies No URL Policy to xlink:href on PHP 8.4 and Higher: Incomplete Fix for CVE-2026-48761",
+      "title": "",
       "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. This parser calls the SVG link attribute xlink:href. This name wasn't in the list of URL attributes, so no URL policy applied to it. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, calls the same attribute href, so the URL policy applies there.\n\nWhen an application allows the svg element and the xlink:href attribute, <svg><a xlink:href=\"javascript:alert(1)\"> is kept as is. A click on the link runs the script in the origin of the page. The allowed link schemes and hosts are bypassed too.\n\nxlink:href is now sanitized like href.",
-      "published": "2026-12-16T08:55:00.338Z",
+      "published": "2026-12-16T09:17:59.703",
       "updated": "2026-12-16T09:17:59.703",
       "cvss": 2.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/html-sanitizer",
-        "symfony/html-sanitizer",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-151732",
+        "https://github.com/symfony/symfony/commit/193c65033a731e0e7d941eaacf457924af0f1839",
         "https://github.com/symfony/symfony/security/advisories/GHSA-8w3v-hpwf-3rjg",
-        "https://github.com/symfony/symfony/commit/193c65033a731e0e7d941eaacf457924af0f1839"
+        "https://symfony.com/cve-2026-151732"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -182083,7 +181988,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -203939,26 +203843,21 @@
     {
       "id": "CVE-2026-146979",
       "aliases": [],
-      "title": "Deeply Nested HTML Makes HtmlSanitizer Crash the PHP Process",
+      "title": "",
       "description": "HtmlSanitizer parses the HTML into a DOM tree before sanitizing it. PHP frees a tree that isn't attached to a document with a recursive function. This function calls itself once per nesting level. Deeply nested HTML then overflows the C stack, and the PHP process crashes with a segmentation fault. The application can't catch this crash. In a threaded server, the crash also ends the other requests that the process was handling.\n\nTwo parsers return such a tree:\n- MastermindsParser returns the fragment parsed by masterminds/html5. It's the default parser on Symfony 6 and 7, except on 7.4 with PHP 8.4 or higher. Every context is affected, body included.\n- NativeParser is the default parser on 7.4 with PHP 8.4 or higher, and on Symfony 8. Since 7.4.20 and 8.1.8, it returns a detached element when sanitizeFor() uses one of these contexts: caption, col, colgroup, image, plaintext, tbody, td, tfoot, th, thead and tr.\n\nThe crash happens when the tree is freed, so the allowed elements of the configuration don't matter. The default input limit (maxInputLength) is 20,000 bytes. This allows about 6,600 nested elements, like str_repeat('<b>', 6666). That's enough to crash PHP when it runs on a 1 MiB stack. Apache with mod_php on Windows runs each request on a thread that has such a stack. PHP-FPM, Apache with the prefork MPM, CLI workers, the default images of FrankenPHP, Swoole and IIS with php-cgi don't crash with the default limit. Applications that raise the limit above about 105 KB crash even on an 8 MiB stack.\n\nNativeParser now attaches the element of these contexts to its document. HtmlSanitizer now moves the nodes of the fragment returned by MastermindsParser into an element of the document before sanitizing them. PHP then frees the tree with its document, and the stack doesn't overflow.",
-      "published": "2026-12-16T08:54:01.532Z",
+      "published": "2026-12-16T09:17:46.267",
       "updated": "2026-12-16T09:17:46.267",
       "cvss": 2.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/html-sanitizer",
-        "symfony/html-sanitizer",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-146979",
-        "https://github.com/symfony/symfony/security/advisories/GHSA-qx5f-7qjh-g33f",
         "https://github.com/symfony/symfony/commit/e8dae975770a212d6d810e2cc791eba95ab0d9c1",
-        "https://github.com/symfony/symfony/commit/fd2de8766bae1ff325eff29ec518749b27402aa4"
+        "https://github.com/symfony/symfony/commit/fd2de8766bae1ff325eff29ec518749b27402aa4",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-qx5f-7qjh-g33f",
+        "https://symfony.com/cve-2026-146979"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -203969,7 +203868,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -203991,25 +203889,20 @@
     {
       "id": "CVE-2026-149626",
       "aliases": [],
-      "title": "Percent-Encoded Hosts Let NoPrivateNetworkHttpClient Connect to Internal Hosts, Allowing Port Enumeration: Incomplete Fix for CVE-2024-50342",
+      "title": "",
       "description": "NoPrivateNetworkHttpClient resolves the host of each request and checks the IP before connecting. HttpClientTrait::parseUrl() kept a host that idn_to_ascii() refuses, like %6cocalhost. The decorator resolved and checked this name as is. But curl 8 and amphp decode it, and connect to localhost. The same happened with an IPv6 literal that has a zone identifier, like [::1%25x.example.com]. The decorator resolved this literal as a name, and curl 8 connected to ::1. A host that starts with -, like -x.example or -5, had a similar effect with CurlHttpClient. The decorator gave curl the IP it checked, with the resolve option. But curl read this entry as the removal of an entry. curl then resolved the name again by itself, and could connect to another IP. This needs a system resolver that answers for such names, like the one of musl. The resolver of glibc doesn't.\n\nThe check of the primary_ip in the on_progress callback still aborts the request before anything is sent. But the connection is made, and the error differs depending on whether the port is open or closed. This allows enumerating internal hosts and ports, like CVE-2024-50342. The application must fetch a URL chosen by the attacker, or follow their redirect, with CurlHttpClient and curl 8, or with AmpHttpClient. Its DNS resolver must also answer for names that contain %.\n\nparseUrl() now rejects a host that contains % or non-ASCII bytes after the IDN conversion, except in bracketed IPv6 literals. NoPrivateNetworkHttpClient now removes the zone identifier before it recognizes an IPv6 literal. CurlHttpClient now throws an InvalidArgumentException when the resolve option gives an IP for a host that starts with -. curl would read such an entry as a removal.",
-      "published": "2026-12-16T08:54:26.118Z",
+      "published": "2026-12-16T09:17:50.860",
       "updated": "2026-12-16T09:17:50.860",
       "cvss": 2.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-client",
-        "symfony/http-client",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-149626",
+        "https://github.com/symfony/symfony/commit/e22864b3cc413e7e15967425775275543f8cb252",
         "https://github.com/symfony/symfony/security/advisories/GHSA-8296-97m6-gqqc",
-        "https://github.com/symfony/symfony/commit/e22864b3cc413e7e15967425775275543f8cb252"
+        "https://symfony.com/cve-2026-149626"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -204020,7 +203913,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -337420,25 +337312,20 @@
     {
       "id": "CVE-2026-150267",
       "aliases": [],
-      "title": "Sessions Encrypted with SodiumMarshaller Are Stored in Plaintext When PHP Only Updates Their Timestamp",
+      "title": "",
       "description": "Apps can encrypt their sessions by decorating the session.marshaller service with SodiumMarshaller. When they used a native session handler, the session data was stored in plaintext each time PHP only updated the timestamp of the session.\n\nMarshallingSessionHandler::updateTimestamp() passed the data to the inner handler without marshalling it. StrictSessionHandler::updateTimestamp() then called write() with this data. FrameworkBundle's session.handler.native and session.handler.native_file services use StrictSessionHandler, and so do file:// DSNs. PHP calls updateTimestamp() instead of write() when session.lazy_write is on and the session data didn't change. session.lazy_write is on by default, and most requests don't change the session.\n\nSince 5.4.54, 6.4.45, 7.4.18 and 8.1.6, the next request fails to decrypt the plaintext and drops the session. Before these versions, SodiumMarshaller returned the data that it could not decrypt as is. The session then kept working, and stayed in plaintext until a request changed it.\n\nThe Redis, Memcached, PDO and MongoDB handlers only refresh the expiration time in updateTimestamp(), so they're not affected.\n\nMarshallingSessionHandler::updateTimestamp() now marshalls the data like write() does. Empty data is still passed unchanged, so that the inner handler can destroy the session.",
-      "published": "2026-12-16T08:54:49.343Z",
+      "published": "2026-12-16T09:17:54.347",
       "updated": "2026-12-16T09:17:54.347",
-      "cvss": 2,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cvss": 2.0,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Symfony symfony/http-foundation",
-        "symfony/http-foundation",
-        "Symfony symfony/symfony",
-        "symfony/symfony"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://symfony.com/cve-2026-150267",
+        "https://github.com/symfony/symfony/commit/c1dfb1da2e2ef6ceee9bddc1fdd040c56d349691",
         "https://github.com/symfony/symfony/security/advisories/GHSA-x8q7-mw72-xcc7",
-        "https://github.com/symfony/symfony/commit/c1dfb1da2e2ef6ceee9bddc1fdd040c56d349691"
+        "https://symfony.com/cve-2026-150267"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -337449,7 +337336,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -337464,7 +337350,7 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 4
+        "cvss": 4.0
       },
       "ai_analysis": ""
     },
