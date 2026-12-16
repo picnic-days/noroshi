@@ -1,37 +1,46 @@
 # external-cron
 
 GitHub Actions の `schedule` は混雑時に間引かれる（このリポジトリでは 2026 年 12 月の 1 週間で 30 分ごとの予定 336 回に対し 12 回、間隔は最大 21 時間）。
-緊急案件の通知を遅らせないため、外部の cron から `workflow_dispatch` で `collect` を起動する。`collect.yml` の `schedule` は予備として残す。
+緊急案件の通知を遅らせないため、外部の cron から 30 分ごとに `workflow_dispatch` で `collect` を起動する。`collect.yml` の `schedule` は予備として残す。重なっても `concurrency: collect` で順番待ちになり、通知済み ID で二重通知は防がれる。
 
-## A. Cloudflare Workers（推奨）
+## トークン
 
-トークンを Cloudflare の Secret に置け、Cron Triggers は無料プランで使える。
+外部から workflow_dispatch を呼ぶには認証が要る（Actions の `GITHUB_TOKEN` はジョブの中でしか使えない）。
 
-1. GitHub で fine-grained personal access token を作る
-   - Repository access: `picnic-days/noroshi` のみ
-   - Permissions: **Actions: Read and write**（他は不要）
-   - 期限を決めて控えておく（切れると起動が止まる）
-2. デプロイ
-   ```sh
-   cd external-cron
-   npx wrangler login
-   npx wrangler secret put GITHUB_TOKEN   # 1 のトークンを貼る
-   npx wrangler deploy
-   ```
-3. 確認: Cloudflare ダッシュボードの Worker → Settings → Triggers で cron を確認し、
-   Actions の実行一覧に `workflow_dispatch` の実行が 30 分ごとに並ぶことを見る
+- fine-grained personal access token（https://github.com/settings/personal-access-tokens/new）
+- Repository access: `picnic-days/noroshi` のみ
+- Permissions: **Actions: Read and write** のみ（Metadata: Read-only は自動で付く）
+- 期限を決めて控えておく（切れると起動が止まる）
 
-ローカルで試す: `npx wrangler dev --test-scheduled` を起動し、`curl "http://localhost:8787/__scheduled?cron=7+*+*+*+*"`。
+## A. cron-job.org（サーバ不要）
 
-## B. cron-job.org（コード不要）
-
-1. 上と同じトークンを作る
-2. 新しい cron ジョブを作る
+1. 新しい cron ジョブを作る
    - URL: `https://api.github.com/repos/picnic-days/noroshi/actions/workflows/collect.yml/dispatches`
-   - 実行: 毎時 7 分・37 分
+   - 実行: 毎時 7 分・37 分（GitHub 側の 17・47 分とずらす）
    - Advanced → Request method: `POST`
-   - Headers: `Authorization: Bearer <トークン>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2022-11-28`
+   - Headers:
+     - `Authorization: Bearer <トークン>`
+     - `Accept: application/vnd.github+json`
+     - `X-GitHub-Api-Version: 2022-11-28`
+     - `Content-Type: application/json`
    - Request body: `{"ref":"main"}`
-   - 成功は HTTP 204
+2. 「Test run」で HTTP 204 が返ることを確認する
+3. 失敗時のメール通知を有効にしておく
 
-トークンを第三者のサービスに預けることになる点は A より劣る。
+トークンを第三者のサービスに預けることになる。権限は上のとおり Actions の起動などに限られ、コードや Secrets は読めない。
+
+## B. 常時起動のサーバの crontab
+
+```sh
+# トークンは crontab に直接書かず、権限 600 のファイルに置く
+install -m 600 /dev/null ~/.noroshi-token && printf '%s' '<トークン>' > ~/.noroshi-token
+
+crontab -e
+7,37 * * * * NOROSHI_DISPATCH_TOKEN=$(cat ~/.noroshi-token) /path/to/noroshi/external-cron/dispatch.sh >/dev/null 2>>~/noroshi-cron.log
+```
+
+ノート PC のようにスリープする端末では止まるので、常時起動のサーバで使う。
+
+## 確認
+
+Actions の実行一覧に `workflow_dispatch` の `collect` が 30 分ごとに並ぶこと。
