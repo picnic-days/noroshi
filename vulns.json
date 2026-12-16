@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:37:25.604523+00:00",
+  "generated_at": "2026-12-16T20:07:25.256447+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -5695,6 +5695,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141685",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Input in Google Chrome prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:16.860",
+      "updated": "2026-12-16T19:39:21.883",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/590071823"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00725,
+      "epss_percentile": 0.55804,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 74.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】\nCVE-2026-141685 は、Chrome の Input コンポーネントにある解放後使用(UAF)の脆弱性です。ソーシャルエンジニアリングで細工した HTML ページを開かせると、サンドボックス外で任意コードを実行される恐れがあります。CVSS は 9.6、Chromium の重大度は High です。悪用の確認は見当たりません。CISA KEV には未掲載で、EPSS は 0.7% です。\n\n【原因の部品】\nGoogle Chrome 本体(Input)の問題で、外部ライブラリが原因ではありません。ただし Chromium ベースの他製品(Edge、Brave、Opera、Electron 製アプリなど)への波及は未確認です。\n\n【影響範囲】\n- Chrome 158.0.8127.107 より前のバージョンが対象です。\n- 修正版は、Windows と Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 です。これは Google の 2026/12/1 付 Stable 更新で確認しました。\n- 展開は数日から数週間かけて段階的に行われます。\n- 上記の更新ページ(229 件の修正を含む)で、取得できた範囲には本 CVE の記載を確認できませんでした。この CVE が上記ビルドで修正されたことは、公式ページ上では未確認です。参照先の Chromium issue(590071823)も未確認です。\n- Chromium 系の他ブラウザの修正版は未確認です。\n\n【対応策】\n1. 最優先でやること\n - 社内の Chrome を 158.0.8127.107 以降へ更新します。「設定 > Chrome について」で更新を実行し、再起動まで済ませてください。\n - 資産管理ツールや MDM で、古いバージョンの端末を洗い出します。\n2. すぐ更新できない場合の回避策\n - 公式の回避策は未確認です。\n - 当面は、不審なリンクや添付ファイルを開かないよう利用者に周知してください。\n - 更新の強制適用や再起動の期限設定を行ってください。\n - Edge など Chromium 系ブラウザは、各ベンダーの更新情報を確認してください。\n\n【各告知の関係】\n- Google Chrome Releases: 製品の開発元による修正版の告知です。\n- 国内の注意喚起や他ベンダーの告知: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html"
+    },
+    {
       "id": "CVE-2026-126842",
       "aliases": [],
       "title": "",
@@ -5946,7 +5996,7 @@
         "tier1_critical": 15,
         "epss": 0.0
       },
-      "ai_analysis": "【状況】\nChrome の BFCache に Use after free があり、細工した HTML ページを開くとサンドボックス外でコードが実行される可能性があります。Chromium の重大度は Critical、CVSS は 9.6 です。CISA KEV には未掲載で、EPSS は 0.27%、悪用報告は確認できていません。Google の告知は「セキュリティ変更は追って更新」の段階で、本件の記載はまだありません。\n\n【原因の部品】\nGoogle Chrome（Chromium）の BFCache 機能です。Chromium ベースの Edge、Brave、Opera などへの組み込み状況と修正版は未確認です。\n\n【影響範囲】\n- Chrome 159.0.8154.107 未満のデスクトップ版が対象です。\n- Chromium ベースの他ブラウザや、Electron などの組み込み製品への影響は未確認です。\n\n【対応策】\n1. 最優先でやること\n- 全端末の Chrome を、Stable チャンネルの 159.0.8154.107/.108（Windows・Mac）または 159.0.8154.107（Linux）以降に更新し、ブラウザを再起動します。\n- 配信は数日〜数週間かけて段階的に行われます。更新が来ていない端末は手動で更新するか、管理コンソールや MDM で更新を促してください。\n- 資産管理で 159.0.8154.107 未満の端末を洗い出します。\n2. すぐ更新できない場合の回避策\n- 修正版以外の公式な回避策は未確認です。\n- 更新までは、不審なサイトやリンクを開かないよう周知します。\n- 可能なら、重要端末で Web 閲覧を制限します。\n- Edge など他の Chromium 系ブラウザは、各ベンダーの告知を確認して更新してください。\n\n【各告知の関係】\n- Google Chrome Releases は、元の部品（Chrome）の修正版の公開告知です。\n- issues.chromium.org のバグ票は、同じ件の課題管理票です。詳細は未確認で、修正完了までは非公開のことがあります。\n- 組み込み製品の更新告知と、国内の注意喚起は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-153102",
@@ -5996,7 +6046,7 @@
         "tier1_critical": 15,
         "epss": 0.0
       },
-      "ai_analysis": "【状況】\nChrome の Contextual Tasks に Use after free（解放後使用）があります。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。Chromium の重大度は Critical で、CVSS は 9.6 です。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.27% です。Google の告知には「セキュリティ変更は追って更新」とだけあり、この CVE の記載はまだ確認できていません。\n\n【原因の部品】\nGoogle Chrome（Chromium）の Contextual Tasks 機能です。Chromium ベースの Edge、Brave、Vivaldi などや Electron 製アプリが同じ部品を使っています。これらが影響を受けるか、修正版が出ているかは未確認です。\n\n【影響範囲】\n- Chrome の 159.0.8154.107 より前のバージョンが対象です。\n- Chromium 派生ブラウザや Electron 製アプリへの影響は未確認です。\n\n【対応策】\n1. 最優先でやること\n- Chrome を 159.0.8154.107 以降に更新します。Windows と Mac は .107 または .108、Linux は .107 です。\n- 更新したら、ブラウザを再起動します。\n- 展開は数日から数週間かけて段階的に行われます。手動更新が必要な場合があります。\n- 管理端末では、配布ツールで一斉に更新します。\n- Edge など他の Chromium 系ブラウザは、各ベンダーの告知を確認します。\n2. すぐ更新できない場合の回避策\n- 回避策は未確認です。\n- 更新までは、信頼できないサイトの閲覧を控えます。\n\n【各告知の関係】\n- Google Chrome Releases は、元の部品である Chrome の修正版（159.0.8154.107）を告知しています。\n- Chromium の issue（590071827）は、同じ件の課題管理です。\n- 組み込み製品のベンダーの告知と、公的機関の注意喚起は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://issues.chromium.org/issues/590071827"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-153105",
@@ -6046,7 +6096,7 @@
         "tier1_critical": 15,
         "epss": 0.0
       },
-      "ai_analysis": "【状況】\nCVE-2026-153105 は Chrome の Views コンポーネントにある use-after-free です。細工した HTML ページとソーシャルエンジニアリングを組み合わせると、サンドボックス外で任意コードを実行される可能性があります。Chromium の深刻度は High、CVSS は 9.6 です。悪用の有無は次のとおりです。\n- CISA KEV には未掲載です。\n- EPSS は 0.27% です。\n- 公開エクスプロイトの参照は確認できていません。\n\nただし、参照先の Chrome リリースブログと Chromium のバグ票は、取得ツールがエラーになり読めませんでした。以下は案件データのみに基づいており、公式アドバイザリの内容は未確認です。\n\n【原因の部品】\nChrome 本体の Views(UI 層)で、開発元は Google です。外部ライブラリではありません。Chromium ベースの他ブラウザ(Edge、Brave、Opera など)への影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Google Chrome の 159.0.8154.107 より前のバージョンが対象です。\n- 対象プラットフォームはデスクトップ版とみられます。参照先がデスクトップ向けの Stable Channel 更新ブログであるためですが、未確認です。\n- Chromium ベースの他ブラウザは未確認です。\n\n【対応策】\n1. 最優先でやること\n   - 社内の Chrome を 159.0.8154.107 以降に更新し、ブラウザを再起動します。修正版の番号は案件の記載に基づくもので、公式ブログでの確認はできていません。\n   - 管理コンソールや資産管理ツールで、古いバージョンが残っている端末を洗い出します。\n2. すぐ更新できない場合の回避策\n   - 不審なサイトやリンクを開かないよう、利用者に周知します。\n   - 更新できるまでは、重要端末での Chrome の利用を控えます。\n   - 公式の回避策は未確認です。\n\n【各告知の関係】\n- Google Chrome Releases ブログ: 開発元による修正版の告知です。\n- Chromium Issue 590071831: 開発元のバグ票です。\n- 他ベンダーや公的機関の告知は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://issues.chromium.org/issues/590071831"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-153115",
@@ -6096,7 +6146,7 @@
         "tier1_critical": 15,
         "epss": 0.0
       },
-      "ai_analysis": "【状況】Google Chrome の Views コンポーネントに use-after-free の脆弱性(CVE-2026-153115、CVSS 9.6、Chromium 重大度 Critical)があります。細工した HTML ページを開くと、サンドボックス外でコードが実行される可能性があります。CISA KEV には未掲載で、悪用は未確認です。EPSS は 0.23% です。Google の告知ページは取得がタイムアウトし、本文を確認できませんでした。\n\n【原因の部品】Chrome 本体の Views(UI 部品)で、開発元は Google です。Chromium ベースの他ブラウザ(Edge、Brave、Opera など)への影響と修正版は未確認です。Views は Chromium 共通の UI コードなので、各ベンダーの告知を確認してください。\n\n【影響範囲】Chrome 159.0.8154.107 より前のバージョンが対象です。この数値は NVD の記載に基づきます。OS ごとの修正ビルド番号は未確認です。\n\n【対応策】\n1. 最優先: Chrome を最新の安定版にしてください。メニューの「Chrome について」から更新し、再起動します。バージョンが 159.0.8154.107 以上かを確認してください。管理端末では、配布ツールで更新を展開し、再起動まで済んだかを確認します。\n2. 更新できない場合の回避策: 公式に確認できたものはありません(未確認)。暫定策として、不審なサイトやリンクを開かないようにし、更新までは利用を制限してください。Chromium 系の他ブラウザは、各ベンダーの更新を確認してください。\n\n【各告知の関係】\n- Google Chrome Releases ブログ: 開発元による修正版の告知です。\n- Chromium の issue(590077497): 開発元の内部トラッカーです。\n- 組み込み製品ベンダーや公的機関の注意喚起: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://github.com/astruzocyber/CVE/issues/5192"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-153117",
@@ -8039,6 +8089,56 @@
       "ssvc_exploitation": "",
       "epss": 0.00583,
       "epss_percentile": 0.4945,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 62.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141687",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in SVG in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "published": "2026-12-09T07:21:17.283",
+      "updated": "2026-12-16T19:38:57.410",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/580343312"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00392,
+      "epss_percentile": 0.35288,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -15212,6 +15312,153 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141682",
+      "aliases": [],
+      "title": "",
+      "description": "Type confusion in Sources in Google Chrome prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:16.320",
+      "updated": "2026-12-16T19:40:06.650",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/587035145"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00708,
+      "epss_percentile": 0.55168,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 57.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141683",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Canvas in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "published": "2026-12-09T07:21:16.483",
+      "updated": "2026-12-16T19:39:50.007",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/589449226"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00369,
+      "epss_percentile": 0.32597,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 57.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141690",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Editing in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "published": "2026-12-09T07:21:17.850",
+      "updated": "2026-12-16T19:37:44.003",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/576742430"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00366,
+      "epss_percentile": 0.32234,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 57.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-126921",
       "aliases": [],
       "title": "",
@@ -17812,6 +18059,153 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 56.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141680",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in SiteIsolation in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:15.903",
+      "updated": "2026-12-16T19:40:50.550",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/586171393"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00363,
+      "epss_percentile": 0.31966,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 56.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141686",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer overflow in Chromecast in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:17.067",
+      "updated": "2026-12-16T19:39:09.953",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/562002448"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37553,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 56.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141689",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer overflow in IndexedDB in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:17.640",
+      "updated": "2026-12-16T19:38:20.497",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584014868"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00667,
+      "epss_percentile": 0.53498,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
       "matched": [
         "chrome"
       ],
@@ -23768,6 +24162,54 @@
       "first_seen": "2026-12-16T17:37:27.152621+00:00",
       "matched": [
         "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 52.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141684",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in DOM in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to read memory inside the sandbox via a crafted Chrome extension. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:16.690",
+      "updated": "2026-12-16T19:39:38.983",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584330765"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.005,
+      "epss_percentile": 0.44486,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
       ],
       "match_type": "exact",
       "tier": 1,
@@ -36098,53 +36540,6 @@
         "popularity": 10,
         "cvss": 18.6,
         "kev": 20,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141682",
-      "aliases": [],
-      "title": "",
-      "description": "Type confusion in Sources in Google Chrome prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to potentially execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:16.320",
-      "updated": "2026-12-09T15:18:16.523",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/587035145"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00411,
-      "epss_percentile": 0.37438,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 48.7,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 17.6,
-        "unauth_network": 5,
-        "rce": 5,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -93271,52 +93666,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141684",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in DOM in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to read memory inside the sandbox via a crafted Chrome extension. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:16.690",
-      "updated": "2026-12-15T18:17:53.570",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584330765"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00282,
-      "epss_percentile": 0.21936,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 43.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 17.6,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141756",
       "aliases": [],
       "title": "",
@@ -94036,6 +94385,54 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 13.4,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141681",
+      "aliases": [],
+      "title": "",
+      "description": "Concurrent execution using shared resource with improper synchronization in Loader in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:16.160",
+      "updated": "2026-12-16T19:40:39.600",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584307204"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00516,
+      "epss_percentile": 0.45488,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4,
+        "unauth_network": 5,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -178131,52 +178528,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141681",
-      "aliases": [],
-      "title": "",
-      "description": "Concurrent execution using shared resource with improper synchronization in Loader in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:16.160",
-      "updated": "2026-12-14T15:18:02.393",
-      "cvss": 4.2,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584307204"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00283,
-      "epss_percentile": 0.22083,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 34.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 8.4,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141694",
       "aliases": [],
       "title": "",
@@ -205274,328 +205625,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 5.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141680",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in SiteIsolation in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:59.780Z",
-      "updated": "2026-12-08T23:45:59.780Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/586171393"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141683",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Canvas in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "published": "2026-12-08T23:45:38.588Z",
-      "updated": "2026-12-08T23:45:38.588Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/589449226"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141685",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Input in Google Chrome prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:46:03.383Z",
-      "updated": "2026-12-08T23:46:03.383Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/590071823"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141686",
-      "aliases": [],
-      "title": "",
-      "description": "Buffer overflow in Chromecast in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:40.718Z",
-      "updated": "2026-12-08T23:45:40.718Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/562002448"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141687",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in SVG in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "published": "2026-12-08T23:45:37.899Z",
-      "updated": "2026-12-08T23:45:37.899Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/580343312"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141689",
-      "aliases": [],
-      "title": "",
-      "description": "Buffer overflow in IndexedDB in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:54.938Z",
-      "updated": "2026-12-08T23:45:54.938Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584014868"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141690",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Editing in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "published": "2026-12-08T23:45:37.625Z",
-      "updated": "2026-12-08T23:45:37.625Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/576742430"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
       },
       "ai_analysis": ""
     },
