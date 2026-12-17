@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:37:26.083599+00:00",
+  "generated_at": "2026-12-17T16:07:26.425121+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -7209,6 +7209,64 @@
       "ai_analysis": "【状況】MONAI Label の `PUT /datastore/image` と `/datastore/label` にパストラバーサルがあり、任意の場所にファイルを書き込めます。その結果、リモートコード実行やDoSにつながる恐れがあります。CISA KEVに登録済み（2026-11-23）なので、悪用が確認されています。EPSSは0.78、CVSS 4.0は9.3です。認証はデフォルトで無効（`MONAI_LABEL_AUTH_ENABLE=False`）です。そのため、サーバに到達できるクライアントなら認証なしで攻撃できます。ランサムウェアでの利用は確認されていません。\n\n【原因の部品】MONAI Label（開発元は Project-MONAI。pip の `monailabel`）の `LocalDatastore.add_image()` と `save_label()` に原因があります。組み込み製品は未確認です。\n\n【影響範囲】`pip:monailabel` が対象です。影響を受けるバージョンの範囲は未確認です。認証を有効にしても、ANNOTATOR ロールがあれば悪用できます。\n\n【対応策】\n1. 最優先: 次のとおり対応してください。\n・`pip list` や lockfile で `monailabel` を使っているか確認します。\n・サーバがネットワークに公開されていないか確認します。\n・修正は PR #1915 で入りましたが、正式リリース版の番号は未確認です。公開記述では「次のリリースに含まれる」とされています。\n・PyPIや GitHub のリリースを確認して、修正版へ更新してください。\n・修正版が出ていない間は、PR #1915 を含むコミット（113527bf）を取り込む方法があります。\n・公開済みの環境では、侵害の有無も調べてください。具体的には次を確認します。\n　- datastore 外への不審なファイル作成\n　- `.ssh/authorized_keys` や cron の改ざん\n　- 不審なアプリコードの変更\n　- `PUT /datastore/image` と `/datastore/label` のアクセスログにある `../`\n2. 回避策:\n・`MONAI_LABEL_AUTH_ENABLE=True` にし、ANNOTATOR ロールを信頼できないユーザーに付与しないでください。\n・信頼できないネットワークには公開しないでください。\n・サーバは非特権ユーザーで動かし、書き込み権限は datastore ディレクトリだけにしてください。\n\n【各告知の関係】\n・MONAI Label GHSA-qc22-rmgc-vg94（元の部品の修正）: こちらが CVE を割り当てたリポジトリの正式な告知です。\n・MONAI GHSA-cxx7-378q-5622（元の報告）: AWS の脆弱性報告窓口 @aws-sec-vdp が最初に報告したものです。MONAI Label 側へ再報告され、同じ件として扱われています。\n・AWS ブログ: 関連する解説と見られますが、取得できず内容は未確認です。\n・国内の注意喚起や組み込み製品のベンダー告知: 未確認です。\n\n【出典】\nhttps://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94\nhttps://github.com/Project-MONAI/MONAILabel/pull/1915\n\n注: 取得ツールの利用上限に達したため、上記は通知データの記載に基づきます。ページ本体は確認できていません。"
     },
     {
+      "id": "CVE-2026-136716",
+      "aliases": [
+        "GHSA-qqvx-wc6h-6prm"
+      ],
+      "title": "Drupal core allows site takeover via the installer in unusual or incomplete install states",
+      "description": "Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to before 10.6.23, from 11.0.0 to before 11.3.23, from 11.4.0 to before 11.4.14. Additional vulnerable versions for 11.5.x and 12.0.x and corresponding patched versions are added.\n\nRefer to https://www.drupal.org/sa-core-2026-019 for more details.",
+      "published": "2026-11-26T03:30:27Z",
+      "updated": "2026-12-17T15:38:06Z",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "composer:drupal/core"
+      ],
+      "vendor_products": [
+        "Drupal Core"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-qqvx-wc6h-6prm",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+        "https://www.drupal.org/sa-core-2026-019",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716",
+        "https://github.com/drupal/drupal/commit/073d93313497f890d01a23afe21c42699ee047d6",
+        "https://github.com/drupal/drupal/commit/07f036cb6ac149b4eac74fa6d9282530ef75997f"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-11-27",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.55343,
+      "epss_percentile": 0.99073,
+      "x_mentions": null,
+      "sources": [
+        "ghsa",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-26T02:59:15.258772+00:00",
+      "matched": [
+        "drupal"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 69.5,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 8.3
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132165",
       "aliases": [
         "GHSA-rxxp-22w8-2353"
@@ -7320,59 +7378,6 @@
         "rce": 5,
         "kev": 20,
         "epss": 8.5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-136716",
-      "aliases": [],
-      "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
-      "description": "Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.",
-      "published": "2026-11-26T01:17:10.517",
-      "updated": "2026-12-01T20:18:47.410",
-      "cvss": 9.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [
-        "drupal:drupal"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Drupal Core"
-      ],
-      "references": [
-        "https://www.drupal.org/sa-core-2026-019",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-11-27",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.05559,
-      "epss_percentile": 0.93024,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-26T02:59:15.258772+00:00",
-      "matched": [
-        "drupal"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 65.4,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 19.6,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.8
       },
       "ai_analysis": ""
     },
@@ -76254,6 +76259,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-144378",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted search path in Windows PowerShell allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:23:39.563",
+      "updated": "2026-12-17T16:05:18.937",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144378"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00382,
+      "epss_percentile": 0.34116,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-151070",
       "aliases": [],
       "title": "",
@@ -98637,6 +98692,63 @@
         "popularity": 30,
         "cvss": 8.6,
         "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-144379",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Kernel allows an unauthorized attacker to execute code with a physical attack.",
+      "published": "2026-12-08T18:23:39.730",
+      "updated": "2026-12-17T15:57:38.860",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-144379"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00312,
+      "epss_percentile": 0.25709,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.6,
         "epss": 0.0
       },
       "ai_analysis": ""
@@ -121950,6 +122062,120 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122633",
+      "aliases": [],
+      "title": "",
+      "description": "Use of uninitialized resource in Windows Event Logging Service allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:20.043",
+      "updated": "2026-12-17T15:39:35.050",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122633"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37538,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122634",
+      "aliases": [],
+      "title": "",
+      "description": "Improper access control in Windows Cabinet File API allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:20.283",
+      "updated": "2026-12-17T15:38:42.687",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122634"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0049,
+      "epss_percentile": 0.43714,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-112974",
       "aliases": [],
       "title": "",
@@ -139805,6 +140031,48 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-65cr-mcfq-59hh",
+      "aliases": [],
+      "title": "Malware in @atlisp/mcp",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,330",
+      "published": "2026-10-28T10:55:01Z",
+      "updated": "2026-12-17T15:44:04Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@atlisp/mcp"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-65cr-mcfq-59hh"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
+      "matched": [
+        "npm:@atlisp/mcp"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-96976",
       "aliases": [],
       "title": "",
@@ -142820,6 +143088,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T15:37:26.083599+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122635",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer over-read in Windows Management Instrumentation allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:20.510",
+      "updated": "2026-12-17T15:37:56.760",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122635"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.003,
+      "epss_percentile": 0.24117,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:07:26.425121+00:00",
       "matched": [
         "windows"
       ],
