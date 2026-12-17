@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:07:26.504860+00:00",
+  "generated_at": "2026-12-17T00:37:31.183042+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -134639,6 +134639,174 @@
         "github"
       ],
       "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-9r68-hhmx-8hvv",
+      "aliases": [],
+      "title": "Malicious code in kindle-path-e9b8 (npm)",
+      "description": "## Source: amazon-inspector (a21ba180f804abf8177d362242274e4e6ee0bab626fb898c136deef4f7376aa4)\nThe package contains no Node library code. Its only functional content is a browser document, `cx2y8tk6.svg`, which embeds a fake HTML shell inside `foreignObject` and loads `assets/client.js`, booting a Scramjet/Wisp web proxy intended to be served to visitors from CDN mirrors such as jsDelivr and unpkg. With `autoCloakDefault: true`, client.js opens a blank popup, re-embeds itself in an iframe, applies Google Classroom/Docs/Drive titles and favicons, and navigates the original tab away via `location.replace(preset?.url || \"https://classroom.google.com/\")` - brand impersonation plus a hardcoded external redirect enabled by default. `locations.js` implements a domain-generation-style algorithm: from a hardcoded SHA-256 seed it derives per-week npm package names, versions, directories and entry filenames (`deterministicLocation(seed, week, slot)` producing `${head}-${tail}-${alnum4}`), and client.js plus `sw.js` poll jsDelivr mirrors for the resulting manifests every six hours, navigating the page to a manifest-supplied `entryUrl` when a newer buildId appears - so arbitrary future, unpinned, unverified packages execute in the visitor's browser. The registered service worker caches the shell, calls `maybeCheckUpdates` on activate and on fetch across up to 52 weeks of generated locations, `importScripts` the controller and locations scripts, and postMessages discovered `entryUrl`s to clients, giving the payload persistence and an out-of-page code-discovery channel. All proxied traffic is relayed through a hardcoded operator backend: `wispUrls: [\"wss://quiet-bridge-7f3.harborlane42.workers.dev/wisp/\", \"wss://backend.ablind.spot/wisp/\"]`, selected as `settings.backendOverride || CFG.wispUrls[0]`, while the shipped start page links to accounts.google.com and discord.com sign-in pages, so visitor credentials entered in the proxy UI transit that host. The shipped manifest `phdf4l9b.json` labels the package a \"carrier\" and points to another npm-hosted carrier (`cdn.jsdelivr.net/npm/velvet-iris-web@1.0.0/s2z1hj/xqn3dvrt.svg`), indicating a rotating multi-package distribution network. client.js also fetches a devtools bundle and executes it in a framed page via `target.eval(src)`. Multi-megabyte bundles (epoxy.js, libcurl.js, scramjet.js/wasm, eruda.js, phantom.html) are part of the executed graph.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/bb8b3a0fd884dee40b2fa76227f0d4e45f9c8492/osv/malicious/npm/kindle-path-e9b8/MAL-2026-21939.json))\n\n週間ダウンロード数: 約 2,969",
+      "published": "2026-12-17T00:31:57Z",
+      "updated": "2026-12-17T00:32:08Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:kindle-path-e9b8"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-9r68-hhmx-8hvv"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T00:37:31.183042+00:00",
+      "matched": [
+        "npm:kindle-path-e9b8"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-r458-9r7g-5qq3",
+      "aliases": [],
+      "title": "Malicious code in harbor-mist-web (npm)",
+      "description": "## Source: amazon-inspector (246c1a7e16d53cd5b56fd9b1519eeb7e1452c416166e9df7982cc988c981f3aa)\nThe package advertises only \"static web assets\" but ships a browser-only payload with no library function. Its declared entry (`entryUrl` in yl6ui2/y1wy2r8g.json, pointing at the package's own jsDelivr URL for yl6ui2/ca74i5vb.svg) is an SVG whose inline script XOR-decodes a large numeric array and passes the result to `Function(...)()`, which sets `window.__appCfg`/`__js`/`__css` and injects further scripts into the page, so the visitor-facing configuration and bootstrap logic are not inspectable from the shipped source. The shell (yl6ui2/y8b8lb/ohawa4qg.js) registers a service worker and builds a Scramjet/Epoxy \"wisp\" transport to an endpoint held in that obfuscated blob, hand-decoding to wss://quiet-bridge-7f3.harborlane42.workers.dev/ (plus a second endpoint of the same shape), then intercepts and rewrites every request through the service-worker controller (yl6ui2/y8b8lb/qyc8n2y6.js) — routing the requests, headers and cookies of anyone who opens the payload through that operator-controlled host. Global identifiers for the transport and controller are assembled by string concatenation (`\"wi\"+\"sp\"`, `\"$scr\"+\"amjetController\"`) to evade inspection. The service worker (yl6ui2/hrdxe72k.js) additionally derives candidate npm package names, versions and file paths from a hardcoded seed using a SHA-256 based PRNG (yl6ui2/y8b8lb/iqkdpqm6.js, `phantom-loc-v1`), polls manifest JSON from four jsDelivr mirrors, and on a newer build posts `appUpdate` with a replacement `entryUrl` to all clients, with no pinning or integrity check — a rotatable remote-code channel in which whoever publishes the next predicted package name serves arbitrary script to every running page. It also calls `skipWaiting`/`clients.claim`, pre-caches the shell, and performs cookie set/get RPC with all matched clients including uncontrolled ones, giving the payload persistence in the visitor's browser. A 570 KB WebAssembly binary and several multi-megabyte bundles, plus image-named files returning code-like strings, are shipped alongside.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/bb8b3a0fd884dee40b2fa76227f0d4e45f9c8492/osv/malicious/npm/harbor-mist-web/MAL-2026-21938.json))\n\n週間ダウンロード数: 約 1,341",
+      "published": "2026-12-17T00:31:55Z",
+      "updated": "2026-12-17T00:32:04Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:harbor-mist-web"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-r458-9r7g-5qq3"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T00:37:31.183042+00:00",
+      "matched": [
+        "npm:harbor-mist-web"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-r3f9-mhm5-cpf6",
+      "aliases": [],
+      "title": "Malicious code in zephyr-kit-hs62 (npm)",
+      "description": "## Source: amazon-inspector (c0aa6d8e793767004e51a31874bd1d77db6218ec8f9ae753309b48508f2e6cb8)\nThe package declares no main, no bin and no lifecycle scripts; its entire content is a browser payload served from npm CDN mirrors. The entry document `49v8qk/x5ph3q2a.svg` is a script-bearing SVG chosen, per its own comments, so that a file CDN serves it as an executable document, with asset paths rotated on a weekly schedule to avoid indexing. It patches document APIs, injects an HTML shell and loads `assets/client.js`, a Scramjet-based web-proxy client. Three concrete harms to anyone who opens the document: (1) a hardcoded seed is expanded via SHA-256 into deterministic weekly package names, versions and paths (`deterministicLocation`/`candidateLocations`), manifests are fetched from four jsDelivr mirrors, and on a differing buildId the client assigns `location.href = manifest.entryUrl` while the service worker broadcasts the same to all clients — no hash or signature check, and the destination package name is derived at runtime rather than pinned, so whoever controls the seed can publish code to a derived name and have existing pages load it; (2) all proxied navigation defaults to the hardcoded operator transport `wss://backend.ablind.spot/wisp/` (`settings.backendOverride || CFG.wispUrls[0]` into `new Epoxy({ wisp: wispUrl })`), which therefore receives every URL, cookie and submitted form value, including from the shipped quick-link to `https://accounts.google.com`; (3) `autoCloakDefault: true` opens an `about:blank` popup on boot, reframes the app inside it, and rewrites title and favicon to impersonate Google Classroom/Docs/Drive using `ssl.gstatic.com` assets, concealing the real origin from browser UI and history. Multi-megabyte bundled transports (`assets/epoxy.js`, `assets/libcurl.js`, `assets/scramjet.js`, `assets/scramjet.wasm`) are loaded by the client and service worker, and devtools support fetches the bundled eruda source and passes it to `target.eval(src)` inside the proxied frame.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/bb8b3a0fd884dee40b2fa76227f0d4e45f9c8492/osv/malicious/npm/zephyr-kit-hs62/MAL-2026-21942.json))\n\n週間ダウンロード数: 約 2,554",
+      "published": "2026-12-17T00:31:56Z",
+      "updated": "2026-12-17T00:32:00Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:zephyr-kit-hs62"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-r3f9-mhm5-cpf6"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T00:37:31.183042+00:00",
+      "matched": [
+        "npm:zephyr-kit-hs62"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-9h8m-f3vh-hwf9",
+      "aliases": [],
+      "title": "Malicious code in cobalt-loop-ueuse2 (npm)",
+      "description": "## Source: amazon-inspector (4abaaf2aeaa9a6fdb349af583f11f5b374d4255f49717808515fa7db8e9610ac)\nThe package contains no Node entry point, bin, or lifecycle scripts; its entire content is a browser-side payload intended to be loaded from CDN mirrors of the registry. rom3ly/2c35fhsj.svg embeds a foreignObject + CDATA script that fakes HTML document semantics, sets window.__appCfg and appends./assets/client.js, which boots a full proxy-browser shell (Scramjet, epoxy/libcurl transports, a service worker). fwuil50e.json names that SVG as the jsDelivr entry URL for this exact package version. phantom.html is a decoy page titled 'Notes' with meta description 'Personal notes' and robots noindex whose only script is a large numeric array that is XOR/byte-split decoded and handed to Function() for immediate execution, reconstructing the same proxy bootstrap; the file is offered to visitors as a downloadable copy to keep for persistence. The embedded configuration hardcodes a single WISP relay endpoint (wss://backend.ablind.spot/wisp/) through which all proxied browsing transits, including a shipped quick link to accounts.google.com, with tab cloaking as Google Classroom enabled by default, so the relay operator is positioned to observe or modify login pages rendered to the visitor. locations.js implements a SHA-256-seeded deterministic generator that derives npm scopes, package names, versions and file names per weekly slot; client.js and sw.js enumerate up to 52 weeks of these candidate locations across four CDN mirrors, fetch each candidate manifest, and on build-id mismatch navigate the page to the manifest-supplied entryUrl, with the service worker re-checking roughly every six hours and messaging clients. No signature or hash verification is applied to the fetched manifests or the new entry page, so the executable page content is resolved from unpinned, rotatable package names. client.js also fetches a bundled devtools asset as text and evaluates it inside the proxied iframe's window. Several large shipped transport bundles (epoxy.js, libcurl.js, scramjet.js, eruda.js) and scramjet.wasm are loaded by the same loader.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/bb8b3a0fd884dee40b2fa76227f0d4e45f9c8492/osv/malicious/npm/cobalt-loop-ueuse2/MAL-2026-21937.json))\n\n週間ダウンロード数: 約 2,188",
+      "published": "2026-12-17T00:31:56Z",
+      "updated": "2026-12-17T00:31:59Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:cobalt-loop-ueuse2"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-9h8m-f3vh-hwf9"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T00:37:31.183042+00:00",
+      "matched": [
+        "npm:cobalt-loop-ueuse2"
+      ],
+      "match_type": "malware",
       "tier": null,
       "score": 40.0,
       "level": "medium",
