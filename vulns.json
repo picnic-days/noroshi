@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:37:32.793116+00:00",
+  "generated_at": "2026-12-17T15:07:29.639020+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -6927,7 +6927,7 @@
         "rce": 5,
         "tier1_critical": 15
       },
-      "ai_analysis": "【状況】PHP の escapeshellcmd()、escapeshellarg()、mail() の第5引数のエスケープに不備があります。GBK、GB18030、Big5、Shift_JIS などのロケールでは、メタ文字や閉じ引用符がエスケープされずに残ります。そのため、外部入力が渡されると PHP プロセスの権限で任意コマンドを実行される恐れがあります。CVSS 9.2 です。CISA KEV への掲載はなく、悪用や PoC の公開は確認できていません（EPSS は未確認）。\n\n【原因の部品】PHP 本体（php-src、開発元は PHP Group）です。組み込み製品（Docker 公式イメージ、Linux ディストリビューションのパッケージ、WordPress などのホスティング環境）への影響と修正状況は未確認です。\n\n【影響範囲】\n- 修正版より前の PHP が対象です。8.2 系は 8.2.37 未満、8.3 系は 8.3.38 未満、8.4 系は 8.4.29 未満、8.5 系は 8.5.14 未満、8.6 系は 8.6.1 未満です。\n- 次のいずれかに当てはまる場合に影響します。\n - setlocale() で上記の文字コードを指定している。\n - bash などロケール対応の /bin/sh が、環境変数でそれらの文字コードを継承している。\n - Windows の ANSI コードページが 2 バイト系（日本語環境の Shift_JIS など）である。\n- 外部入力を mail() の第5引数に渡している、または escapeshellcmd() を通してシェルを実行しているコードが特に危険です。\n\n【対応策】\n1. 最優先でやること\n- PHP を 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1 以降のうち、使用中の系列の版へ更新してください。\n- 更新前に、自社コードで次の使用箇所を棚卸ししてください。\n - mail() の第5引数\n - escapeshellcmd()\n - escapeshellarg()\n - setlocale() の呼び出し\n - サーバの LANG と LC_* の設定\n2. すぐ更新できない場合の回避策\n- mail() の第5引数に外部入力を渡さないでください。\n- シェルを介さず、配列形式の proc_open() で実行してください。\n- 外部入力は許可リストで検証してください。\n- PHP と /bin/sh のロケールは C または UTF-8 に固定し、GBK 系や Shift_JIS 系にしないでください。\n- 以上は公式の回避策としては未確認で、上記の原因説明からの推奨です。\n\n【各告知の関係】\n- PHP 開発元（php-src）の GitHub アドバイザリが、元の部品の修正を告知しています。\n- 組み込み製品ベンダーの告知と、国内の注意喚起は確認できていません（未確認）。\n\n【出典】\nhttps://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-150630",
@@ -6977,7 +6977,7 @@
         "rce": 5,
         "tier1_critical": 15
       },
-      "ai_analysis": "【状況】PHP を Apache モジュール(mod_php / apache2handler)で動かしている環境で、メモリ破壊が起きます。起点は `virtual()` かSSIで読み込んだ別のPHPスクリプトです。これが致命的エラー、実行時間超過、クライアントの接続切断(`ignore_user_abort` 無効時)のいずれかで中断されても、呼び出し元の実行が続きます。その結果、ワーカーのクラッシュ、メモリ情報の漏えい、Apache ワーカー権限でのコード実行が起こり得ます。開発元は、条件がそろったアプリでの任意コマンド実行を再現したと説明しています。ただし、どのアプリにも通用する攻撃ではないとも書いています。CISA KEV は未掲載で、EPSS は未取得です。\n\n【原因の部品】PHP 本体(php-src、PHP Group)の apache2handler SAPI です。PHP-FPM と PHP-CGI は影響を受けません。組み込み製品(Linux ディストリのパッケージ、Docker イメージ、各種ホスティング製品など)の個別の修正状況は未確認です。\n\n【影響範囲】\n- 影響を受けるのは次のバージョンです。\n  - 8.2.37 未満(8.2 系以前を含む)\n  - 8.3.38 未満\n  - 8.4.29 未満\n  - 8.5.14 未満\n  - 8.6.1 未満\n- 開発元は、この挙動が PHP 4.3.4 以降にあると説明しています。これはコード調査に基づく説明です。\n- 実際に狙われるのは、mod_php で `virtual()` やSSI(`#include virtual` で PHP を呼ぶ構成)を使っているサーバです。\n\n【対応策】\n1. 最優先でやること\n - `php -v` と `apachectl -M` で、mod_php(php_module)を使っているか確認します。\n - 使っている場合は、`virtual()` とSSIによるPHP呼び出しの有無を grep で調べます。\n - 該当するサーバは、修正版(8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 / 8.6.1)へ更新します。\n - 第三者のまとめによると、修正版は 2026-12-17 に公開されました。開発元アドバイザリ本文は「修正版は公開され次第」という書き方のままです。更新前に公式リリースページで確認してください。\n - ディストリのパッケージを使っている場合は、ベンダーのバックポート状況を確認してください(未確認)。\n2. すぐ更新できない場合の回避策\n - アドバイザリが示す暫定策は、PHP の実行中に `virtual()` やSSIでPHPを読み込む経路を避けることです。\n - 可能なら PHP-FPM へ移行します。\n - `ignore_user_abort` の有効化は、接続切断による中断だけを防ぎます。致命的エラーや時間超過による中断は防げないので、完全な回避策にはなりません。\n\n【各告知の関係】\n- PHP Group(開発元)が、元の部品である PHP 本体の修正として告知しています(GHSA)。\n- 組み込み製品のベンダー告知と国内の注意喚起は、今回は確認できていません(未確認)。\n- 同日の別 CVE(CVE-2026-151113 など)にも mod_php の問題があります。第三者のまとめでは、これらも同じ修正版で対応されたと書かれています。\n\n【出典】\nhttps://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r\nhttps://github.com/anton-barinov/php2shell-patches"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-150691",
@@ -7027,7 +7027,7 @@
         "rce": 5,
         "tier1_critical": 15
       },
-      "ai_analysis": "【状況】\nPHPのOPcache JITに、メモリ破損の脆弱性があります(CVE-2026-150691、CVSS 9.2)。JITのコンパイル中にプロセスが強制終了すると、共有メモリに古いポインタが残ります。他のPHPプロセスがそれを使うと、クラッシュやメモリ破損が起き、リモートコード実行の恐れがあります。悪用は未確認です。KEVへの掲載もありません。攻撃者が直接プロセスを終了させることはできません。ただし、無関係なクラッシュや、PHP-FPMのrequest_terminate_timeoutで終了する場合があります。\n\n【原因の部品】\nPHP本体のext-opcache(開発元はPHPプロジェクト)です。PHP-FPMとApacheモジュールで共有メモリを使う構成が対象です。\n\n【影響範囲】\nJITを有効にしている環境だけが対象です(既定は無効)。\n- 8.2系は8.2.37未満\n- 8.3系は8.3.38未満\n- 8.4系は8.4.29未満\n- 8.5系は8.5.14未満\n- 8.6系は8.6.1未満\n\nPHPを組み込んだ製品、ディストリビューション、コンテナイメージの修正状況は未確認です。各ベンダーの情報を確認してください。\n\n【対応策】\n1. 最優先でやること\n - php -i で opcache.jit と opcache.jit_buffer_size を確認し、JITが有効かどうか調べてください。\n - 有効な環境は、修正版(8.2.37、8.3.38、8.4.29、8.5.14、8.6.1)へ更新してください。\n - 更新後にPHP-FPMかApacheを再起動してください。\n2. すぐ更新できない場合の回避策\n - opcache.jit=0 などでJITを無効にしてください。出典に明記された回避策ではなく、影響条件からの推測です。\n - 無効化後は再起動してください。\n - 今クラッシュが続いている場合は、再起動で一時的に復旧する可能性があります。\n\n【各告知の関係】\n- PHP開発元(php-src):元の部品の修正を告知しています。\n- 組み込み製品のベンダーと国内の注意喚起:未確認です。\n\n【出典】\nhttps://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-131020",
@@ -21270,6 +21270,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122851",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows DNS allows an unauthorized attacker to elevate privileges over a network.",
+      "published": "2026-12-08T18:19:45.430",
+      "updated": "2026-12-17T14:53:50.993",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122851"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00996,
+      "epss_percentile": 0.64373,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 54.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-131782",
       "aliases": [],
       "title": "WordPress Simple Shopping Cart plugin <= 5.3.3 - PHP Object Injection vulnerability",
@@ -27936,6 +27986,56 @@
       "first_seen": "2026-12-09T00:59:37.459758+00:00",
       "matched": [
         "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 51.3,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122879",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows DNS allows an unauthorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:19:48.830",
+      "updated": "2026-12-17T14:47:37.643",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122879"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00723,
+      "epss_percentile": 0.55736,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
       ],
       "match_type": "exact",
       "tier": 1,
@@ -64208,6 +64308,120 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122849",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Kernel allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:45.083",
+      "updated": "2026-12-17T14:55:02.053",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122849"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.2931,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122853",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted pointer dereference in Windows exFAT File System allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:45.977",
+      "updated": "2026-12-17T14:52:06.333",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122853"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.29306,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119847",
       "aliases": [],
       "title": "",
@@ -93174,6 +93388,170 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122845",
+      "aliases": [],
+      "title": "",
+      "description": "Time-of-check time-of-use (toctou) race condition in Servicing Stack Updates allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:43.843",
+      "updated": "2026-12-17T15:07:06.127",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122845"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00207,
+      "epss_percentile": 0.11083,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122854",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Autopilot allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:46.203",
+      "updated": "2026-12-17T14:50:31.057",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122854"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20088,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122855",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Microsoft Bluetooth Driver allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:46.420",
+      "updated": "2026-12-17T14:49:36.113",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122855"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20084,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-122205",
       "aliases": [],
       "title": "",
@@ -95428,6 +95806,116 @@
         "popularity": 30,
         "cvss": 8.6,
         "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122848",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows NTFS allows an unauthorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:19:44.320",
+      "updated": "2026-12-17T15:01:52.040",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122848"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00448,
+      "epss_percentile": 0.40534,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122852",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Storage Spaces Controller allows an unauthorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:19:45.680",
+      "updated": "2026-12-17T14:53:17.490",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122852"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00448,
+      "epss_percentile": 0.40536,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.6,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -102986,6 +103474,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 12.8,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122856",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows NFC Class Extension allows an unauthorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:19:46.670",
+      "updated": "2026-12-17T14:48:28.333",
+      "cvss": 6.4,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122856"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00347,
+      "epss_percentile": 0.29945,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
       "matched": [
         "windows"
       ],
@@ -120003,6 +120548,57 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T14:37:32.793116+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122882",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer over-read in Windows Camera Frame Server Monitor allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:49.060",
+      "updated": "2026-12-17T14:44:31.517",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122882"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37541,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T15:07:29.639020+00:00",
       "matched": [
         "windows"
       ],
