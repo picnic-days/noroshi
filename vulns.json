@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T02:07:28.368699+00:00",
+  "generated_at": "2026-12-17T02:37:27.075897+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -52627,6 +52627,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-123126",
+      "aliases": [],
+      "title": "Export WordPress Pages to Static HTML & PDF <= 6.0.8.1 - Authenticated (Subscriber+) Arbitrary File Upload via URL in Comment Links",
+      "description": "The Export WordPress Pages to Static HTML & PDF — Static Site Export plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 6.0.8.1 via the `download_asset()` function. This is due to a raw strpos-based same-origin check that is bypassed by userinfo URLs, combined with wp_remote_get resolving to the attacker host and no extension allow-list before writing the fetched response to disk. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload arbitrary files and execute code on the server. This requires an Administrator to trigger an export of a post containing the attacker's planted comment",
+      "published": "2026-12-17T02:03:48.496Z",
+      "updated": "2026-12-17T02:03:48.496Z",
+      "cvss": 8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "recorp Export WordPress Pages to Static HTML & PDF — Static Site Export"
+      ],
+      "references": [
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/c2a6657d-631c-4403-8a0c-0902bacfe075?source=cve",
+        "https://plugins.trac.wordpress.org/browser/export-wp-page-to-static-html/tags/6.0.8.1/includes/class-exporter.php#L1393",
+        "https://plugins.trac.wordpress.org/browser/export-wp-page-to-static-html/tags/6.0.8.1/includes/class-exporter.php#L1440",
+        "https://plugins.trac.wordpress.org/browser/export-wp-page-to-static-html/tags/6.0.8.1/includes/class-exporter.php#L967",
+        "https://plugins.trac.wordpress.org/browser/export-wp-page-to-static-html/tags/6.0.8.1/includes/class-exporter.php#L982",
+        "https://plugins.trac.wordpress.org/changeset/3853154/export-wp-page-to-static-html/trunk/includes/class-exporter.php"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T02:37:27.075897+00:00",
+      "matched": [
+        "wordpress"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 46,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-126256",
       "aliases": [],
       "title": "",
@@ -101546,6 +101596,58 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T09:43:36.440123+00:00",
+      "matched": [
+        "wordpress"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 12.8
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-149884",
+      "aliases": [],
+      "title": "GamiPress <= 8.2.6 - Authenticated (Author+) Stored Cross-Site Scripting via 'title' Parameter",
+      "description": "The GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'title' parameter in all versions up to, and including, 8.2.6 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that at least one supported forum or community integration (bbPress, BuddyPress, BuddyBoss, Asgaros Forum, wpDiscuz, wpForo, PeepSo, or Ultimate Member) is active and its rank-display option is enabled, as the vulnerable output path only executes through those integration templates.",
+      "published": "2026-12-17T02:03:42.684Z",
+      "updated": "2026-12-17T02:03:42.684Z",
+      "cvss": 6.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "rubengc GamiPress – Gamification plugin to reward points, badges & ranks in WordPress, now with AI"
+      ],
+      "references": [
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/2f46ef38-0a32-44fa-969e-266e14750ed4?source=cve",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/integrations/bbpress/includes/filters.php#L311",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/integrations/bbpress/includes/filters.php#L317",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/integrations/bbpress/includes/filters.php#L332",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/integrations/bbpress/includes/filters.php#L292",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/includes/functions/ranks.php#L127",
+        "https://plugins.trac.wordpress.org/browser/gamipress/tags/8.2.4/includes/post-types.php#L647",
+        "https://plugins.trac.wordpress.org/changeset/3869726/gamipress/trunk/integrations/bbpress/includes/filters.php"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T02:37:27.075897+00:00",
       "matched": [
         "wordpress"
       ],
@@ -202045,6 +202147,107 @@
         "popularity": 14.0,
         "cvss": 14.4,
         "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-140282",
+      "aliases": [],
+      "title": "WP Wand <= 2.1.2 - Missing Authorization to Authenticated (Contributor+) Site-Wide Settings & API Key Overwrite via '/wpwand/v1/settings' REST Endpoint",
+      "description": "The WP Wand – AI Content Writer for OpenAI, Claude, Gemini, OpenRouter and Deepseek plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.2 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with contributor-level access and above, to overwrite or delete the site-wide AI provider API credentials (wpwand_api_key, wpwand_claude_api_key, wpwand_deepseek_api_key, wpwand_openrouter_api_key, and wpwand_gemini_api_key) and alter model and token-limit settings. Because the plugin's admin page is also registered under the edit_posts capability and injects a valid wp_rest nonce into the page, a Contributor can retrieve the nonce directly from the page without any additional steps.",
+      "published": "2026-12-17T02:03:44.672Z",
+      "updated": "2026-12-17T02:03:44.672Z",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wpgrids WP Wand – AI Content Writer for OpenAI, Claude, Gemini, OpenRouter and Deepseek"
+      ],
+      "references": [
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/4c12ac11-3de8-4c50-957b-1a43fc1beceb?source=cve",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/src/Rest/Controllers/SettingsController.php#L273",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/src/Rest/Controllers/SettingsController.php#L330",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/src/Rest/Controllers/AbstractController.php#L26",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/src/Rest/Controllers/SettingsController.php#L224",
+        "https://plugins.trac.wordpress.org/changeset/3863028/ai-content-generation/trunk/src/Rest/Controllers/SettingsController.php"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T02:37:27.075897+00:00",
+      "matched": [
+        "openai-tools"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 28.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 8.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-142469",
+      "aliases": [],
+      "title": "WP Wand <= 2.1.2 - Missing Authorization to Authenticated (Contributor+) Settings Update and PII Disclosure via 'ai-content-generation_tracker_optin' Parameter",
+      "description": "The WP Wand – AI Content Writer for OpenAI, Claude, Gemini, OpenRouter and Deepseek plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.2 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for authenticated attackers, with contributor-level access and above, to update global tracking options, override the administrator's privacy choice, and force the site to transmit the administrator's email address, first/last name, site URL, server IP, PHP/MySQL/WordPress versions, plugin inventory, and user counts to a third-party analytics server. When opt-in is triggered, a persistent weekly telemetry cron job is also scheduled, meaning the data disclosure recurs automatically even after the initial forced opt-in.",
+      "published": "2026-12-17T02:03:49.925Z",
+      "updated": "2026-12-17T02:03:49.925Z",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wpgrids WP Wand – AI Content Writer for OpenAI, Claude, Gemini, OpenRouter and Deepseek"
+      ],
+      "references": [
+        "https://www.wordfence.com/threat-intel/vulnerabilities/id/ef9a8d6d-e8ad-4773-8e8f-6bc7cd20e34c?source=cve",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/inc/Finestics/Insights.php#L435",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/inc/Finestics/Insights.php#L457",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/inc/Finestics/Insights.php#L161",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/wp-wand.php#L82",
+        "https://plugins.trac.wordpress.org/browser/ai-content-generation/tags/2.1.2/inc/Finestics/Client.php#L176",
+        "https://plugins.trac.wordpress.org/changeset/3863028/ai-content-generation/trunk/inc/Finestics/Insights.php"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T02:37:27.075897+00:00",
+      "matched": [
+        "openai-tools"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 28.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 8.6
       },
       "ai_analysis": ""
     },
