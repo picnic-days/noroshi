@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T19:07:33.838773+00:00",
+  "generated_at": "2026-12-17T19:37:32.111249+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -1104,7 +1104,7 @@
       "title": "Microsoft .NET Framework Code Injection Vulnerability",
       "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
       "published": "2026-12-08T18:23:30.160",
-      "updated": "2026-12-17T15:23:24.230",
+      "updated": "2026-12-17T19:26:10.353",
       "cvss": 9.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
       "severity": "critical",
@@ -1114,7 +1114,81 @@
         "siemens:sentron_powermanager",
         "siemens:sipass",
         "siemens:siport",
-        "siemens:siveillance_video"
+        "siemens:siveillance_video",
+        "siemens:comos_web",
+        "siemens:simatic_braumat",
+        "siemens:simatic_d7-sys",
+        "siemens:simatic_pcs_7",
+        "siemens:simatic_s7-fail-safe_configuration_tool",
+        "siemens:simatic_sistar",
+        "siemens:simatic_step_7_safety",
+        "siemens:simatic_wincc",
+        "siemens:simatic_wincc_audit",
+        "siemens:simatic_wincc_calendar_options",
+        "siemens:simatic_wincc_datamonitor",
+        "siemens:simatic_wincc_industrialdatabridge",
+        "siemens:simatic_wincc_performancemonitor",
+        "siemens:simatic_wincc_proagent",
+        "siemens:simatic_wincc_runtime",
+        "siemens:simatic_wincc_unified_siqence",
+        "siemens:tia_portal_cloud_connector",
+        "siemens:unified_runtime_certification_manager",
+        "siemens:wincc_webnavigator",
+        "siemens:simatic_ipc277e_firmware",
+        "siemens:simatic_ipc127e_firmware",
+        "siemens:simatic_ipc227e_firmware",
+        "siemens:simatic_ipc227g_firmware",
+        "siemens:simatic_ipc277g__firmware",
+        "siemens:simatic_ipc277g_pro_firmware",
+        "siemens:simatic_ipc327g__firmware",
+        "siemens:simatic_ipc377g_firmware",
+        "siemens:simatic_ipc327e_firmware",
+        "siemens:simatic_ipc347e_firmware",
+        "siemens:simatic_ipc347g_firmware",
+        "siemens:simatic_ipc377e_firmware",
+        "siemens:simatic_ipc427e_firmware",
+        "siemens:simatic_ipc477e_firmware",
+        "siemens:simatic_ipc477e_pro_firmware",
+        "siemens:simatic_ipc527g_firmware",
+        "siemens:simatic_ipc547j_firmware",
+        "siemens:simatic_ipc627e_firmware",
+        "siemens:simatic_ipc627e-5_firmware",
+        "siemens:simatic_ipc647e_firmware",
+        "siemens:simatic_ipc677e_firmware",
+        "siemens:simatic_ipc847e_firmware",
+        "siemens:simatic_ipc1047e_firmware",
+        "siemens:simatic_ipc3000_smart_v2_firmware",
+        "siemens:simatic_ipc3000_smart_v3_firmware",
+        "siemens:simatic_ipc_bx-21a_firmware",
+        "siemens:simatic_ipc_bx-24a_firmware",
+        "siemens:simatic_ipc_bx-28a_firmware",
+        "siemens:simatic_ipc_bx-29a_firmware",
+        "siemens:simatic_ipc_bx-32a_firmware",
+        "siemens:simatic_ipc_px-32a_firmware",
+        "siemens:simatic_ipc_bx-39a_firmware",
+        "siemens:simatic_ipc_px-39a_firmware",
+        "siemens:simatic_ipc_px-39a_pro_firmware",
+        "siemens:simatic_ipc_bx-53a_firmware",
+        "siemens:simatic_ipc_bx-53b_firmware",
+        "siemens:simatic_ipc_bx-54a_firmware",
+        "siemens:simatic_ipc_bx-56a_firmware",
+        "siemens:simatic_ipc_bx-59a_firmware",
+        "siemens:simatic_ipc_md-57a_firmware",
+        "siemens:simatic_ipc_px-24a_firmware",
+        "siemens:simatic_ipc_px-28a_firmware",
+        "siemens:simatic_ipc_rc-543a_firmware",
+        "siemens:simatic_ipc_rc-543b_firmware",
+        "siemens:simatic_ipc_rc-545a_firmware",
+        "siemens:simatic_ipc_rw-545a_firmware",
+        "siemens:simatic_ipc_rs-545a_firmware",
+        "siemens:simatic_ipc_rs-717a_firmware",
+        "siemens:simatic_ipc_rs-828a_firmware",
+        "siemens:simatic_ipc_rw-528a_firmware",
+        "siemens:simatic_ipc_rw-548a_firmware",
+        "siemens:simatic_ipc_rs-528a_firmware",
+        "siemens:simatic_ipc_rs-548a_firmware",
+        "siemens:simatic_ipc_rw-543a_firmware",
+        "siemens:simatic_ipc_rw-543b_firmware"
       ],
       "packages": [],
       "vendor_products": [
@@ -3426,7 +3500,7 @@
       "title": "Node.js is vulnerable to remote code execution via memory corruption in JSON.parse() of malformed nested input",
       "description": "A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. When JSON.parse() rejects certain deeply nested, malformed documents, the iterative parser in JsonParser::ParseJsonValue() returns early from several syntax error paths without unwinding its continuation stack, so the per-level HandleScopes are closed out of order and a handle block that is still in use is released and later reused. The call throws a SyntaxError as expected, and catching it does not help, but the process keeps running with corrupted memory. A remote, unauthenticated attacker who can send JSON to an application, for example through a request body parsed with JSON.parse() or a framework JSON body parser, can crash the process and, as demonstrated to the project, execute arbitrary code. This vulnerability affects Node.js 26.x.",
       "published": "2026-12-17T18:44:42.236Z",
-      "updated": "2026-12-17T18:54:09.018Z",
+      "updated": "2026-12-17T19:18:16.647",
       "cvss": 9.8,
       "cvss_vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
       "severity": "critical",
@@ -3448,7 +3522,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -3467,7 +3542,7 @@
         "rce": 5,
         "tier1_critical": 15
       },
-      "ai_analysis": "【状況】\nNode.js 26 系の JSON.parse() に、メモリ破壊の脆弱性（CVE-2026-143945、CVSS 9.8）があります。不正な入れ子 JSON を拒否した後も、プロセスは破損したメモリのまま動き続けます。try/catch で例外を捕捉しても防げません。結果はクラッシュ（DoS）で、条件が揃えば RCE も起こり得ます。Node.js 側は、報告された PoC を再現したと述べています。CISA KEV 掲載はなく、EPSS は未確認です。実際の攻撃が確認されたかどうかも未確認です。\n\n【原因の部品】\n- 原因は V8 14.6 の JSON パーサです（Node.js 26 に同梱）。\n- V8 チームは上流で修正済みです（変更 c00d450dc609）。\n- 同じ V8 を使う Chrome、Electron、Deno など他の組み込み製品への影響は未確認です。各ベンダーの情報を確認してください。\n\n【影響範囲】\n- Node.js 26.15.0 以前が対象です。\n- Node.js 27.0.0-alpha.0.3.0 以前も対象です。\n- Node.js 24 と 22 は対象外で、対応は不要です。\n- JSON ボディを受け付ける HTTP サービスは、特に危険です。\n- RCE の PoC には、次の条件がありました。\n  - パース結果をそのままレスポンスで返すエンドポイントがあること。\n  - 特定のビルドを狙っていること。\n  - nginx などのリバースプロキシを介さない直接接続であること。\n- 上記の条件を満たさなくても、クラッシュは起こり得ます。別の悪用方法がある可能性もあります。\n\n【対応策】\n1. 最優先\n   - `node --version` で確認し、v26 系が 26.15.1 未満なら直ちに 26.15.1 以上へ更新します。\n   - 27 alpha を使っている場合は 27.0.0-alpha.0.4.0 に更新します。\n   - 更新後は、常駐サービスを全て再起動します。\n   - 古いベースイメージから作ったコンテナは、再ビルドします。\n2. すぐ更新できない場合\n   - 公式は「更新が唯一の修正」としており、有効な回避策は提示されていません。\n   - nginx などのリバースプロキシを前段に置いても PoC は失敗しましたが、クラッシュは防げません。あくまで暫定の緩和策です。\n   - 外部公開しているサービスを優先して更新します。\n\n【各告知の関係】\n- Node.js プロジェクト: 組み込み側の更新版 26.15.1 のセキュリティ告知です。修正自体は 12/12 にリリース済みで、深刻度が判明したため後から告知されました。\n- V8 チーム: 元の部品の上流修正です。\n- 国内の注意喚起や他の組み込み製品の告知: 未確認です。\n\n【出典】\nhttps://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-134401",
@@ -21592,6 +21667,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-151754",
+      "aliases": [],
+      "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+      "description": "Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operating-system commands with the privileges of the web service via causing crafted mail metadata to appear in a log processed by this endpoint. Exploitation requires the crafted log entry to be accepted and processed.",
+      "published": "2026-12-16T21:22:07.210",
+      "updated": "2026-12-17T19:18:30.467",
+      "cvss": 9.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Barracuda Networks Email Security Gateway (ESG)"
+      ],
+      "references": [
+        "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0059.md",
+        "https://trust.barracuda.com/security/cve-2026-151754",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-151754",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-17",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01145,
+      "epss_percentile": 0.68357,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T18:07:25.373556+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 53.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 18.4,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-131530",
       "aliases": [],
       "title": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
@@ -27925,6 +28050,103 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T19:07:33.838773+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 51.3,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122941",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows DNS allows an unauthorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:19:57.290",
+      "updated": "2026-12-17T19:27:47.780",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122941"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00734,
+      "epss_percentile": 0.56173,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 51.3,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122975",
+      "aliases": [],
+      "title": "",
+      "description": "Null pointer dereference in Windows DNS allows an unauthorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:20:01.400",
+      "updated": "2026-12-17T19:19:49.217",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122975"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00723,
+      "epss_percentile": 0.55736,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
       "matched": [
         "windows"
       ],
@@ -35289,6 +35511,64 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T19:07:33.838773+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 50.1,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124120",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Event Logging Service allows an unauthorized attacker to elevate privileges over a network.",
+      "published": "2026-12-08T18:20:09.750",
+      "updated": "2026-12-17T19:26:27.937",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124120"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00677,
+      "epss_percentile": 0.53959,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
       "matched": [
         "windows"
       ],
@@ -50392,6 +50672,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124080",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows SNMP Service allows an authorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:20:02.707",
+      "updated": "2026-12-17T19:14:24.713",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124080"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00927,
+      "epss_percentile": 0.62227,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 47.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-95960",
       "aliases": [],
       "title": "",
@@ -64686,6 +65023,170 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124119",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Microsoft Windows Search Component allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:09.540",
+      "updated": "2026-12-17T19:26:33.077",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124119"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.29315,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122937",
+      "aliases": [],
+      "title": "",
+      "description": "Relative path traversal in Windows Encrypting File System (EFS) allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:56.810",
+      "updated": "2026-12-17T19:35:20.513",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122937"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00379,
+      "epss_percentile": 0.33789,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-125492",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows NetBIOS allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:26.313",
+      "updated": "2026-12-17T19:09:27.543",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125492"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.29312,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119847",
       "aliases": [],
       "title": "",
@@ -73169,6 +73670,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122943",
+      "aliases": [],
+      "title": "",
+      "description": "Improper restriction of communication channel to intended endpoints in Windows Storage Management Provider allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:57.730",
+      "updated": "2026-12-17T19:27:03.143",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122943"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00304,
+      "epss_percentile": 0.24687,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-128282",
       "aliases": [],
       "title": "",
@@ -77810,7 +78360,7 @@
       "title": "",
       "description": "PSR-7 doesn't keep the query params of a server request in sync with its URI. HttpFoundationFactory::createRequest() took the QUERY_STRING server parameter from the URI, and the query bag from the params. With RoadRunner and runtime/roadrunner-symfony-nyholm, a # in the request target ends the query of the URI, but not the query params. nginx, Caddy and Traefik forward such a # with their default configuration. UriSigner and the cache key of HttpCache then read other values than FragmentListener and the controllers.\n\nA client can add parameters after a # to a signed URL, and the signature still matches:\n- A signed /_fragment URL, like the URL of a hinclude fragment in a page, runs another controller with chosen arguments. On 6.4, the controller resolver only triggers a deprecation when the callable isn't an allowed controller. So adding #&_path=... lets the client call any PHP callable, like system(). On 7.4 and later, the client can only call the controllers of the application.\n- A signed link accepts parameters chosen by the client.\n- HttpCache stores a page under the URL of another page.\n\nApplications that don't use the PSR-7 bridge aren't affected. Versions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nQUERY_STRING is now built from the query params when they differ from the query of the URI. It's kept as is when the params are empty, since some implementations don't fill them. PsrHttpFactory also encodes a # of the query string, instead of letting it start a fragment of the URI.",
       "published": "2026-12-16T09:17:52.927",
-      "updated": "2026-12-16T22:22:14.743",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 9.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "critical",
@@ -77827,8 +78377,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00653,
-      "epss_percentile": 0.52923,
+      "epss": 0.00642,
+      "epss_percentile": 0.52419,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -78615,6 +79165,63 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 14.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122978",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Hyper-V allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:01.590",
+      "updated": "2026-12-17T19:19:10.367",
+      "cvss": 7.2,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122978"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00331,
+      "epss_percentile": 0.28015,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.4,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -95301,6 +95908,403 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122951",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows exFAT File System allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:58.740",
+      "updated": "2026-12-17T19:12:09.177",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122951"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20087,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122973",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows AppX Deployment Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:01.147",
+      "updated": "2026-12-17T19:20:45.170",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122973"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00295,
+      "epss_percentile": 0.23449,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-123399",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Diagnostic Policy Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:02.340",
+      "updated": "2026-12-17T19:15:21.963",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-123399"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00248,
+      "epss_percentile": 0.16819,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124111",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Application Virtualization allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:08.570",
+      "updated": "2026-12-17T19:26:52.457",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124111"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00307,
+      "epss_percentile": 0.24977,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124117",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Application Virtualization allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:09.033",
+      "updated": "2026-12-17T19:26:43.840",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124117"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00307,
+      "epss_percentile": 0.24975,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124118",
+      "aliases": [],
+      "title": "",
+      "description": "Double free in Windows Diagnostic Policy Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:09.277",
+      "updated": "2026-12-17T19:26:37.940",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124118"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20093,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-125534",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows NetBIOS allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:31.550",
+      "updated": "2026-12-17T19:08:27.870",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125534"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20093,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-122205",
       "aliases": [],
       "title": "",
@@ -97715,6 +98719,59 @@
         "popularity": 21.0,
         "cvss": 17.6,
         "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122873",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted pointer dereference in Windows Storage Spaces Controller allows an unauthorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:19:48.140",
+      "updated": "2026-12-17T19:32:14.940",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122873"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00448,
+      "epss_percentile": 0.40534,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.6,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -100401,7 +101458,7 @@
       "title": "",
       "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. As the HTML5 specification says, this parser creates the unclosed formatting elements, like <b>, again in each block that follows them. The specification caps the copies of identical elements at three, but not the copies of elements that have distinct attributes. The default input limit, maxInputLength, then doesn't bound the size of the tree.\n\n8 KB of input, like 400 distinct <b id=N> tags followed by <p> tags, exhaust a memory limit of 128 MB. 20 KB take about 30 seconds and 1.8 GB. This happens with the default configuration, in every context and whatever the allowed elements. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, isn't affected.\n\nNativeParser now renames the formatting tags before parsing, so that the parser handles them as ordinary elements, and renames them back after. Well-formed documents give the same output. For badly nested formatting tags, the output is now close to the one of MastermindsParser.",
       "published": "2026-12-16T09:18:00.280",
-      "updated": "2026-12-16T22:22:18.420",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 8.7,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -100418,8 +101475,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00653,
-      "epss_percentile": 0.52923,
+      "epss": 0.00642,
+      "epss_percentile": 0.52418,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -104510,6 +105567,118 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122965",
+      "aliases": [],
+      "title": "",
+      "description": "Integer overflow or wraparound in Windows TCP/IP allows an unauthorized attacker to deny service over an adjacent network.",
+      "published": "2026-12-08T18:19:59.707",
+      "updated": "2026-12-17T19:26:21.080",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122965"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00594,
+      "epss_percentile": 0.49986,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122969",
+      "aliases": [],
+      "title": "",
+      "description": "Exposure of sensitive information to an unauthorized actor in Windows CloudStore allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:00.403",
+      "updated": "2026-12-17T19:22:34.547",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122969"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00357,
+      "epss_percentile": 0.3122,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119396",
       "aliases": [],
       "title": "",
@@ -105201,18 +106370,16 @@
     {
       "id": "CVE-2026-153082",
       "aliases": [],
-      "title": "Local privilege escalation through Python modules in /tmp in the Linux Log4j, Spring4Shell and Apache Commons Text scans of Cyberwatch Vulnerability Manager and Compliance Manager",
+      "title": "",
       "description": "Uncontrolled search path element in the optional Linux Log4j, Spring4Shell and Apache Commons Text scans of Cyberwatch Vulnerability Manager and Compliance Manager 11.0.2 before 16.3.0 allows a local unprivileged user of a monitored Linux asset to execute arbitrary code as root, when one of these scans runs through the Cyberwatch agent in its default configuration or through an SSH agentless connection whose account can use sudo, via a Python module placed in the shared /tmp directory, from which the scan started its Python program.",
-      "published": "2026-12-15T22:22:40.593Z",
-      "updated": "2026-12-15T23:18:41.060",
+      "published": "2026-12-15T23:18:41.060",
+      "updated": "2026-12-17T19:18:35.403",
       "cvss": 8.5,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Cyberwatch Vulnerability Manager"
-      ],
+      "vendor_products": [],
       "references": [
         "https://security.cyberwatch.com/advisories/CBW-SA-2026-0016/"
       ],
@@ -105221,11 +106388,10 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00215,
+      "epss_percentile": 0.12342,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -105241,7 +106407,8 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 17.0,
-        "rce": 5
+        "rce": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -107020,6 +108187,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124121",
+      "aliases": [],
+      "title": "",
+      "description": "Time-of-check time-of-use (toctou) race condition in Windows PCI Bus Driver allows an unauthorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:20:09.983",
+      "updated": "2026-12-17T19:26:15.310",
+      "cvss": 6.4,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124121"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00266,
+      "epss_percentile": 0.19333,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 12.8,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-118745",
       "aliases": [],
       "title": "",
@@ -107513,7 +108737,7 @@
       "title": "",
       "description": "UriSigner checks the hash of a URI against its query string, as parse_url() and parse_str() read it. These functions rewrite control characters to _, and parse_str() also turns ., spaces and [ in parameter names into _. PHP doesn't always do the same when it fills the query parameters of the request. For example, it keeps a control character in a parameter name. A client could then add a parameter whose name differs from a signed one only by such a byte, like \\x01path next to _path. UriSigner checked the signed value, while the application read the value chosen by the client.\n\nFragmentListener uses UriSigner to check the URIs of fragments, like the ones that render_hinclude() writes in pages. With framework.fragments enabled, an anonymous client needed a single signed fragment URI to run a controller of their choice. The access_control rules of the route of that controller didn't apply. On 5.4 and 6.4, that includes any PHP callable, like system(). On 7.4 and later, the client can only run the controllers of the application. #[IsSignatureValid] is affected too: the holder of a signed URI could change its signed parameters.\n\nThis needs a front server that forwards raw control characters in the query string. Current versions of nginx (1.21.1 and later), Apache httpd, Caddy and FrankenPHP reject them. nginx 1.18 and 1.20, the versions of Ubuntu 22.04 and RHEL 9, forward them, and so does php-cgi without a front server. Under a single-byte locale, like fr_FR.ISO-8859-1, parse_url() also rewrites the bytes 0x80 to 0x9F. Apache httpd and FrankenPHP forward these bytes. The locale is single-byte when the application calls setlocale() with such a locale. On PHP 7, the LC_ALL, LC_CTYPE or LANG environment variables can also set such a locale.\n\nPHP also ignores some pairs of a query string, lets a later pair replace an earlier one, and stops reading after max_input_vars pairs. UriSigner didn't hash these pairs, while other readers of the query string could use them, like Request::create() for ESI and SSI includes.\n\nUriSigner now rejects a URI that contains a byte that parse_url() rewrites, whatever the locale of the process. It also rejects a URI whose parameter names differ from their raw spelling. A URI whose query string has more pairs than values to hash is rejected too. This covers a pair that PHP ignores, the same pair twice, and the pairs after max_input_vars. sign() never creates such URIs, so genuine signed URIs keep working.\n\nOn a PSR-7 runtime, like RoadRunner, the fix of symfony/psr-http-message-bridge for GHSA-2gcx-4v3c-p5jr is needed too.\n\nOn 6.4 and later, UriSigner is in symfony/http-foundation. The patched versions of symfony/http-kernel require the patched symfony/http-foundation.",
       "published": "2026-12-16T09:17:51.160",
-      "updated": "2026-12-17T16:18:31.193",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 8.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -123737,6 +124961,120 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T19:07:33.838773+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122952",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows Management Instrumentation allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:58.983",
+      "updated": "2026-12-17T19:10:03.227",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122952"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37539,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122968",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted pointer dereference in Windows Compatibility Inventory Service allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:00.173",
+      "updated": "2026-12-17T19:24:28.430",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122968"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.3754,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
       "matched": [
         "windows"
       ],
@@ -141787,6 +143125,48 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-9hgm-2p3p-636c",
+      "aliases": [],
+      "title": "Malware in @slackgram/logger",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,234",
+      "published": "2026-12-17T19:15:17Z",
+      "updated": "2026-12-17T19:15:19Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@slackgram/logger"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-9hgm-2p3p-636c"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "npm:@slackgram/logger"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-96976",
       "aliases": [],
       "title": "",
@@ -142492,6 +143872,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-153070",
+      "aliases": [],
+      "title": "",
+      "description": "Authentication bypass using an alternate path in the bundled nginx configuration of Cyberwatch Vulnerability Manager and Compliance Manager 12.4.0 before 15.7.0 allows an unauthenticated remote attacker to view the dashboard of the embedded Sidekiq Web UI, including job counters, the processing history and Redis server statistics, by requesting /admin/sidekiq without a trailing slash, a path that the authentication rule protecting the interface did not cover.",
+      "published": "2026-12-15T23:18:38.947",
+      "updated": "2026-12-17T19:18:33.453",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://security.cyberwatch.com/advisories/CBW-SA-2026-0003/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00658,
+      "epss_percentile": 0.53146,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "nginx",
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 39.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-151055",
       "aliases": [],
       "title": "",
@@ -142785,54 +144211,6 @@
       "first_seen": "2026-11-19T18:40:51.804070+00:00",
       "matched": [
         "php"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.8,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-153070",
-      "aliases": [],
-      "title": "Authentication bypass on the Sidekiq Web UI dashboard in Cyberwatch Vulnerability Manager and Compliance Manager",
-      "description": "Authentication bypass using an alternate path in the bundled nginx configuration of Cyberwatch Vulnerability Manager and Compliance Manager 12.4.0 before 15.7.0 allows an unauthenticated remote attacker to view the dashboard of the embedded Sidekiq Web UI, including job counters, the processing history and Redis server statistics, by requesting /admin/sidekiq without a trailing slash, a path that the authentication rule protecting the interface did not cover.",
-      "published": "2026-12-15T22:13:20.262Z",
-      "updated": "2026-12-15T23:18:38.947",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Cyberwatch Vulnerability Manager"
-      ],
-      "references": [
-        "https://security.cyberwatch.com/advisories/CBW-SA-2026-0003/"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "nginx",
-        "redis"
       ],
       "match_type": "keyword",
       "tier": 1,
@@ -144911,6 +146289,120 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T19:07:33.838773+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122912",
+      "aliases": [],
+      "title": "",
+      "description": "Use of uninitialized resource in Windows Group Policy allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:19:54.660",
+      "updated": "2026-12-17T19:26:11.300",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122912"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00318,
+      "epss_percentile": 0.26443,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-123397",
+      "aliases": [],
+      "title": "",
+      "description": "Time-of-check time-of-use (toctou) race condition in Windows User Profile Service allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:02.077",
+      "updated": "2026-12-17T19:16:53.840",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-123397"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00244,
+      "epss_percentile": 0.1636,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
       "matched": [
         "windows"
       ],
@@ -148342,7 +149834,7 @@
       "title": "",
       "description": "ErrorListener of HttpKernel and ErrorHandler log exceptions with a message that quotes the message of the exception. They pass the exception itself as the exception entry of the context. PSR-3 loggers replace placeholders like {exception} in the logged message with the entries of the context. Each {exception} in the message of the exception was then replaced with the whole exception, trace included.\n\nMany exception messages quote client input. On Symfony 5.4 to 8.1, a GET request to an unknown URL is enough. The 404 error quotes the path and the Referer header, and ErrorListener logs this error at the error level. With the default logger of FrameworkBundle, 15 KB of path and Referer log 38 MB, and 22 KB exhaust a memory limit of 128 MB. Monolog does the same when a handler uses PsrLogMessageProcessor. MonologBundle adds this processor by default to the handlers that don't wrap another handler, like stream handlers. The production config of the MonologBundle recipe doesn't log 404 errors, but it logs other errors, like 5xx ones. At the default header limits of nginx and Apache, one request still logs about 2400 times its size, which can fill a disk.\n\nSymfony 8.2 logs 4xx errors at the warning level, which the default logger doesn't record. With the default logger, the attack then needs an uncaught exception whose message quotes client input. Loggers that record warnings still log the 404 error.\n\nConsoleFormatter of the Monolog bridge formats the logs that console commands print. Since Symfony 5.4.54, 6.4.45, 7.4.18 and 8.1.6, it removed control characters from a message before it replaced placeholders. {exception\\x01} then became {exception} after the message was logged, whatever the code that logged it did.\n\nSince version 3.2, the symfony/debug package has the same code in its ErrorHandler. This package isn't maintained anymore.\n\nErrorListener and ErrorHandler now write {exception} as { exception } in the message they log, so that loggers don't replace it. The exception itself is unchanged. On 8.2, InlineFragmentRenderer does the same when it logs the failure of a fragment that has an alt URI. ConsoleFormatter now looks for placeholders in the message as it was logged, before it removes control characters.",
       "published": "2026-12-16T09:17:51.487",
-      "updated": "2026-12-16T22:22:13.620",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -148360,8 +149852,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.007,
-      "epss_percentile": 0.54884,
+      "epss": 0.00855,
+      "epss_percentile": 0.60115,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -148390,7 +149882,7 @@
       "title": "",
       "description": "PSR-7 keeps X_Forwarded_For and X-Forwarded-For apart, but HeaderBag reads _ as -. So HttpFoundationFactory::createRequest() let a header sent by the client replace a header set by the trusted proxy, or take its place. RoadRunner also copies every header to the HTTP_* server parameters.\n\nHAProxy and Envoy forward header names that contain underscores by default. Behind them, a client can send X_Forwarded_Host and choose the host of each request, even when the proxy removes the X-Forwarded-* headers. With X_Forwarded_For, the client chooses its IP on part of the requests, since RoadRunner orders headers at random. When X-Forwarded-Host is trusted and trusted_hosts isn't set, the client also chooses the host of absolute URLs, like the links of password reset emails. nginx, Traefik and Caddy drop such header names, so applications behind them aren't affected.\n\nVersions 1.x and 2.x of the standalone symfony/psr-http-message-bridge package have the same code. They aren't maintained anymore.\n\nLike web servers do, the bridge now ignores header names that contain an underscore, and the HTTP_* server parameters they map to. Applications that received such headers through the bridge, like X_Api_Key, no longer see them, as behind nginx or Apache.",
       "published": "2026-12-16T09:17:53.077",
-      "updated": "2026-12-16T22:22:14.883",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -148407,8 +149899,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00653,
-      "epss_percentile": 0.52919,
+      "epss": 0.00798,
+      "epss_percentile": 0.5829,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -148675,7 +150167,7 @@
       "title": "",
       "description": "When the Forwarded header is trusted (Request::HEADER_FORWARDED, or forwarded in framework.trusted_headers), Symfony reads its chain from the right. Each proxy appends what it saw to the value it received. HeaderUtils::split() lets a quoted-string that isn't closed run to the end of the header. A client could end its own value with an unterminated quoted-string, so that the values appended by the next proxies became part of that string:\n\nForwarded: for=6.6.6.6, for=\", for=1.2.3.4\n\nThe real client address 1.2.3.4 was then dropped as invalid, and Request::getClientIp() returned 6.6.6.6, an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nA long quoted-string that is closed had the same effect. Past about 8 KB, or 3 KB on PHP 7.2, the regular expression of HeaderUtils::split() failed. The method then returned the values parsed so far, without the ones appended by the next proxies. Some proxies accept headers of that size.\n\nApplications that don't trust the Forwarded header aren't affected, and neither are those behind a proxy that replaces this header.\n\nHeaderUtils::split() now parses long quoted-strings in full, and returns nothing rather than a partial result. A trusted Forwarded header that can't be parsed in full, like one with an unclosed quoted-string, now makes Request::getClientIps() throw a ConflictingHeadersException. Symfony turns this exception into a 400 response, as for conflicting headers. The other methods that read this header, like getHost() or isSecure(), throw too.",
       "published": "2026-12-16T09:17:46.970",
-      "updated": "2026-12-17T16:18:27.423",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -148722,7 +150214,7 @@
       "title": "",
       "description": "When X-Forwarded-For or Forwarded is a trusted header, Symfony reads the client IP from the chain of addresses that the proxies append to it. A proxy can append its value as a new line of the header, instead of adding it to the existing line. HAProxy does so with its usual option forwardfor. PHP-FPM joins these lines into one value, but servers that build the request from PSR-7, like RoadRunner, pass them to Symfony as separate lines.\n\nRequest::getTrustedValues() only read the first line, which is the line sent by the client. Request::getClientIp() then returned an address chosen by the client. This bypasses the ips option of access_control rules and anything else that trusts the client IP, like rate limiters.\n\nApplications that don't trust these headers aren't affected. Neither are those behind a proxy that merges or replaces the header, like nginx, Caddy, Traefik or Envoy.\n\nRequest now reads all the lines of a trusted header as a single comma-separated list, as RFC 9110 defines them.",
       "published": "2026-12-16T09:17:49.903",
-      "updated": "2026-12-17T16:18:30.050",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -169345,49 +170837,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-124119",
-      "aliases": [],
-      "title": "",
-      "description": "Out-of-bounds read in Microsoft Windows Search Component allows an authorized attacker to elevate privileges locally.",
-      "published": "2026-12-08T18:20:09.540",
-      "updated": "2026-12-08T23:18:01.190",
-      "cvss": 7.8,
-      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124119"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "windows"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 36.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 15.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-125497",
       "aliases": [],
       "title": "",
@@ -172230,6 +173679,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-122967",
+      "aliases": [],
+      "title": "",
+      "description": "Integer overflow or wraparound in Windows DNS allows an authorized attacker to deny service over a network.",
+      "published": "2026-12-08T18:19:59.937",
+      "updated": "2026-12-17T19:25:15.443",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "low",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122967"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00777,
+      "epss_percentile": 0.5761,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T19:37:32.111249+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 36.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132229",
       "aliases": [],
       "title": "Hypershift-addon: hypershift-addon: overly permissive clusterrolebinding allows any authenticated user to modify and delete managed clusters",
@@ -174010,6 +175508,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-151446",
+      "aliases": [],
+      "title": "",
+      "description": "Missing Critical Step in Authentication vulnerability in elixir-ecto postgrex allows an attacker in the network path to impersonate a PostgreSQL server to a client that sets channel_binding: :require.\n\nWhen the server sends AuthenticationOk, Postgrex.Protocol.auth_recv/3 in lib/postgrex/protocol.ex checks only that the client selected SCRAM-SHA-256-PLUS. It does not check that the server sent AuthenticationSASLFinal and that Postgrex.SCRAM.verify_server/3 accepted the server signature. A server that answers the client final message with AuthenticationOk completes the handshake without proof that it knows the password verifier or the channel binding data. The client then sends its queries to that server and accepts the results. An application is affected when it relies on channel binding to authenticate the server, for example with ssl: [verify: :verify_none].\n\nThis issue affects postgrex: from 0.23.0 before 0.23.1.",
+      "published": "2026-12-16T04:17:49.360",
+      "updated": "2026-12-17T19:18:30.150",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://cna.erlef.org/cves/CVE-2026-151446.html",
+        "https://github.com/elixir-ecto/postgrex/commit/6a46f5637586c0dd26b5e5caf78912058c969505",
+        "https://github.com/elixir-ecto/postgrex/commit/b9c954d6ef6267bb30830cf798c8c92ae29d33db",
+        "https://osv.dev/vulnerability/EEF-CVE-2026-151446"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00651,
+      "epss_percentile": 0.52845,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 35.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-114946",
       "aliases": [],
       "title": "",
@@ -174870,60 +176416,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-151446",
-      "aliases": [],
-      "title": "Postgrex accepts AuthenticationOk without the SCRAM server signature when channel binding is required",
-      "description": "Missing Critical Step in Authentication vulnerability in elixir-ecto postgrex allows an attacker in the network path to impersonate a PostgreSQL server to a client that sets channel_binding: :require.\n\nWhen the server sends AuthenticationOk, Postgrex.Protocol.auth_recv/3 in lib/postgrex/protocol.ex checks only that the client selected SCRAM-SHA-256-PLUS. It does not check that the server sent AuthenticationSASLFinal and that Postgrex.SCRAM.verify_server/3 accepted the server signature. A server that answers the client final message with AuthenticationOk completes the handshake without proof that it knows the password verifier or the channel binding data. The client then sends its queries to that server and accepts the results. An application is affected when it relies on channel binding to authenticate the server, for example with ssl: [verify: :verify_none].\n\nThis issue affects postgrex: from 0.23.0 before 0.23.1.",
-      "published": "2026-12-16T03:22:07.794Z",
-      "updated": "2026-12-16T04:17:49.360",
-      "cvss": 8.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [
-        "elixir-ecto:postgrex"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "elixir-ecto postgrex",
-        "postgrex",
-        "elixir-ecto/postgrex"
-      ],
-      "references": [
-        "https://cna.erlef.org/cves/CVE-2026-151446.html",
-        "https://osv.dev/vulnerability/EEF-CVE-2026-151446",
-        "https://github.com/elixir-ecto/postgrex/commit/b9c954d6ef6267bb30830cf798c8c92ae29d33db",
-        "https://github.com/elixir-ecto/postgrex/commit/6a46f5637586c0dd26b5e5caf78912058c969505"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 35.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 16.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2025-4388",
       "aliases": [],
       "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
@@ -175353,7 +176845,7 @@
       "title": "",
       "description": "Axoflow AxoSyslog 4.7.1 through 4.30.x before 4.31.0 has an out-of-bounds read in the opentelemetry() destination. In modules/grpc/otel/otel-protobuf-formatter.cpp, _get_string() returns an empty string when a field that must be a string has another type, but leaves the length of the original value in place. Callers pass that length to protobuf, so the bytes that follow the empty string in process memory are sent to the configured OTLP server. A remote sender to a syslog-ng-otlp() source, which requires no authentication by default, can trigger this with one request that sets .otel.log.severity_text with a non-string type. A 4000-byte value discloses 4000 bytes of process memory to the OTLP server, and a 3.9 MB value crashes the daemon.",
       "published": "2026-12-15T02:19:49.217",
-      "updated": "2026-12-15T02:19:49.217",
+      "updated": "2026-12-17T19:18:30.587",
       "cvss": 8.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
       "severity": "high",
@@ -175370,8 +176862,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00649,
-      "epss_percentile": 0.52734,
+      "epss": 0.00798,
+      "epss_percentile": 0.58292,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -175400,7 +176892,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Sentinel, the Redis transport of Messenger connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the messages then went in clear to anyone on the network path to the master. The same happened when the sentinel is reached through a Unix socket.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. This also applies when the sentinel is reached through a Unix socket. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
       "published": "2026-12-16T09:17:53.760",
-      "updated": "2026-12-16T22:22:15.567",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -175417,8 +176909,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00275,
-      "epss_percentile": 0.20893,
+      "epss": 0.00261,
+      "epss_percentile": 0.18713,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -175447,7 +176939,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Cluster, the Redis transport of Messenger connected to the seed nodes over TLS. But with phpredis, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. The password and all the messages then went in clear to anyone on the network path to the nodes.\n\nThe connections to the nodes of a Redis Cluster now use TLS too. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
       "published": "2026-12-16T09:17:53.883",
-      "updated": "2026-12-16T22:22:15.680",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -175464,8 +176956,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00275,
-      "epss_percentile": 0.20893,
+      "epss": 0.00261,
+      "epss_percentile": 0.18713,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -176050,7 +177542,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Sentinel, Symfony connected to the sentinel over TLS. But it connected to the master returned by the sentinel over plain TCP. The password and all the data then went in clear to anyone on the network path to the master.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nWith phpredis, ssl[...] options in the DSN hide the issue, because phpredis uses TLS as soon as it gets a stream context. With Predis and Relay, these options don't help.\n\nThe connection to the master returned by Redis Sentinel now uses TLS too. A master that only listens on a plaintext port now fails, instead of downgrading silently. The certificate of the master is checked against the address that the sentinel returns, which is often an IP address.",
       "published": "2026-12-16T09:17:52.220",
-      "updated": "2026-12-16T22:22:14.077",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -176067,8 +177559,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00275,
-      "epss_percentile": 0.20893,
+      "epss": 0.00261,
+      "epss_percentile": 0.18713,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -176097,7 +177589,7 @@
       "title": "",
       "description": "With a rediss: or valkeys: DSN and Redis Cluster, Symfony connected to the seed nodes over TLS. But with phpredis RedisCluster, it then connected to every node of the cluster over plain TCP. phpredis uses the seeds only to discover the nodes. It uses TLS for the nodes only when it gets a stream context. Symfony gave no stream context when the DSN had no ssl[...] options. phpredis older than 5.3.2 can't use TLS for the nodes of a cluster, with or without these options. The password and all the data then went in clear to anyone on the network path to the nodes.\n\nWith Predis < 2.4, the connections to the nodes reached through MOVED redirects used plain TCP too, even with ssl[...] options.\n\nThis affects the cache pools, RedisSessionHandler, and the Lock and Semaphore stores. They create their connection from a DSN through the Cache component.\n\nThe connections to the nodes of a Redis Cluster now use TLS too, with phpredis and with Predis. With phpredis older than 5.3.2, a rediss: DSN with Redis Cluster now throws a CacheException, since these versions can't use TLS for the nodes. Upgrade the extension to 5.3.2 or higher, or use Predis. The Predis part is fixed by the patch for GHSA-85w3-pj39-qc55. A cluster that returns plaintext ports now fails, instead of downgrading silently. The certificates of the nodes are checked against the addresses that the cluster returns, which are often IP addresses.",
       "published": "2026-12-16T09:17:52.523",
-      "updated": "2026-12-16T22:22:14.357",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -176114,8 +177606,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00275,
-      "epss_percentile": 0.20892,
+      "epss": 0.00261,
+      "epss_percentile": 0.18714,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -176144,7 +177636,7 @@
       "title": "",
       "description": "PdoSessionHandler accepts a database URL, like the DATABASE_URL that Doctrine DBAL uses, and turns it into a PDO DSN. For PostgreSQL, it ignored the query string of the URL. The sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options were then dropped silently. For example, pgsql://app:secret@db.example/app?sslmode=verify-full&sslrootcert=/etc/ca.pem became pgsql:host=db.example;dbname=app;.\n\nlibpq then used its default mode, prefer. In this mode, libpq doesn't verify the certificate of the server, and connects without TLS when the server refuses TLS. An attacker on the network path between the application and PostgreSQL could refuse TLS or present any certificate. They then got the password of the database and could read and change the session data. Doctrine DBAL keeps these options for the same URL, so the connections of the application looked protected.\n\nApplications are affected when they configure PdoSessionHandler with a PostgreSQL URL that sets these options, for example with framework.session.handler_id: '%env(DATABASE_URL)%'.\n\nPdoSessionHandler now keeps the sslmode, sslrootcert, sslcert, sslkey, sslcrl and gssencmode options of PostgreSQL URLs, like Doctrine DBAL. A server that doesn't satisfy the requested mode now fails the connection.",
       "published": "2026-12-16T09:17:58.790",
-      "updated": "2026-12-16T22:22:17.017",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 8.2,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -176161,8 +177653,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00264,
-      "epss_percentile": 0.19234,
+      "epss": 0.00252,
+      "epss_percentile": 0.17372,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -178529,51 +180021,6 @@
         "popularity": 21.0,
         "cvss": 14.2,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-151754",
-      "aliases": [],
-      "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
-      "description": "Barracuda Email Security Gateway (ESG) contains an OS command injection vulnerability that allows an unauthenticated remote attacker with access to the web interface to execute arbitrary operating system commands. Successful exploitation may result in root-level access to the appliance.",
-      "published": "2026-12-17",
-      "updated": "2026-12-17",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Barracuda Networks Email Security Gateway (ESG)"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-17",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.01145,
-      "epss_percentile": 0.68357,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-17T18:07:25.373556+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -184972,6 +186419,52 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 34.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 8.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148055",
+      "aliases": [],
+      "title": "",
+      "description": "Improper output encoding in Navigation in Google Chrome on on iOS prior to 159.0.8154.58 allowed a remote attacker to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
+      "published": "2026-12-09T07:23:26.570",
+      "updated": "2026-12-17T19:18:20.217",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/581637734"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0058,
+      "epss_percentile": 0.49242,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
       "matched": [
         "chrome"
       ],
@@ -200076,7 +201569,7 @@
       "title": "",
       "description": "RedisSessionHandler, MemcachedSessionHandler and MongoDbSessionHandler don't lock the session while a request runs, and neither does PdoSessionHandler with the LOCK_NONE lock mode. Their writes create the session when it's missing. When a request reads the session before a logout and saves it after, the save recreates the session under the same ID. Whoever has that ID is then logged in again.\n\nAn attacker who stole a session ID, for example from a cookie, can then keep using the session after the victim logs out. Any request with that ID that is in flight during the logout works, and the attacker can send such requests in a loop. The session is saved when its data changed, which happens on every request that starts in a new second with the default metadata_update_threshold of 0. The native file handler isn't affected, nor is PdoSessionHandler with its default locking, since the logout waits for the other request.\n\nWhen the session existed at read time, these handlers now update it without creating it. That's SET ... XX for Redis, replace() for Memcached, no upsert for MongoDB, and only UPDATE for PDO. When a session expires during a request, the last write of that request is now dropped instead of recreating the session.\n\nThis only covers the sessions that a logout destroys. With invalidate_session: false, the logout keeps the session, and a concurrent request can still write the token back into it. During a migration with MigratingSessionHandler, the handler that only receives writes can still recreate the session in the new store.",
       "published": "2026-12-16T09:17:46.800",
-      "updated": "2026-12-17T16:18:25.977",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -200104,6 +201597,53 @@
       "first_seen": "2026-12-16T09:43:36.440123+00:00",
       "matched": [
         "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 12.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-152713",
+      "aliases": [],
+      "title": "",
+      "description": "Malformed UTF-8 in the text of an event can make the pages that render its .ics link end with a fatal error. 74 consecutive UTF-8 continuation bytes (0x80 to 0xBF) in the title, description, location, URL or reminder description are enough. Each render then uses the whole memory_limit and about 3 seconds of CPU. When the text is stored, the page stays broken for every visitor until the event is fixed.\n\nIcsBuilder::fold() cuts the long lines of an ICS file with mb_strcut(). In a run of 74 or more continuation bytes, mb_strcut() returns an empty chunk. The loop then never advanced, and appended line breaks until PHP ran out of memory.\n\nApplications are not affected when malformed UTF-8 can't reach the event. For example, a Length constraint refuses it, and PostgreSQL or MySQL in strict mode refuse to store it.\n\nMalformed UTF-8 is now replaced before the line is folded.",
+      "published": "2026-12-16T11:17:56.353",
+      "updated": "2026-12-17T19:19:45.420",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/symfony/ux/commit/069c841f1e4b2320741b042b14805f3c5635f255",
+        "https://github.com/symfony/ux/security/advisories/GHSA-c956-7cgr-vh3q",
+        "https://symfony.com/cve-2026-152713"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00798,
+      "epss_percentile": 0.58289,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T11:07:33.331521+00:00",
+      "matched": [
+        "postgresql"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -201032,52 +202572,6 @@
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
         "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 31.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 12.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-152713",
-      "aliases": [],
-      "title": "",
-      "description": "Malformed UTF-8 in the text of an event can make the pages that render its .ics link end with a fatal error. 74 consecutive UTF-8 continuation bytes (0x80 to 0xBF) in the title, description, location, URL or reminder description are enough. Each render then uses the whole memory_limit and about 3 seconds of CPU. When the text is stored, the page stays broken for every visitor until the event is fixed.\n\nIcsBuilder::fold() cuts the long lines of an ICS file with mb_strcut(). In a run of 74 or more continuation bytes, mb_strcut() returns an empty chunk. The loop then never advanced, and appended line breaks until PHP ran out of memory.\n\nApplications are not affected when malformed UTF-8 can't reach the event. For example, a Length constraint refuses it, and PostgreSQL or MySQL in strict mode refuse to store it.\n\nMalformed UTF-8 is now replaced before the line is folded.",
-      "published": "2026-12-16T11:17:56.353",
-      "updated": "2026-12-16T21:22:12.727",
-      "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/symfony/ux/commit/069c841f1e4b2320741b042b14805f3c5635f255",
-        "https://github.com/symfony/ux/security/advisories/GHSA-c956-7cgr-vh3q",
-        "https://symfony.com/cve-2026-152713"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T11:07:33.331521+00:00",
-      "matched": [
-        "postgresql"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -203300,7 +204794,7 @@
       "title": "",
       "description": "FFmpeg 7.0 before 7.1.6, 8.0 before 8.0.4, and 8.1 before 8.1.3 contains a heap-based buffer overflow in update_input_arguments() in libavcodec/d3d12va_av1.c due to unchecked bitstream size. Attackers can supply a crafted AV1 file with a single-tile-group frame larger than the D3D12 upload buffer to write attacker-controlled bytes past it during Windows D3D12VA hardware decoding.",
       "published": "2026-12-17T15:25:53.667",
-      "updated": "2026-12-17T15:25:53.847",
+      "updated": "2026-12-17T19:18:38.093",
       "cvss": 8.5,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -205186,7 +206680,7 @@
       "title": "",
       "description": "Since Symfony 7.4, HtmlSanitizer uses the native HTML5 parser of PHP 8.4 and higher. This parser calls the SVG link attribute xlink:href. This name wasn't in the list of URL attributes, so no URL policy applied to it. MastermindsParser, the parser of Symfony 7.4 on lower PHP versions, calls the same attribute href, so the URL policy applies there.\n\nWhen an application allows the svg element and the xlink:href attribute, <svg><a xlink:href=\"javascript:alert(1)\"> is kept as is. A click on the link runs the script in the origin of the page. The allowed link schemes and hosts are bypassed too.\n\nxlink:href is now sanitized like href.",
       "published": "2026-12-16T09:17:59.703",
-      "updated": "2026-12-16T22:22:17.887",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 2.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -205203,8 +206697,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00725,
-      "epss_percentile": 0.55784,
+      "epss": 0.00885,
+      "epss_percentile": 0.61,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -205233,7 +206727,7 @@
       "title": "",
       "description": "CsrfValidationListener didn't check the CSRF token of a POST form when the request exceeded post_max_size. It relied on the request handler to make the form invalid in that case. But only handleRequest() goes through a request handler. A form submitted with Form::submit() was accepted without a token.\n\nPHP leaves $_POST empty when a request exceeds post_max_size, but the whole body is still available from php://input. For example, Request::getPayload() decodes this body as JSON whatever its content type. An attacker can then pad a text/plain JSON body past post_max_size and choose the submitted values. This allows cross-site request forgery on forms submitted with $form->submit($request->getPayload()->all()), as the documentation shows since Symfony 6.4.\n\nThe front server must accept bodies larger than post_max_size. Apache does by default, nginx doesn't. With the default SameSite=Lax session cookie, the attacker also needs a page on the same site.\n\nCsrfValidationListener now always checks the token. On an oversized submission, handleRequest() still reports only the \"too large\" error.",
       "published": "2026-12-16T09:17:48.960",
-      "updated": "2026-12-17T16:18:29.527",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 2.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -212562,7 +214056,7 @@
       "title": "",
       "description": "A flaw was found in pulpcore. GroupUserViewSet.create() expands the full request body into User.objects.get(), allowing arbitrary Django ORM lookups. An authenticated user with group-management privileges can recover other users' sensitive fields, including password hashes, via HTTP status-code and response-body oracles, and can add users selected by unintended attributes to a group they control.",
       "published": "2026-12-15T22:19:11.857",
-      "updated": "2026-12-16T08:19:14.693",
+      "updated": "2026-12-17T19:17:55.253",
       "cvss": 7.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
       "severity": "high",
@@ -212572,6 +214066,9 @@
       "references": [
         "https://access.redhat.com/errata/RHSA-2026:116197",
         "https://access.redhat.com/errata/RHSA-2026:116233",
+        "https://access.redhat.com/errata/RHSA-2026:118188",
+        "https://access.redhat.com/errata/RHSA-2026:118189",
+        "https://access.redhat.com/errata/RHSA-2026:118191",
         "https://access.redhat.com/security/cve/CVE-2026-119380",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563738"
       ],
@@ -212580,8 +214077,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00538,
+      "epss_percentile": 0.46876,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -212594,11 +214091,12 @@
       ],
       "match_type": "keyword",
       "tier": 2,
-      "score": 28.2,
+      "score": 28.3,
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 14.2
+        "cvss": 14.2,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -212962,6 +214460,50 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 14.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-153086",
+      "aliases": [],
+      "title": "",
+      "description": "Insufficiently protected credentials in the edit form of stored credentials of Cyberwatch Vulnerability Manager and Compliance Manager 15.8.0 before 16.3.0 allow a remote authenticated user who can edit a Kubeconfig file credential, such as a System Administrator restricted to the project of the credential, to read the decrypted content of the stored kubeconfig file, which can contain credentials of Kubernetes clusters, via the edit page of the credential.",
+      "published": "2026-12-15T23:18:41.810",
+      "updated": "2026-12-17T19:18:36.067",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://security.cyberwatch.com/advisories/CBW-SA-2026-0020/"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00476,
+      "epss_percentile": 0.42683,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.9,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -213696,52 +215238,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-153086",
-      "aliases": [],
-      "title": "Kubeconfig files of stored credentials disclosed by the credential edit form of Cyberwatch Vulnerability Manager and Compliance Manager",
-      "description": "Insufficiently protected credentials in the edit form of stored credentials of Cyberwatch Vulnerability Manager and Compliance Manager 15.8.0 before 16.3.0 allow a remote authenticated user who can edit a Kubeconfig file credential, such as a System Administrator restricted to the project of the credential, to read the decrypted content of the stored kubeconfig file, which can contain credentials of Kubernetes clusters, via the edit page of the credential.",
-      "published": "2026-12-15T22:23:52.579Z",
-      "updated": "2026-12-15T23:18:41.810",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Cyberwatch Vulnerability Manager"
-      ],
-      "references": [
-        "https://security.cyberwatch.com/advisories/CBW-SA-2026-0020/"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 27.8,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 13.8
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-142636",
       "aliases": [],
       "title": "",
@@ -213936,7 +215432,7 @@
       "title": "",
       "description": "FFmpeg before 4.4.9, 5.0 before 5.1.11, 6.0 before 6.1.7, 7.0 before 7.1.6, 8.0 before 8.0.4, 8.1 before 8.1.3, and 9.0 before 9.0.2 contains a NULL pointer dereference vulnerability in cfhd_decode() in libavcodec/cfhd.c because channel_num is validated against s->planes only when the ChannelNumber tag is parsed. Attackers can supply a crafted AVI or MOV file with a CineForm HD track whose later EncodedFormat or InputFormat tag lowers the plane count, causing coefficient decoding to write through a NULL pointer and crash the decoding application.",
       "published": "2026-12-17T15:25:51.730",
-      "updated": "2026-12-17T15:25:51.900",
+      "updated": "2026-12-17T19:18:37.927",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -214082,7 +215578,7 @@
       "title": "",
       "description": "FFmpeg before 5.1.11, 6.x before 6.1.7, 7.x before 7.1.6, 8.0.x before 8.0.4, 8.1.x before 8.1.4 and 9.0.x before 9.0.3 contains an integer overflow vulnerability in dirac_decode_data_unit() in libavcodec/diracdec.c that leads to a NULL pointer dereference. Attackers can supply a crafted Dirac file with a data unit size exceeding about 256 MiB, overflowing the init_get_bits() bit count and crashing any decoding application.",
       "published": "2026-12-17T15:25:55.623",
-      "updated": "2026-12-17T15:25:55.857",
+      "updated": "2026-12-17T19:18:38.257",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -218627,7 +220123,7 @@
       "title": "",
       "description": "HtmlSanitizer parses the HTML into a DOM tree before sanitizing it. PHP frees a tree that isn't attached to a document with a recursive function. This function calls itself once per nesting level. Deeply nested HTML then overflows the C stack, and the PHP process crashes with a segmentation fault. The application can't catch this crash. In a threaded server, the crash also ends the other requests that the process was handling.\n\nTwo parsers return such a tree:\n- MastermindsParser returns the fragment parsed by masterminds/html5. It's the default parser on Symfony 6 and 7, except on 7.4 with PHP 8.4 or higher. Every context is affected, body included.\n- NativeParser is the default parser on 7.4 with PHP 8.4 or higher, and on Symfony 8. Since 7.4.20 and 8.1.8, it returns a detached element when sanitizeFor() uses one of these contexts: caption, col, colgroup, image, plaintext, tbody, td, tfoot, th, thead and tr.\n\nThe crash happens when the tree is freed, so the allowed elements of the configuration don't matter. The default input limit (maxInputLength) is 20,000 bytes. This allows about 6,600 nested elements, like str_repeat('<b>', 6666). That's enough to crash PHP when it runs on a 1 MiB stack. Apache with mod_php on Windows runs each request on a thread that has such a stack. PHP-FPM, Apache with the prefork MPM, CLI workers, the default images of FrankenPHP, Swoole and IIS with php-cgi don't crash with the default limit. Applications that raise the limit above about 105 KB crash even on an 8 MiB stack.\n\nNativeParser now attaches the element of these contexts to its document. HtmlSanitizer now moves the nodes of the fragment returned by MastermindsParser into an element of the document before sanitizing them. PHP then frees the tree with its document, and the stack doesn't overflow.",
       "published": "2026-12-16T09:17:46.267",
-      "updated": "2026-12-17T16:18:24.087",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 2.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -218674,7 +220170,7 @@
       "title": "",
       "description": "NoPrivateNetworkHttpClient resolves the host of each request and checks the IP before connecting. HttpClientTrait::parseUrl() kept a host that idn_to_ascii() refuses, like %6cocalhost. The decorator resolved and checked this name as is. But curl 8 and amphp decode it, and connect to localhost. The same happened with an IPv6 literal that has a zone identifier, like [::1%25x.example.com]. The decorator resolved this literal as a name, and curl 8 connected to ::1. A host that starts with -, like -x.example or -5, had a similar effect with CurlHttpClient. The decorator gave curl the IP it checked, with the resolve option. But curl read this entry as the removal of an entry. curl then resolved the name again by itself, and could connect to another IP. This needs a system resolver that answers for such names, like the one of musl. The resolver of glibc doesn't.\n\nThe check of the primary_ip in the on_progress callback still aborts the request before anything is sent. But the connection is made, and the error differs depending on whether the port is open or closed. This allows enumerating internal hosts and ports, like CVE-2024-50342. The application must fetch a URL chosen by the attacker, or follow their redirect, with CurlHttpClient and curl 8, or with AmpHttpClient. Its DNS resolver must also answer for names that contain %.\n\nparseUrl() now rejects a host that contains % or non-ASCII bytes after the IDN conversion, except in bracketed IPv6 literals. NoPrivateNetworkHttpClient now removes the zone identifier before it recognizes an IPv6 literal. CurlHttpClient now throws an InvalidArgumentException when the resolve option gives an IP for a host that starts with -. curl would read such an entry as a removal.",
       "published": "2026-12-16T09:17:50.860",
-      "updated": "2026-12-17T16:18:30.713",
+      "updated": "2026-12-17T19:19:33.123",
       "cvss": 2.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:N/SC:L/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -336117,51 +337613,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148055",
-      "aliases": [],
-      "title": "",
-      "description": "Improper output encoding in Navigation in Google Chrome on on iOS prior to 159.0.8154.58 allowed a remote attacker to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
-      "published": "2026-12-09T00:07:31.102Z",
-      "updated": "2026-12-09T00:07:31.102Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/581637734"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 21.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-145928",
       "aliases": [],
       "title": "fbdev: smscufx: allocate the size advertised in smem_len",
@@ -362667,39 +364118,32 @@
     {
       "id": "CVE-2026-139965",
       "aliases": [],
-      "title": "CPU exhaustion via a large decimal exponent in Postgrex numeric encoding",
+      "title": "",
       "description": "Improper Validation of Specified Quantity in Input vulnerability in elixir-ecto postgrex allows an attacker to exhaust CPU time via a Decimal query parameter with a large exponent.\n\nPostgrex.Extensions.Numeric.encode_numeric/1 in lib/postgrex/extensions/numeric.ex computes the power of ten for the exponent and the full digit list of the value before it checks that the value fits a PostgreSQL numeric. The work grows quadratically with the exponent, and an out-of-range value raises DBConnection.EncodeError only after the work is done. An application is affected when it passes a Decimal struct with an attacker-controlled exponent as a query parameter. The parser of decimal 3.0 and later rejects such exponents, so the struct must come from an earlier decimal version or from code that builds the struct without the parser, such as a deserializer.\n\nThis issue affects postgrex: from 0.13.0-rc.0 before 0.23.1.",
-      "published": "2026-12-16T03:26:07.902Z",
-      "updated": "2026-12-16T04:17:46.520",
+      "published": "2026-12-16T04:17:46.520",
+      "updated": "2026-12-17T19:18:15.923",
       "cvss": 2.1,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
-      "cpes": [
-        "elixir-ecto:postgrex"
-      ],
+      "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "elixir-ecto postgrex",
-        "postgrex",
-        "elixir-ecto/postgrex"
-      ],
+      "vendor_products": [],
       "references": [
         "https://cna.erlef.org/cves/CVE-2026-139965.html",
-        "https://osv.dev/vulnerability/EEF-CVE-2026-139965",
-        "https://github.com/elixir-ecto/postgrex/commit/ad4c30f9d2d5e8af064054e4678f2534e0737819",
         "https://github.com/elixir-ecto/postgrex/commit/003be8be3546440f7a1dc2093b47961d42c6167b",
-        "https://github.com/elixir-ecto/postgrex/commit/c67473a90d51269020f0eea459916cdf6b3b6378"
+        "https://github.com/elixir-ecto/postgrex/commit/ad4c30f9d2d5e8af064054e4678f2534e0737819",
+        "https://github.com/elixir-ecto/postgrex/commit/c67473a90d51269020f0eea459916cdf6b3b6378",
+        "https://osv.dev/vulnerability/EEF-CVE-2026-139965"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00223,
+      "epss_percentile": 0.13432,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -362714,7 +364158,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 4.2
+        "cvss": 4.2,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -362965,7 +364410,7 @@
       "title": "",
       "description": "Apps can encrypt their sessions by decorating the session.marshaller service with SodiumMarshaller. When they used a native session handler, the session data was stored in plaintext each time PHP only updated the timestamp of the session.\n\nMarshallingSessionHandler::updateTimestamp() passed the data to the inner handler without marshalling it. StrictSessionHandler::updateTimestamp() then called write() with this data. FrameworkBundle's session.handler.native and session.handler.native_file services use StrictSessionHandler, and so do file:// DSNs. PHP calls updateTimestamp() instead of write() when session.lazy_write is on and the session data didn't change. session.lazy_write is on by default, and most requests don't change the session.\n\nSince 5.4.54, 6.4.45, 7.4.18 and 8.1.6, the next request fails to decrypt the plaintext and drops the session. Before these versions, SodiumMarshaller returned the data that it could not decrypt as is. The session then kept working, and stayed in plaintext until a request changed it.\n\nThe Redis, Memcached, PDO and MongoDB handlers only refresh the expiration time in updateTimestamp(), so they're not affected.\n\nMarshallingSessionHandler::updateTimestamp() now marshalls the data like write() does. Empty data is still passed unchanged, so that the inner handler can destroy the session.",
       "published": "2026-12-16T09:17:54.347",
-      "updated": "2026-12-16T22:22:16.160",
+      "updated": "2026-12-17T19:19:45.420",
       "cvss": 2.0,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -362982,8 +364427,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00145,
-      "epss_percentile": 0.03798,
+      "epss": 0.00175,
+      "epss_percentile": 0.07038,
       "x_mentions": null,
       "sources": [
         "nvd"
