@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:37:31.562574+00:00",
+  "generated_at": "2026-12-18T21:59:58.226489+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -3132,6 +3132,57 @@
         "epss": 0.1
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141691",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
+      "published": "2026-12-09T07:21:18.060",
+      "updated": "2026-12-18T21:48:27.790",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/569165856"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00438,
+      "epss_percentile": 0.39705,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 79.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】Chrome の ANGLE(グラフィックス層)に use-after-free(CVE-2026-141691)があります。細工した HTML ページでサンドボックス外のコード実行につながる恐れがあります。Chromium の重大度は Critical で、CVSS は 9.6 です。悪用は未確認です。CISA KEV には未登録で、EPSS は 0.4% です。ただし exploit への参照フラグは立っています。\n\n【原因の部品】ANGLE は Chromium に含まれる部品で、開発元は Google です。これを組み込む製品は Chrome、Chromium 系ブラウザ(Edge など)、Android 版 Chrome です。Chromium 系各社の対応状況は未確認です。\n\n【影響範囲】\n- 説明文では、Android 版 Chrome の 158.0.8127.107 より前が対象です。\n- Google のデスクトップ向け告知では、同じ CVE が 158.0.8127.107/.108(Windows・Mac)と 158.0.8127.107(Linux)の修正一覧に載っています。デスクトップ版が影響を受けるかどうかは、告知文からは判断できません。\n- Android 版 Chrome の修正版配信状況は未確認です。\n- Edge など他のブラウザの修正版は未確認です。\n- 同じ更新には、ANGLE の別の Critical 脆弱性(CVE-2026-141692 など)も含まれています。\n\n【対応策】\n1. 最優先でやること\n - Chrome を 158.0.8127.107 以上に更新し、再起動してください。\n - 業務用 Android 端末は、MDM で Chrome のバージョンを確認し、Google Play 経由の更新を促してください。\n - Edge などの Chromium 系ブラウザは、各社のアドバイザリを確認してください。\n2. すぐ更新できない場合の回避策\n - 公式の回避策は未確認です。\n - 暫定対応として、更新まで信頼できないサイトの閲覧を控えてください。\n\n【各告知の関係】\n- Google(Chrome Releases):元の部品(ANGLE)を含む Chrome 本体の修正版告知です。\n- 組み込み製品ベンダー(Edge など):未確認です。\n- 国内の注意喚起:未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/569165856"
     },
     {
       "id": "CVE-2026-148093",
@@ -79960,6 +80011,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141688",
+      "aliases": [],
+      "title": "",
+      "description": "Out of bounds read in Dawn in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:17.490",
+      "updated": "2026-12-18T21:50:24.217",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584005138"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0044,
+      "epss_percentile": 0.39877,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-151113",
       "aliases": [],
       "title": "",
@@ -98434,6 +98533,52 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-96170",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Microsoft Graphics Component allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:24:30.573",
+      "updated": "2026-12-18T21:53:44.760",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_11_26h1"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-96170"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20107,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T21:59:58.226489+00:00",
       "matched": [
         "windows"
       ],
@@ -125937,7 +126082,7 @@
       "title": "",
       "description": "e107 is a content management system (CMS). From 2.0.0 until 2.3.10, e107_plugins/download/request.php concatenates raw e_QUERY input onto a download directory and streams the resulting file through e_file::send() in e107_handlers/file_class.php without effective containment. On a standard affected installation where e107_files/public/ is absent, its realpath() result is false; on PHP 8, coercing that false root to an empty strpos() needle collapses the sandbox's rejection condition and permits files outside the intended directories. The raw-query substring check in e107_class::filter_request() is not a security boundary: encoded separators, applicable backslash paths, or equivalent relative-segment spellings evade its literal traversal match. Both the ordinary by-name route and the pub_ route can expose files readable by the web-server account on the same volume, including files outside the web root. An unauthenticated attacker needs no victim interaction and can obtain e107_config.php database credentials, application source, configuration files and PHP session data; session hijacking additionally requires a valid session identifier. The separately vulnerable thumbnail endpoints are outside this download-handler advisory. This issue is fixed in version 2.3.10.",
       "published": "2026-12-11T22:18:14.193",
-      "updated": "2026-12-14T19:17:52.117",
+      "updated": "2026-12-18T21:56:21.933",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
       "severity": "high",
@@ -125956,7 +126101,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00964,
-      "epss_percentile": 0.63284,
+      "epss_percentile": 0.63456,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -130696,6 +130841,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-115756",
+      "aliases": [],
+      "title": "",
+      "description": "e107 is a content management system (CMS). From 2.0.0 until 2.3.10, e107_handlers/user_handler.php generates security-sensitive values through generateRandomString() and resetPassword() using rand(), an alias of the non-cryptographic mt_rand() generator on PHP 7.1 and later, while other consumers combine weak randomness with clock-derived uniqid() values. The unauthenticated fpw.php password-reset flow uses a 12-letter generateRandomString('############') code as the sole secret, and redeeming the code immediately changes the account password and displays the new password. An attacker who recovers generator state or a seed from observable outputs in a reused PHP worker can predict a reset code and take over an account, including an administrator account. This requires sufficient output observations and worker reuse; no fixed seed is used, and brute force within the short reset window is infeasible. The same weak sources affect temporary reset passwords, session CSRF tokens and CHAP challenges in e107_handlers/session_handler.php, activation keys in e107_handlers/user_model.php, CAPTCHA answers in e107_handlers/secure_img_handler.php, and auto-generated passwords. CAPTCHA font selection is not a security secret. Previously issued reset links and activation keys are not invalidated merely by changing how new values are generated. This issue is fixed in version 2.3.10.",
+      "published": "2026-12-11T22:18:15.233",
+      "updated": "2026-12-18T21:56:21.933",
+      "cvss": 7.4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/e107inc/e107/commit/0b43e3c05d09cf2dea94793900183d09ddac5b1b",
+        "https://github.com/e107inc/e107/commit/0bbee2c886acc0dd659c3cf51cee637d5f50d57b",
+        "https://github.com/e107inc/e107/commit/79e1d76d51f0803eaf380621027e8f9a2ec9bd7e",
+        "https://github.com/e107inc/e107/commit/f7bce4d4e15639bb4bfd3ce2c316040845413b86",
+        "https://github.com/e107inc/e107/pull/5855",
+        "https://github.com/e107inc/e107/pull/5856",
+        "https://github.com/e107inc/e107/releases/tag/v2.3.10",
+        "https://github.com/e107inc/e107/security/advisories/GHSA-gm6q-rqm6-p9m4"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00914,
+      "epss_percentile": 0.61931,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-12T03:23:20.094269+00:00",
+      "matched": [
+        "php"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 40.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 14.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-114940",
       "aliases": [],
       "title": "",
@@ -130879,60 +131076,6 @@
         "cvss": 14.8,
         "unauth_network": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-115756",
-      "aliases": [],
-      "title": "e107: Password-reset code (and other security tokens) generated with a non-cryptographic PRNG",
-      "description": "e107 is a content management system (CMS). From 2.0.0 until 2.3.10, e107_handlers/user_handler.php generates security-sensitive values through generateRandomString() and resetPassword() using rand(), an alias of the non-cryptographic mt_rand() generator on PHP 7.1 and later, while other consumers combine weak randomness with clock-derived uniqid() values. The unauthenticated fpw.php password-reset flow uses a 12-letter generateRandomString('############') code as the sole secret, and redeeming the code immediately changes the account password and displays the new password. An attacker who recovers generator state or a seed from observable outputs in a reused PHP worker can predict a reset code and take over an account, including an administrator account. This requires sufficient output observations and worker reuse; no fixed seed is used, and brute force within the short reset window is infeasible. The same weak sources affect temporary reset passwords, session CSRF tokens and CHAP challenges in e107_handlers/session_handler.php, activation keys in e107_handlers/user_model.php, CAPTCHA answers in e107_handlers/secure_img_handler.php, and auto-generated passwords. CAPTCHA font selection is not a security secret. Previously issued reset links and activation keys are not invalidated merely by changing how new values are generated. This issue is fixed in version 2.3.10.",
-      "published": "2026-12-11T22:09:47.461Z",
-      "updated": "2026-12-12T00:17:52.827",
-      "cvss": 7.4,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "e107inc e107"
-      ],
-      "references": [
-        "https://github.com/e107inc/e107/security/advisories/GHSA-gm6q-rqm6-p9m4",
-        "https://github.com/e107inc/e107/pull/5855",
-        "https://github.com/e107inc/e107/pull/5856",
-        "https://github.com/e107inc/e107/commit/0b43e3c05d09cf2dea94793900183d09ddac5b1b",
-        "https://github.com/e107inc/e107/commit/0bbee2c886acc0dd659c3cf51cee637d5f50d57b",
-        "https://github.com/e107inc/e107/commit/79e1d76d51f0803eaf380621027e8f9a2ec9bd7e",
-        "https://github.com/e107inc/e107/commit/f7bce4d4e15639bb4bfd3ce2c316040845413b86",
-        "https://github.com/e107inc/e107/releases/tag/v2.3.10"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-12T03:23:20.094269+00:00",
-      "matched": [
-        "php"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 40.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 14.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -158371,6 +158514,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-77432",
+      "aliases": [],
+      "title": "",
+      "description": "activity_notification provides integrated user activity notifications for Ruby on Rails. Prior to version 2.7.0, the notifications_api_controller.rb bulk endpoints (open_all and destroy_all) pass unfiltered request parameters to filtered_by_options, which passes a custom_filter value directly to ActiveRecord's where() as a raw SQL string. An unauthenticated attacker can inject arbitrary SQL conditions, enabling mass data modification, mass data deletion, and information disclosure via boolean-based exfiltration. This issue has been patched in version 2.7.0.",
+      "published": "2026-12-04T17:19:59.060",
+      "updated": "2026-12-18T21:39:00.563",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/simukappu/activity_notification/commit/ec3b658d1f0b968589148d5db994201546dc0869",
+        "https://github.com/simukappu/activity_notification/releases/tag/v2.7.0",
+        "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2",
+        "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01029,
+      "epss_percentile": 0.65399,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-04T17:27:02.143823+00:00",
+      "matched": [
+        "rails"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-150649",
       "aliases": [],
       "title": "",
@@ -159593,53 +159784,6 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 12.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-77432",
-      "aliases": [],
-      "title": "",
-      "description": "activity_notification provides integrated user activity notifications for Ruby on Rails. Prior to version 2.7.0, the notifications_api_controller.rb bulk endpoints (open_all and destroy_all) pass unfiltered request parameters to filtered_by_options, which passes a custom_filter value directly to ActiveRecord's where() as a raw SQL string. An unauthenticated attacker can inject arbitrary SQL conditions, enabling mass data modification, mass data deletion, and information disclosure via boolean-based exfiltration. This issue has been patched in version 2.7.0.",
-      "published": "2026-12-04T17:19:59.060",
-      "updated": "2026-12-04T21:17:59.030",
-      "cvss": 9.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/simukappu/activity_notification/commit/ec3b658d1f0b968589148d5db994201546dc0869",
-        "https://github.com/simukappu/activity_notification/releases/tag/v2.7.0",
-        "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2",
-        "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-04T17:27:02.143823+00:00",
-      "matched": [
-        "rails"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 37.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.6,
         "unauth_network": 5
       },
       "ai_analysis": ""
@@ -176543,6 +176687,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-103025",
+      "aliases": [],
+      "title": "",
+      "description": "bep/imagemeta is a Go library for reading EXIF, IPTC and XMP image meta data from JPEG, TIFF, PNG, and WebP files. Prior to 0.17.3, imagemeta.Decode could exhaust memory when parsing PNG zTXt chunks whose keyword is \"Raw profile type iptc\": the declared chunk length can drive an allocation far larger than the input file, and the embedded zlib stream is decompressed without an output limit. The advisory reports a 42-byte input causing a 256 MB allocation and a 127 KB input inflating to 460 MB. The oversized-allocation path's memory effect depends on platform overcommit and configured GOMEMLIMIT or cgroup limits, while the decompression path reliably creates resident memory. Applications that decode untrusted PNGs with IPTC metadata processing can therefore suffer denial of service through memory exhaustion. This issue is fixed in 0.17.3.",
+      "published": "2026-11-19T20:17:12.320",
+      "updated": "2026-12-18T21:56:21.933",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/bep/imagemeta/commit/2289fdf83fcd238d86f72e65c588da687c998437",
+        "https://github.com/bep/imagemeta/pull/69",
+        "https://github.com/bep/imagemeta/releases/tag/v0.17.3",
+        "https://github.com/bep/imagemeta/security/advisories/GHSA-7hvw-3c2q-45qg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00561,
+      "epss_percentile": 0.48214,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-20T00:55:56.096094+00:00",
+      "matched": [
+        "zlib"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 36.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-141114",
       "aliases": [],
       "title": "",
@@ -176637,60 +176829,6 @@
         "popularity": 21.0,
         "cvss": 15.4,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-103025",
-      "aliases": [
-        "GHSA-7hvw-3c2q-45qg"
-      ],
-      "title": "bep/imagemeta: Unbounded memory allocation decoding PNG `zTXt` \"Raw profile type iptc\" chunks",
-      "description": "bep/imagemeta is a Go library for reading EXIF, IPTC and XMP image meta data from JPEG, TIFF, PNG, and WebP files. Prior to 0.17.3, imagemeta.Decode could exhaust memory when parsing PNG zTXt chunks whose keyword is \"Raw profile type iptc\": the declared chunk length can drive an allocation far larger than the input file, and the embedded zlib stream is decompressed without an output limit. The advisory reports a 42-byte input causing a 256 MB allocation and a 127 KB input inflating to 460 MB. The oversized-allocation path's memory effect depends on platform overcommit and configured GOMEMLIMIT or cgroup limits, while the decompression path reliably creates resident memory. Applications that decode untrusted PNGs with IPTC metadata processing can therefore suffer denial of service through memory exhaustion. This issue is fixed in 0.17.3.",
-      "published": "2026-11-19T20:17:12.320",
-      "updated": "2026-11-20T00:20:53Z",
-      "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [
-        "go:github.com/bep/imagemeta"
-      ],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/bep/imagemeta/commit/2289fdf83fcd238d86f72e65c588da687c998437",
-        "https://github.com/bep/imagemeta/pull/69",
-        "https://github.com/bep/imagemeta/releases/tag/v0.17.3",
-        "https://github.com/bep/imagemeta/security/advisories/GHSA-7hvw-3c2q-45qg",
-        "https://github.com/advisories/GHSA-7hvw-3c2q-45qg",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-103025"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "ghsa"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-20T00:55:56.096094+00:00",
-      "matched": [
-        "zlib"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 36.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 17.4,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -179726,7 +179864,7 @@
       "title": "",
       "description": "django-docutils provides reStructuredText support for Django. Prior to 0.30.0, public rendering paths including publish_doctree, publish_html_from_source, publish_html_from_doctree, publish_parts_from_doctree, the {% rst %} template tag, the rst template filter, DocutilsTemplates, and DocutilsView pass lower-trust reStructuredText to Docutils without disabling file_insertion_enabled, raw_enabled, ambient docutils.conf processing, or unsafe URI schemes and without consistently sanitizing doctrees. An attacker who can influence rendered reStructuredText can use include or csv-table directives to read local files or cause server-side URL requests, or use raw HTML and unsafe URI output to inject stored script-capable content. Applications that render only trusted static reStructuredText are not affected unless attackers can influence it. This issue is fixed in version 0.30.0.",
       "published": "2026-11-19T17:18:58.550",
-      "updated": "2026-11-20T22:17:51.047",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 8.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
       "severity": "high",
@@ -179746,8 +179884,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.0044,
-      "epss_percentile": 0.39151,
+      "epss": 0.00451,
+      "epss_percentile": 0.408,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -180473,52 +180611,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141688",
-      "aliases": [],
-      "title": "",
-      "description": "Out of bounds read in Dawn in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:17.490",
-      "updated": "2026-12-14T19:17:53.267",
-      "cvss": 4.7,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584005138"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00229,
-      "epss_percentile": 0.14385,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 35.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 9.4,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141787",
       "aliases": [],
       "title": "",
@@ -180885,6 +180977,55 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 0.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-104129",
+      "aliases": [],
+      "title": "",
+      "description": "pREST (PostgreSQL REST) is an API that delivers an application on top of a Postgres database. Prior to 2.4.0, the vulnerable parameter is _groupby, handled by GroupByClause in adapters/postgres/postgres.go. adapters/postgres/postgres.go uses the weaker isSafeSQLExpression check for this function-expression branch instead of the stricter single-field validator used for _select. That check validates only the outer function name against a 13-function allowlist and permits nested subqueries, trailing UNION syntax, and inner pg_ functions. controllers/crud.go concatenates the GROUP BY expression while parameterizing only WHERE values, allowing attacker-controlled SQL structure into the clause. Default configuration permits unauthenticated access; a restricted installation may require a low-privilege table reader. UNION-based extraction requires compatible column counts and types and was not verified end to end, but a delay-producing function can cause denial of service without that alignment. This issue is fixed in 2.4.0.",
+      "published": "2026-11-19T19:17:17.127",
+      "updated": "2026-12-18T21:56:21.933",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/prest/prest/commit/084348fa82701b098492fc520557ff290b7691e2",
+        "https://github.com/prest/prest/commit/73e4b2aea81e2dbd33942efcb1a313fe3b151a41",
+        "https://github.com/prest/prest/pull/1014",
+        "https://github.com/prest/prest/releases/tag/v2.4.0",
+        "https://github.com/prest/prest/security/advisories/GHSA-v9v2-98xq-627c"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0139,
+      "epss_percentile": 0.73788,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-20T00:55:56.096094+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 35.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -181615,54 +181756,6 @@
         "rce": 5,
         "kev": 20,
         "epss": 0.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-104129",
-      "aliases": [],
-      "title": "",
-      "description": "pREST (PostgreSQL REST) is an API that delivers an application on top of a Postgres database. Prior to 2.4.0, the vulnerable parameter is _groupby, handled by GroupByClause in adapters/postgres/postgres.go. adapters/postgres/postgres.go uses the weaker isSafeSQLExpression check for this function-expression branch instead of the stricter single-field validator used for _select. That check validates only the outer function name against a 13-function allowlist and permits nested subqueries, trailing UNION syntax, and inner pg_ functions. controllers/crud.go concatenates the GROUP BY expression while parameterizing only WHERE values, allowing attacker-controlled SQL structure into the clause. Default configuration permits unauthenticated access; a restricted installation may require a low-privilege table reader. UNION-based extraction requires compatible column counts and types and was not verified end to end, but a delay-producing function can cause denial of service without that alignment. This issue is fixed in 2.4.0.",
-      "published": "2026-11-19T19:17:17.127",
-      "updated": "2026-11-19T20:17:14.067",
-      "cvss": 8.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/prest/prest/commit/084348fa82701b098492fc520557ff290b7691e2",
-        "https://github.com/prest/prest/commit/73e4b2aea81e2dbd33942efcb1a313fe3b151a41",
-        "https://github.com/prest/prest/pull/1014",
-        "https://github.com/prest/prest/releases/tag/v2.4.0",
-        "https://github.com/prest/prest/security/advisories/GHSA-v9v2-98xq-627c"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-20T00:55:56.096094+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 35.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 16.2,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -188277,7 +188370,7 @@
       "title": "",
       "description": "k8s-mcp-server manages Kubernetes clusters through the Model Context Protocol. Prior to 1.1.0, SERVER_MODE defaults to SSE, with the listener on 0.0.0.0:8080, but main.go creates the SSE server without an authentication option or context function. The GET /sse handler creates a sessionId that is only a correlation value, and the POST /message handler accepts a loadable sessionId without an authorization or Origin check before dispatching tools/call; consequently, any client able to reach the port can enumerate and invoke registered Kubernetes tools without credentials. Read-only mode is disabled by default, leaving write-capable Kubernetes tools available to run with the server's configured cluster privileges. This issue is fixed in version 1.1.0.",
       "published": "2026-11-18T17:17:37.917",
-      "updated": "2026-11-21T05:18:11.190",
+      "updated": "2026-12-18T21:56:21.933",
       "cvss": 7.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -188296,8 +188389,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.0037,
-      "epss_percentile": 0.31741,
+      "epss": 0.00577,
+      "epss_percentile": 0.49166,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -194931,7 +195024,7 @@
       "title": "",
       "description": "mcp-server-kubernetes is a Model Context Protocol server for Kubernetes cluster management. Prior to version 4.0.8, the SSE transport of mcp-server-kubernetes does not validate the Host header of incoming requests, which makes it vulnerable to DNS rebinding. This issue has been patched in version 4.0.8.",
       "published": "2026-11-30T18:18:29.373",
-      "updated": "2026-12-01T14:18:06.153",
+      "updated": "2026-12-18T21:56:21.933",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -194950,7 +195043,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00338,
-      "epss_percentile": 0.29226,
+      "epss_percentile": 0.28937,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -194979,7 +195072,7 @@
       "title": "",
       "description": "yt-mcp is a YouTrack MCP server for Claude Code. Prior to 1.18.1, add_attachment in src/yt_mcp/tools/attachments.py accepts a caller-controlled file_path, checks only that the file exists, reads it without directory confinement, and uploads the bytes to a YouTrack issue. A compromised MCP client or an LLM steered by indirect prompt injection can read any file accessible to the server process and exfiltrate secrets through an issue the caller can access. The same release also permits get_project_health to interpolate a caller-controlled project value into snapshot filenames, allowing parent-directory traversal to write JSON files outside the snapshots directory. This issue is fixed in version 1.18.1.",
       "published": "2026-11-18T22:17:24.293",
-      "updated": "2026-11-23T22:23:24.863",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
       "severity": "high",
@@ -194996,8 +195089,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00613,
-      "epss_percentile": 0.50329,
+      "epss": 0.00785,
+      "epss_percentile": 0.57928,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -195466,6 +195559,55 @@
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
         "tomcat"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 34.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-61727",
+      "aliases": [],
+      "title": "",
+      "description": "xmloxide is a pure Rust reimplementation of libxml2. Prior to 0.4.4, the DTD parser in src/validation/dtd.rs processes <!ELEMENT> content models through the mutually recursive DtdParser::parse_content_particle and DtdParser::parse_content_spec_group functions without a recursion-depth limit. An attacker can provide a small untrusted XML document with deeply nested content-model groups to exhaust the parser's stack and abort the process, causing denial of service in consumers that parse untrusted XML without removing the DOCTYPE. ParseOptions::max_depth limits element nesting but does not limit DTD content-model nesting. This issue is fixed in version 0.4.4.",
+      "published": "2026-12-07T16:18:21.483",
+      "updated": "2026-12-18T21:39:00.563",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/jonwiggins/xmloxide/blob/v0.4.4/CHANGELOG.md#044---2026-07-20",
+        "https://github.com/jonwiggins/xmloxide/commit/d606e11ddaf033272d85c5422addd91b79788aba",
+        "https://github.com/jonwiggins/xmloxide/releases/tag/v0.4.4",
+        "https://github.com/jonwiggins/xmloxide/security/advisories/GHSA-7jmw-29gc-ffx4",
+        "https://rustsec.org/advisories/RUSTSEC-2026-0599.html"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00828,
+      "epss_percentile": 0.59327,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-08T03:11:48.175718+00:00",
+      "matched": [
+        "libxml2"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -195949,57 +196091,6 @@
       "matched": [
         "zlib",
         "zstd"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 34.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 15.0,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-61727",
-      "aliases": [],
-      "title": "xmloxide: Uncontrolled Recursion in DTD Content Models",
-      "description": "xmloxide is a pure Rust reimplementation of libxml2. Prior to 0.4.4, the DTD parser in src/validation/dtd.rs processes <!ELEMENT> content models through the mutually recursive DtdParser::parse_content_particle and DtdParser::parse_content_spec_group functions without a recursion-depth limit. An attacker can provide a small untrusted XML document with deeply nested content-model groups to exhaust the parser's stack and abort the process, causing denial of service in consumers that parse untrusted XML without removing the DOCTYPE. ParseOptions::max_depth limits element nesting but does not limit DTD content-model nesting. This issue is fixed in version 0.4.4.",
-      "published": "2026-12-07T15:32:48.153Z",
-      "updated": "2026-12-07T17:18:08.210",
-      "cvss": 7.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "jonwiggins xmloxide"
-      ],
-      "references": [
-        "https://github.com/jonwiggins/xmloxide/security/advisories/GHSA-7jmw-29gc-ffx4",
-        "https://github.com/jonwiggins/xmloxide/commit/d606e11ddaf033272d85c5422addd91b79788aba",
-        "https://github.com/jonwiggins/xmloxide/blob/v0.4.4/CHANGELOG.md#044---2026-07-20",
-        "https://github.com/jonwiggins/xmloxide/releases/tag/v0.4.4",
-        "https://rustsec.org/advisories/RUSTSEC-2026-0599.html"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-08T03:11:48.175718+00:00",
-      "matched": [
-        "libxml2"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -201348,7 +201439,7 @@
       "title": "",
       "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. Prior to 7.6.6 and 8.8.0, the google.protobuf.Any fromObject wrapper used by runtime (reflection-based) Any.fromObject conversion does not apply a recursion limit. When an attacker-influenced plain object contains an @type value that resolves to google.protobuf.Any itself, conversion repeatedly re-enters the wrapper until the JavaScript call stack is exhausted and fails with a stack-overflow RangeError, which can affect the whole process if the error is not caught. Binary decoding, generated static conversion, and the optional ProtoJSON extension are not affected by this issue. This issue is fixed in 7.6.6 and 8.8.0.",
       "published": "2026-12-07T22:19:00.120",
-      "updated": "2026-12-10T22:20:26.580",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -201369,8 +201460,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00794,
-      "epss_percentile": 0.58012,
+      "epss": 0.00859,
+      "epss_percentile": 0.60312,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -204055,6 +204146,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-62360",
+      "aliases": [],
+      "title": "",
+      "description": "RabbitMQ Cluster Kubernetes Operator deploys and manages RabbitMQ clusters. Prior to version 2.22.0, a namespace user with create permission on rabbitmqclusters.rabbitmq.com can craft a RabbitmqCluster resource that causes the cluster operator to deploy a privileged pod with hostPID, hostNetwork, and hostPath volumes. The operator's service account holds a cluster-wide ClusterRoleBinding and creates the StatefulSet on behalf of the tenant, bypassing PSA enforcement. No admission webhook exists. This issue has been patched in version 2.22.0.",
+      "published": "2026-12-04T17:19:58.220",
+      "updated": "2026-12-18T21:37:56.610",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/rabbitmq/cluster-operator/releases/tag/v2.22.0",
+        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-hvjc-whr9-649f",
+        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-hvjc-whr9-649f"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00575,
+      "epss_percentile": 0.49033,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-04T17:27:02.143823+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119351",
       "aliases": [],
       "title": "",
@@ -204596,50 +204733,6 @@
         "popularity": 20,
         "cvss": 11.6,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-62360",
-      "aliases": [],
-      "title": "",
-      "description": "RabbitMQ Cluster Kubernetes Operator deploys and manages RabbitMQ clusters. Prior to version 2.22.0, a namespace user with create permission on rabbitmqclusters.rabbitmq.com can craft a RabbitmqCluster resource that causes the cluster operator to deploy a privileged pod with hostPID, hostNetwork, and hostPath volumes. The operator's service account holds a cluster-wide ClusterRoleBinding and creates the StatefulSet on behalf of the tenant, bypassing PSA enforcement. No admission webhook exists. This issue has been patched in version 2.22.0.",
-      "published": "2026-12-04T17:19:58.220",
-      "updated": "2026-12-04T17:19:58.220",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/rabbitmq/cluster-operator/releases/tag/v2.22.0",
-        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-hvjc-whr9-649f"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-04T17:27:02.143823+00:00",
-      "matched": [
-        "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 31.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 17.6
       },
       "ai_analysis": ""
     },
@@ -207908,7 +208001,7 @@
       "title": "",
       "description": "Kubeflow Model Registry provides a central interface for indexing and managing machine learning models, versions, and artifact metadata. Prior to 0.3.11, six model-transfer-job routes authorize the namespace query parameter while their handlers operate on the jobNamespace query parameter or a request-body namespace, and internal auth mode executes Kubernetes operations with the BFF ServiceAccount rather than the caller's credentials. In a deployment that grants the ServiceAccount the transfer-job feature permissions, a caller authorized for services in one namespace can read Jobs and pod events, create Jobs, Secrets, and ConfigMaps, or delete Jobs in another namespace reachable by that ServiceAccount. The shipped manifests do not grant those feature permissions, and user_token mode remains protected by the caller's Kubernetes RBAC. This issue is fixed in 0.3.11.",
       "published": "2026-12-10T19:21:57.607",
-      "updated": "2026-12-15T20:21:33.617",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 8.4,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:L",
       "severity": "high",
@@ -207926,8 +208019,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00505,
-      "epss_percentile": 0.44801,
+      "epss": 0.00746,
+      "epss_percentile": 0.56629,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -207995,6 +208088,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-77390",
+      "aliases": [],
+      "title": "",
+      "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. Prior to 3.73, release/skills/pmo-skill-refiner/eval-viewer/generate_review.py and viewer.html contain three security weaknesses in the local evaluation viewer. During workspace scanning and generation, _find_runs_recursive and build_run follow symlinks and embed_file reads their targets without confining resolved paths to the workspace, although the server do_GET path is not a traversal surface. embed_file also reads output files without a size cap or redaction, allowing secrets or personally identifiable information to be embedded in a no-auth locally served page or shareable static file. Separately, do_POST /api/feedback writes caller-supplied JSON without authentication, an Origin check, or a cross-site request forgery token, allowing a malicious page or DNS-rebound localhost target to modify feedback while the server runs. This issue is fixed in version 3.73.",
+      "published": "2026-11-20T18:18:56.590",
+      "updated": "2026-12-18T21:39:00.563",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/cody-hutson/pmo-platform/commit/874f59abee96965a4561a032bb186d7d2377715f",
+        "https://github.com/cody-hutson/pmo-platform/pull/3426",
+        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.73",
+        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-fxcr-7x63-3g94"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00413,
+      "epss_percentile": 0.37494,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-20T23:22:04.893146+00:00",
+      "matched": [
+        "claude-code"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 30.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 11.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-130663",
       "aliases": [],
       "title": "",
@@ -208037,56 +208178,6 @@
         "popularity": 20,
         "cvss": 10.8,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-77390",
-      "aliases": [],
-      "title": "pmo-platform: eval-viewer (pmo-skill-refiner): symlink-following arbitrary file read, verbatim secret/PII embedding, and CSRF write on the local review server",
-      "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. Prior to 3.73, release/skills/pmo-skill-refiner/eval-viewer/generate_review.py and viewer.html contain three security weaknesses in the local evaluation viewer. During workspace scanning and generation, _find_runs_recursive and build_run follow symlinks and embed_file reads their targets without confining resolved paths to the workspace, although the server do_GET path is not a traversal surface. embed_file also reads output files without a size cap or redaction, allowing secrets or personally identifiable information to be embedded in a no-auth locally served page or shareable static file. Separately, do_POST /api/feedback writes caller-supplied JSON without authentication, an Origin check, or a cross-site request forgery token, allowing a malicious page or DNS-rebound localhost target to modify feedback while the server runs. This issue is fixed in version 3.73.",
-      "published": "2026-11-20T17:57:00.644Z",
-      "updated": "2026-11-20T20:17:48.767",
-      "cvss": 5.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:A/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "cody-hutson pmo-platform"
-      ],
-      "references": [
-        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-fxcr-7x63-3g94",
-        "https://github.com/cody-hutson/pmo-platform/pull/3426",
-        "https://github.com/cody-hutson/pmo-platform/commit/874f59abee96965a4561a032bb186d7d2377715f",
-        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.73"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-20T23:22:04.893146+00:00",
-      "matched": [
-        "claude-code"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 30.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 11.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -210855,28 +210946,22 @@
     },
     {
       "id": "CVE-2026-137192",
-      "aliases": [
-        "GHSA-v773-3wx6-qc35"
-      ],
-      "title": "protobufjs: Denial of service from oversized integer literals in ProtoJSON and Text Format",
-      "description": "## Summary\n\nAffected versions of protobufjs did not bound the length of textual integer values before passing them to the native `BigInt` constructor. A crafted ProtoJSON or Text Format message containing an oversized integer value or map key could therefore consume disproportionate CPU time during parsing.\n\nThis affects the optional `ext/protojson` and `ext/textformat` extensions. Binary protobuf decoding is not affected.\n\n## Impact\n\nAn attacker who can provide ProtoJSON or Text Format input parsed by an application may be able to block the JavaScript event loop, degrading availability for other work handled by the same process.\n\nApplications that do not parse untrusted ProtoJSON or Text Format input are not directly affected.\n\n## Preconditions\n\n* The application must parse ProtoJSON or Text Format input influenced by an attacker.\n* The target schema must contain an affected integer field or integer-keyed map.\n* The crafted input must contain an oversized integer value or map key.\n* The runtime must provide the native `BigInt` implementation.\n* The application must accept sufficiently large input for parsing to consume meaningful CPU time.\n\n## Workarounds\n\nUpgrade to protobufjs 8.7.3 or newer.\n\nIf immediate upgrade is not possible, avoid parsing untrusted ProtoJSON or Text Format input. Apply appropriate input-size and concurrency limits, and reject oversized textual integer values and map keys before protobuf conversion where feasible.",
-      "published": "2026-12-09T23:58:53Z",
-      "updated": "2026-12-09T23:58:56Z",
+      "aliases": [],
+      "title": "",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. From 8.2.0 until 8.8.0, the optional ext/protojson and ext/textformat extensions do not bound the length of textual integer values before passing them to the native BigInt constructor. A crafted ProtoJSON or Text Format message containing an oversized integer value, or an oversized key for an integer-keyed map, can consume disproportionate CPU time during parsing and block the JavaScript event loop, degrading availability for other work handled by the same process. Exploitation requires that the application parse attacker-influenced ProtoJSON or Text Format input against a schema containing an affected integer field or integer-keyed map, that the runtime provide the native BigInt implementation, and that the application accept input large enough for parsing to consume meaningful CPU time. Binary protobuf decoding is not affected. This issue is fixed in 8.8.0.",
+      "published": "2026-12-07T22:18:59.737",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 5.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
       "severity": "medium",
       "cpes": [],
-      "packages": [
-        "npm:protobufjs"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/advisories/GHSA-v773-3wx6-qc35",
-        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-v773-3wx6-qc35",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137192",
-        "https://github.com/protobufjs/protobuf.js/pull/2418",
         "https://github.com/protobufjs/protobuf.js/commit/9f0bc7424c6ba0d636130c95aeb94d3661f13991",
-        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.8.0"
+        "https://github.com/protobufjs/protobuf.js/pull/2418",
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.8.0",
+        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-v773-3wx6-qc35"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -210884,10 +210969,10 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.0053,
-      "epss_percentile": 0.46452,
+      "epss_percentile": 0.4639,
       "x_mentions": null,
       "sources": [
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -212304,40 +212389,33 @@
     },
     {
       "id": "CVE-2026-114495",
-      "aliases": [
-        "GHSA-8xwq-xv2x-853r"
-      ],
-      "title": "codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "description": "### Summary\n\nWhen a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge `size_t`, and the decompressor wrote the frame's full content past the real allocation.\n\n### Impact\n\nIndexing a malicious repository could corrupt heap memory with attacker-controlled bytes: a reliable crash and potentially code execution. No extra interaction beyond indexing the repository is needed.\n\n### Patches\n\nFixed in stable 0.9.0. The import path takes the decompressed size from the Zstandard frame header, validates it against the metadata and a size cap, and uses the same size_t capacity for allocation and decompression. The decoded length is checked. codebase-memory-mcp has verified this correction in published v0.12.1, together with the size-mismatch regression. That regression is not a direct multi-gigabyte reproduction; this advisory does not claim that all decompression resource-exhaustion cases are eliminated.\n\n### Workarounds\n\nUpgrade to a fixed release; the codebase-memory-mcp verified recommendation is v0.12.1. On affected versions, avoid indexing untrusted repositories that contain a .codebase-memory/ artifact.\n\n### Credit\n\nReported privately by Aaron (@aaronjmars). codebase-memory-mcp thanks them for the precise report and re-verification.",
-      "published": "2026-12-01T00:39:56Z",
-      "updated": "2026-12-01T00:40:00Z",
+      "aliases": [],
+      "title": "",
+      "description": "codebase-memory-mcp provides local code intelligence for developers and AI agents through a persistent graph and MCP tools. Prior to 0.9.0, automatic import of a repository's .codebase-memory/ artifact allocated a decompression buffer using the attacker-controlled 64-bit original_size value from artifact.json but truncated that value to int when passing the destination capacity to the Zstandard decompressor. A value with bit 31 set became negative and was sign-extended to a large size_t, allowing the decompressor to write frame content beyond the actual allocation. Indexing a malicious repository containing the crafted artifact could corrupt heap memory with attacker-controlled bytes, causing a reliable crash and potentially code execution. This issue is fixed in version 0.9.0.",
+      "published": "2026-11-20T20:17:10.850",
+      "updated": "2026-12-18T21:56:21.933",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
       "severity": "high",
       "cpes": [],
-      "packages": [
-        "npm:codebase-memory-mcp",
-        "pip:codebase-memory-mcp"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/advisories/GHSA-8xwq-xv2x-853r",
-        "https://github.com/DeusData/codebase-memory-mcp/security/advisories/GHSA-8xwq-xv2x-853r",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-114495",
-        "https://github.com/DeusData/codebase-memory-mcp/pull/941",
         "https://github.com/DeusData/codebase-memory-mcp/commit/a2f09c7ce97205147f127c2c8b12861bf74a02a3",
-        "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.9.0"
+        "https://github.com/DeusData/codebase-memory-mcp/pull/941",
+        "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.9.0",
+        "https://github.com/DeusData/codebase-memory-mcp/security/advisories/GHSA-8xwq-xv2x-853r"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00196,
-      "epss_percentile": 0.05327,
+      "epss": 0.00237,
+      "epss_percentile": 0.15396,
       "x_mentions": null,
       "sources": [
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -213572,7 +213650,7 @@
       "title": "",
       "description": "LLMKube is a Kubernetes operator for self-hosted large language model inference across heterogeneous hardware. Prior to 0.9.0, the ModelReconciler accepts arbitrary absolute paths and file:// URIs in Model.spec.source without restricting them to approved roots. A namespace user who can create or update Model and InferenceService resources can cause copyLocalModel to open an attacker-selected file in the controller pod or cause a HostPathVolumeSource to mount an attacker-selected node file when modelCache.enabled is enabled, which is the default. The selected file is copied into model storage and can expose controller service-account credentials or other node secrets outside the attacker's namespace. This issue is fixed in version 0.9.0.",
       "published": "2026-11-18T20:19:11.687",
-      "updated": "2026-11-19T16:21:43.583",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 7.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
       "severity": "high",
@@ -213591,7 +213669,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.005,
-      "epss_percentile": 0.43584,
+      "epss_percentile": 0.44413,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -214468,55 +214546,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-77349",
-      "aliases": [],
-      "title": "pmo-platform: Stored XSS in Eval Viewer via Unescaped JSON Embedded in Script Context",
-      "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. From 3.48 until 3.69.1, release/skills/pmo-skill-refiner/eval-viewer/generate_review.py reads untrusted model or skill output from workspace/run*/outputs/ and embeds it with json.dumps into viewer.html inside an inline script without escaping HTML metacharacters. A crafted output can close the script element and execute JavaScript when an operator generates and opens the viewer. The maintainer also confirmed that DOM-based injection through renderGrades and renderBenchmark innerHTML survives transport-only escaping, so affected render sinks must neutralize the content. Executed script can read embedded prompts and outputs, alter the viewer DOM, or modify saved feedback. This issue is fixed in version 3.69.1.",
-      "published": "2026-11-20T17:52:43.627Z",
-      "updated": "2026-11-20T20:17:47.960",
-      "cvss": 5,
-      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "cody-hutson pmo-platform"
-      ],
-      "references": [
-        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-rw36-5pf9-w2vc",
-        "https://github.com/cody-hutson/pmo-platform/commit/eb90e6772a446997a04d42edd624a915af35b1b7",
-        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.69.1"
-      ],
-      "exploit_ref": true,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "poc",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-11-20T23:22:04.893146+00:00",
-      "matched": [
-        "claude-code"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 29.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 10,
-        "exploit_ref": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "GHSA-39p4-2p2x-j2pr",
       "aliases": [],
       "title": "Duplicate Advisory: Microsoft Security Advisory CVE-2026-133290 - ASP.NET Core Elevation of Privilege Vulnerability",
@@ -214664,7 +214693,7 @@
       "title": "",
       "description": "The Datadog Agent collects events and metrics from hosts and sends them to Datadog. Prior to datadog-apm-inject 0.66.0, the Datadog Single Step Instrumentation injector stores helper tooling in a predictable host directory. On Linux or Kubernetes systems with SSI enabled and at least one Java service instrumented through SSI, a local unprivileged attacker with shell access to the same host can influence that tooling and execute code with the privileges of the instrumented Java service. Services that use dd-java-agent without SSI and non-Java language runtimes are not affected. This issue is fixed in datadog-apm-inject 0.66.0.",
       "published": "2026-11-18T19:18:07.140",
-      "updated": "2026-11-19T15:17:41.813",
+      "updated": "2026-12-18T21:37:56.610",
       "cvss": 7.4,
       "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -214681,8 +214710,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00132,
-      "epss_percentile": 0.02886,
+      "epss": 0.00167,
+      "epss_percentile": 0.05945,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -214710,7 +214739,7 @@
       "title": "",
       "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. Prior to 3.69.1, core/hooks/block-credential-reads.sh, core/hooks/block-egress.sh, core/hooks/block-fs-boundary.sh, and core/hooks/block-mcp-writes.sh pin PATH to /usr/bin:/bin, hard-code jq as /usr/bin/jq, and return success when jq is unavailable there. On systems where jq exists only in a Homebrew path, including affected pre-Sequoia or Homebrew-only macOS installations, the hooks can skip credential-read, network-egress, filesystem-boundary, and MCP-write controls. Native deny rules independently protect some credential paths but do not backstop the egress or MCP controls. An attacker who can influence a prompt, repository, or evaluation flow can use the skipped checks to expose secrets or perform unauthorized tool actions. This issue is fixed in version 3.69.1.",
       "published": "2026-11-20T18:18:56.280",
-      "updated": "2026-11-25T05:18:38.820",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 7.3,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L",
       "severity": "high",
@@ -214729,7 +214758,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00412,
-      "epss_percentile": 0.27043,
+      "epss_percentile": 0.37372,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -215044,7 +215073,7 @@
       "title": "",
       "description": "django CMS is an easy-to-use and developer-friendly enterprise content management system powered by Django. From 3.0 until 5.0.10 and 5.1.1, with CMS_PERMISSION = True, an authenticated staff user holding cms.change_pageuser and GlobalPagePermission(can_change_permissions=True), or an equivalent PagePermission above the target's level, can manage a superuser account registered as a PageUser. In cms/utils/permissions.py, get_subordinate_users() includes superusers in the delegated administrator's subordinate queryset, including when ROOT_USER_LEVEL returns all users. PageUserAdmin in cms/admin/useradmin.py consequently allows the superuser to be resolved for user management. Although the edit form makes is_superuser read-only for non-superusers, the separate UserAdmin.user_change_password() endpoint relies on has_change_permission() and allows the delegated administrator to reset the superuser's password and take over the account. The same authorization error permits changing the victim's username or email address, enabling another takeover route through password reset. Accounts created only with createsuperuser and not registered as PageUser rows are not exposed. Successful exploitation grants full Django administration over CMS content and other registered applications, affecting confidentiality, integrity and availability. This issue is fixed in 5.0.10 and 5.1.1.",
       "published": "2026-12-11T22:18:18.767",
-      "updated": "2026-12-16T04:17:48.070",
+      "updated": "2026-12-18T21:56:11.777",
       "cvss": 7.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -215066,7 +215095,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.01194,
-      "epss_percentile": 0.69483,
+      "epss_percentile": 0.69645,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -215329,6 +215358,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141555",
+      "aliases": [],
+      "title": "",
+      "description": "lxml-html-clean is an HTML cleaning library for Python. Prior to 0.4.7, Cleaner in lxml_html_clean/clean.py configured with comments=False uses kill_conditional_comments to remove conditional comments but retains other comments inside noscript. libxml2 parses the noscript content as markup and retains the comment as a node, while a browser with scripting enabled treats the content as raw text. A closing noscript tag inside a retained comment can terminate the element in the browser, causing following attacker-controlled markup to execute when cleaned HTML is rendered, without a click. The default Cleaner removes all comments, and the same comment outside noscript remains inert. An earlier check for a noscript closing tag applies to style text rather than retained comments. This issue is fixed in 0.4.7.",
+      "published": "2026-12-02T21:18:11.160",
+      "updated": "2026-12-18T21:55:18.980",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/fedora-python/lxml_html_clean/commit/c83f0befb32505782858f56a17ac572fbf979f62",
+        "https://github.com/fedora-python/lxml_html_clean/releases/tag/0.4.7",
+        "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj",
+        "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00485,
+      "epss_percentile": 0.43407,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-03T13:52:07.705853+00:00",
+      "matched": [
+        "libxml2"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.5,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 9.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-114950",
       "aliases": [],
       "title": "",
@@ -215457,60 +215534,6 @@
         "popularity": 14.0,
         "cvss": 14.4,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141555",
-      "aliases": [
-        "GHSA-vfhw-gfwp-vxfj"
-      ],
-      "title": "lxml_html_clean: Cleaner(comments=False) keeps a comment that closes <noscript> in the browser, which allows XSS",
-      "description": "lxml-html-clean is an HTML cleaning library for Python. Prior to 0.4.7, Cleaner in lxml_html_clean/clean.py configured with comments=False uses kill_conditional_comments to remove conditional comments but retains other comments inside noscript. libxml2 parses the noscript content as markup and retains the comment as a node, while a browser with scripting enabled treats the content as raw text. A closing noscript tag inside a retained comment can terminate the element in the browser, causing following attacker-controlled markup to execute when cleaned HTML is rendered, without a click. The default Cleaner removes all comments, and the same comment outside noscript remains inert. An earlier check for a noscript closing tag applies to style text rather than retained comments. This issue is fixed in 0.4.7.",
-      "published": "2026-12-02T21:18:11.160",
-      "updated": "2026-12-03T02:40:21Z",
-      "cvss": 4.7,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [
-        "pip:lxml-html-clean"
-      ],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/fedora-python/lxml_html_clean/commit/c83f0befb32505782858f56a17ac572fbf979f62",
-        "https://github.com/fedora-python/lxml_html_clean/releases/tag/0.4.7",
-        "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj",
-        "https://github.com/fedora-python/lxml_html_clean/security/advisories/GHSA-vfhw-gfwp-vxfj",
-        "https://github.com/advisories/GHSA-vfhw-gfwp-vxfj",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-141555"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "ghsa"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-03T13:52:07.705853+00:00",
-      "matched": [
-        "libxml2"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 28.4,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 9.4,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -218656,7 +218679,7 @@
       "title": "",
       "description": "djangocms-versioning is a general-purpose versioning package for django CMS 4 and later. Prior to 2.6.1, the check_discard and check_edit_redirect Conditions on djangocms_versioning.models.Version omit user_can_change, while VersionAdmin.discard_view and VersionAdmin.edit_redirect_view obtain a version by its primary key and rely on those conditions for object-level authorization. With CMS_PERMISSION set to True, the affected views are gated only by is_staff, allowing any staff user to select content without object-level change permission. With the default CMS_PERMISSION value of False, a staff user must also hold the global Django change_ permission, but that model-level permission does not enforce the intended per-object authorization, so the user can delete a draft version and its content object through discard or create an editable draft from a published version through edit_redirect even when the user cannot change that specific content object. This issue is fixed in version 2.6.1.",
       "published": "2026-11-18T21:18:01.227",
-      "updated": "2026-11-19T15:17:41.930",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H",
       "severity": "medium",
@@ -218675,7 +218698,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00471,
-      "epss_percentile": 0.41471,
+      "epss_percentile": 0.42301,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -218920,20 +218943,16 @@
     },
     {
       "id": "CVE-2026-137007",
-      "aliases": [
-        "GHSA-x6qc-fv74-f8r2"
-      ],
-      "title": "django CMS: Paste-a-copy IDOR discloses unauthorized plugin content",
+      "aliases": [],
+      "title": "",
       "description": "django CMS is an easy-to-use and developer-friendly enterprise content management system powered by Django. Prior to 5.0.10 and 5.1.1, the move_plugin admin endpoint, PlaceholderAdmin.move_plugin(), performs a paste instead of a move when a request sets move_a_copy, and copies an arbitrary plugin into a placeholder the requester controls without checking the requester's permission on the placeholder the plugin is copied from. The plugin is resolved from a client-supplied id by _get_plugin_from_id(), which performs no authorization, and _paste_plugin() and _paste_placeholder() check only the target placeholder through has_copy_from_clipboard_permission() and Placeholder.check_source(). In addition, UserSettings.has_placeholder_change_permission() and PlaceholderForeignKey.run_checks() grant every user permission on every clipboard rather than only the owner's clipboard. A staff user holding the Django add permission for a plugin model can therefore copy any plugin of that type, including plugins on other pages and sites, or the contents of another user's clipboard through the PlaceholderPlugin of that clipboard, into the attacker's own clipboard or another writable placeholder, where the copies persist and remain readable through the normal edit and preview UI. Exploitation requires an authenticated staff account but does not require CMS_PERMISSION=True or any per-page or per-placeholder permission setup, and integrity and availability are not affected. This is the same class of issue as GHSA-4xfr-4p46-gc6p, in a second pair of functions that the fix released in 5.0.8 did not cover. This issue is fixed in 5.0.10 and 5.1.1.",
       "published": "2026-12-07T22:18:59.533",
-      "updated": "2026-12-08T20:24:32Z",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
       "severity": "medium",
       "cpes": [],
-      "packages": [
-        "pip:django-cms"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
         "https://github.com/django-cms/django-cms/commit/373607d2e9d073c5f3787c9c1d99cec377a95657",
@@ -218942,9 +218961,7 @@
         "https://github.com/django-cms/django-cms/pull/8757",
         "https://github.com/django-cms/django-cms/releases/tag/5.0.10",
         "https://github.com/django-cms/django-cms/releases/tag/5.1.1",
-        "https://github.com/django-cms/django-cms/security/advisories/GHSA-x6qc-fv74-f8r2",
-        "https://github.com/advisories/GHSA-x6qc-fv74-f8r2",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137007"
+        "https://github.com/django-cms/django-cms/security/advisories/GHSA-x6qc-fv74-f8r2"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -218952,11 +218969,10 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00463,
-      "epss_percentile": 0.41858,
+      "epss_percentile": 0.41776,
       "x_mentions": null,
       "sources": [
-        "nvd",
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -219594,7 +219610,7 @@
       "title": "",
       "description": "Connaisseur is an admission controller that integrates container image signature verification into a Kubernetes cluster. Prior to 3.11.1, the Cosign validator counts valid signature layers rather than distinct trust roots for trustRoot: \"*\" policies using an explicit threshold or an implicit require-all policy. An attacker who controls one configured trust root's signing key and can attach multiple signatures to an image can satisfy a threshold intended to require multiple independent roots, causing admission without the intended signer quorum. Policies using a single trust root or the required option are not affected. This issue is fixed in 3.11.1.",
       "published": "2026-11-19T21:17:39.517",
-      "updated": "2026-11-20T14:17:43.427",
+      "updated": "2026-12-18T21:56:21.933",
       "cvss": 6.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:N/I:H/A:N",
       "severity": "medium",
@@ -219612,8 +219628,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00233,
-      "epss_percentile": 0.14465,
+      "epss": 0.00292,
+      "epss_percentile": 0.23031,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -219692,28 +219708,25 @@
     },
     {
       "id": "CVE-2026-137193",
-      "aliases": [
-        "GHSA-85hq-9rm8-3w8q"
-      ],
-      "title": "protobufjs: Malformed protobuf input can be decoded across field and message boundaries",
-      "description": "## Summary\n\nAffected versions of protobufjs did not consistently stop decoding at the active boundary of a field or nested message. Malformed nested messages, map entries, packed fields, groups, or unknown fields could therefore consume bytes belonging to following fields or outer messages, provided those bytes remained within the overall input buffer.\n\nThis affects reflection-based binary decoding and generated static code. Valid protobuf wire data is not affected.\n\n## Impact\n\nThe direct effect is incorrect decoding of malformed protobuf wire data. Fields may be interpreted at the wrong level of the message structure or omitted from their intended location.\n\nApplication-level security impact requires an additional trust boundary, such as an application combining attacker-controlled and trusted wire data, or one component validating a payload that protobufjs subsequently interprets differently. In such cases, relocated or omitted fields could affect application decisions based on their location, presence, or value.\n\n## Preconditions\n\n* The application must decode malformed attacker-controlled or attacker-influenced protobuf wire data.\n* The crafted input must cause a field read to cross its active field or message boundary while remaining within the overall input buffer.\n* For security impact beyond incorrect decoding, the affected buffer must cross an additional trust or interpretation boundary, and the application must act on the relocated or omitted fields.\n\n## Workarounds\n\nUpgrade to a patched version of protobufjs.\n\nApplications using static modules generated by `pbjs` or `protoc-gen-pbjs` should regenerate those modules with a patched version of `protobufjs-cli`. If immediate upgrade is not possible, avoid combining attacker-controlled and trusted wire data.",
-      "published": "2026-12-09T23:59:17Z",
-      "updated": "2026-12-09T23:59:20Z",
+      "aliases": [],
+      "title": "",
+      "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. Prior to 7.6.6 and 8.8.0, binary decoding does not consistently stop at the active boundary of a field or nested message. Malformed nested messages, map entries, packed fields, groups, or unknown fields can therefore consume bytes that belong to following fields or outer messages, provided those bytes remain within the overall input buffer. Both reflection-based binary decoding and generated static code are affected, while valid protobuf wire data is not. The direct effect is that fields are interpreted at the wrong level of the message structure or omitted from their intended location. Application-level security impact requires an additional trust boundary, such as an application that combines attacker-controlled and trusted wire data in one buffer, or one component that validates a payload which protobufjs subsequently interprets differently, so that relocated or omitted fields can affect decisions based on their location, presence, or value. This issue is fixed in 7.6.6 and 8.8.0.",
+      "published": "2026-12-07T22:18:59.923",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
       "cpes": [],
-      "packages": [
-        "npm:protobufjs"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/advisories/GHSA-85hq-9rm8-3w8q",
-        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-85hq-9rm8-3w8q",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-137193",
+        "https://github.com/protobufjs/protobuf.js/commit/1650d74c287641a271028efecfa1248ceb4cb452",
+        "https://github.com/protobufjs/protobuf.js/commit/d3db676fd732cf8db976174576280f26614fbc79",
         "https://github.com/protobufjs/protobuf.js/pull/2420",
         "https://github.com/protobufjs/protobuf.js/pull/2422",
-        "https://github.com/protobufjs/protobuf.js/commit/1650d74c287641a271028efecfa1248ceb4cb452"
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v7.6.6",
+        "https://github.com/protobufjs/protobuf.js/releases/tag/protobufjs-v8.8.0",
+        "https://github.com/protobufjs/protobuf.js/security/advisories/GHSA-85hq-9rm8-3w8q"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -219721,10 +219734,10 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00528,
-      "epss_percentile": 0.46356,
+      "epss_percentile": 0.46294,
       "x_mentions": null,
       "sources": [
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -219750,7 +219763,7 @@
       "title": "",
       "description": "protobufjs compiles protobuf definitions into JavaScript (JS) functions. From 8.2.0 until 8.7.2, loose UTF-8 decoding through the generic Uint8Array reader, which is the Proto2 default, does not check a string's declared boundary before reading UTF-8 continuation bytes. A malformed string that ends with a truncated multibyte sequence can therefore incorporate one to three bytes from the following wire field into the decoded string. The Node.js Buffer and strict UTF-8 decoding paths are not affected. The direct effect is incorrect decoding of malformed input, and limited information disclosure is possible only when an application combines encoded data from different trust domains in one wire buffer, non-attacker-controlled bytes immediately follow the malformed string, and the resulting decoded string is exposed. This issue is fixed in 8.7.2.",
       "published": "2026-12-07T22:19:00.260",
-      "updated": "2026-12-08T19:18:08.623",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
       "severity": "low",
@@ -219769,7 +219782,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00405,
-      "epss_percentile": 0.36835,
+      "epss_percentile": 0.36702,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -220205,6 +220218,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-61830",
+      "aliases": [],
+      "title": "",
+      "description": "RabbitMQ Cluster Kubernetes Operator deploys and manages RabbitMQ clusters. Prior to version 2.21.0, a namespace-scoped user with create permission on RabbitmqCluster CRs — but no create pods or pods/exec permission — can inject arbitrary shell commands via spec.rabbitmq.envConfig. The operator writes this field verbatim into a ConfigMap, which is mounted at /etc/rabbitmq/rabbitmq-env.conf and sourced as a shell script by RabbitMQ's startup. No webhook or validation exists for this field's content. This issue has been patched in version 2.21.0.",
+      "published": "2026-12-04T17:19:58.063",
+      "updated": "2026-12-18T21:37:56.610",
+      "cvss": 6.0,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/rabbitmq/cluster-operator/releases/tag/v2.21.0",
+        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-c7f3-92gv-rj3w",
+        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-c7f3-92gv-rj3w"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00703,
+      "epss_percentile": 0.5506,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-04T17:27:02.143823+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 26.1,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 12.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-130902",
       "aliases": [],
       "title": "",
@@ -220300,51 +220359,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-61830",
-      "aliases": [],
-      "title": "",
-      "description": "RabbitMQ Cluster Kubernetes Operator deploys and manages RabbitMQ clusters. Prior to version 2.21.0, a namespace-scoped user with create permission on RabbitmqCluster CRs — but no create pods or pods/exec permission — can inject arbitrary shell commands via spec.rabbitmq.envConfig. The operator writes this field verbatim into a ConfigMap, which is mounted at /etc/rabbitmq/rabbitmq-env.conf and sourced as a shell script by RabbitMQ's startup. No webhook or validation exists for this field's content. This issue has been patched in version 2.21.0.",
-      "published": "2026-12-04T17:19:58.063",
-      "updated": "2026-12-04T18:17:38.730",
-      "cvss": 6.0,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/rabbitmq/cluster-operator/releases/tag/v2.21.0",
-        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-c7f3-92gv-rj3w",
-        "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-c7f3-92gv-rj3w"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-04T17:27:02.143823+00:00",
-      "matched": [
-        "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 12.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-143592",
       "aliases": [],
       "title": "ieee802154: require CAP_NET_ADMIN for SIOCSIFADDR",
@@ -220436,52 +220450,6 @@
         "popularity": 21.0,
         "cvss": 5.0,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141691",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Critical)",
-      "published": "2026-12-08T23:45:37.498Z",
-      "updated": "2026-12-08T23:45:37.498Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/569165856"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
       },
       "ai_analysis": ""
     },
@@ -224412,20 +224380,16 @@
     },
     {
       "id": "CVE-2026-102644",
-      "aliases": [
-        "GHSA-xgxf-49p8-rqqp"
-      ],
-      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
+      "aliases": [],
+      "title": "",
       "description": "Portainer Community Edition is a lightweight service delivery platform for containerized applications that can be used to manage Docker, Swarm, Kubernetes and ACI environments. In versions from 2.22.0 before 2.39.4 and 2.44.0, the /api/docker/{id}/dashboard endpoint lacks the environment-level authorization check applied to /api/endpoints/{id}. Any authenticated user can enumerate sequential environment identifiers and retrieve aggregate container, image, volume, network, service, and stack statistics for Docker environments without assigned access. The information includes image storage size and environment scale, but does not provide resource modification, command execution, or container contents. Both Community Edition and Business Edition share the affected code. This issue is fixed in versions 2.39.4 and in version 2.44.0.",
       "published": "2026-12-07T21:17:39.560",
-      "updated": "2026-12-08T19:17:47.597",
+      "updated": "2026-12-18T21:55:18.980",
       "cvss": 5.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
-      "packages": [
-        "go:github.com/portainer/portainer"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
         "https://github.com/portainer/portainer/commit/37bd8c06b53065ce34ac528114c8e4e702e2e381",
@@ -224433,9 +224397,7 @@
         "https://github.com/portainer/portainer/issues/2983",
         "https://github.com/portainer/portainer/releases/tag/2.39.4",
         "https://github.com/portainer/portainer/releases/tag/2.44.0",
-        "https://github.com/portainer/portainer/security/advisories/GHSA-xgxf-49p8-rqqp",
-        "https://github.com/advisories/GHSA-xgxf-49p8-rqqp",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-102644"
+        "https://github.com/portainer/portainer/security/advisories/GHSA-xgxf-49p8-rqqp"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -224443,11 +224405,10 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00839,
-      "epss_percentile": 0.59223,
+      "epss_percentile": 0.59657,
       "x_mentions": null,
       "sources": [
-        "nvd",
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -224472,7 +224433,7 @@
       "title": "",
       "description": "django-email-learning is an open source Django application for creating email-based learning platforms with IMAP integration and React frontend components. Prior to 1.17.0, CourseView in django_email_learning/platform/views/courses.py is vulnerable when an authenticated member of one organization changes course_id in the courses/int:course_id/ route to identify another organization's course. The root cause is is_an_organization_member() and _resolve_active_organization_id() authorize against the requester's active organization while CourseView fetches the requested course by bare primary key. As a result, the membership check proves access to some organization but never verifies membership in the organization that owns the requested course, causing cross-tenant disclosure of course metadata, content-presence status, quiz defaults, and related course information. This issue is fixed in version 1.17.0.",
       "published": "2026-12-08T22:19:38.993",
-      "updated": "2026-12-10T13:17:56.980",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 5.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -224492,7 +224453,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00458,
-      "epss_percentile": 0.4143,
+      "epss_percentile": 0.41336,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -225311,6 +225272,53 @@
         "popularity": 20,
         "cvss": 4.2,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-77349",
+      "aliases": [],
+      "title": "",
+      "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. From 3.48 until 3.69.1, release/skills/pmo-skill-refiner/eval-viewer/generate_review.py reads untrusted model or skill output from workspace/run*/outputs/ and embeds it with json.dumps into viewer.html inside an inline script without escaping HTML metacharacters. A crafted output can close the script element and execute JavaScript when an operator generates and opens the viewer. The maintainer also confirmed that DOM-based injection through renderGrades and renderBenchmark innerHTML survives transport-only escaping, so affected render sinks must neutralize the content. Executed script can read embedded prompts and outputs, alter the viewer DOM, or modify saved feedback. This issue is fixed in version 3.69.1.",
+      "published": "2026-11-20T18:18:56.127",
+      "updated": "2026-12-18T21:39:00.563",
+      "cvss": 5.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/cody-hutson/pmo-platform/commit/eb90e6772a446997a04d42edd624a915af35b1b7",
+        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.69.1",
+        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-rw36-5pf9-w2vc",
+        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-rw36-5pf9-w2vc"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00417,
+      "epss_percentile": 0.3781,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-11-20T23:22:04.893146+00:00",
+      "matched": [
+        "claude-code"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 24.1,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 10.0,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -227605,40 +227613,33 @@
     },
     {
       "id": "CVE-2026-69139",
-      "aliases": [
-        "GHSA-pj7p-238h-76pv"
-      ],
-      "title": "djangocms-moderation: Moderation comments disclosed to non-participant staff via the admin changelist",
+      "aliases": [],
+      "title": "",
       "description": "djangocms-moderation provides an approval workflow mechanism for organizations that require content approval before publication. Prior to 2.4.0, CollectionCommentAdmin and RequestCommentAdmin in the Django admin use changelist_view and changeform_view to scope comment access through caller-controlled object identifiers and model-level view_collectioncomment or view_requestcomment permissions without invoking ModerationRequest.user_can_view_comments() or an equivalent collection participant check. An authenticated staff user with either view permission can enumerate collection or moderation-request identifiers and read full comment messages for workflows they do not participate in. The exposure affects confidentiality of internal editorial discussions; comment creation, modification, and deletion remain protected, and integrity and availability are unaffected. This issue is fixed in version 2.4.0.",
       "published": "2026-11-18T22:17:23.290",
-      "updated": "2026-11-19T16:21:45.980",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 4.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
       "severity": "medium",
       "cpes": [],
-      "packages": [
-        "pip:djangocms-moderation"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
         "https://github.com/django-cms/djangocms-moderation/commit/a044d9c98c127454b73e8a8ada6e59aaa0a8f621",
         "https://github.com/django-cms/djangocms-moderation/pull/374",
         "https://github.com/django-cms/djangocms-moderation/releases/tag/2.4.0",
-        "https://github.com/django-cms/djangocms-moderation/security/advisories/GHSA-pj7p-238h-76pv",
-        "https://github.com/advisories/GHSA-pj7p-238h-76pv",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-69139"
+        "https://github.com/django-cms/djangocms-moderation/security/advisories/GHSA-pj7p-238h-76pv"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00199,
-      "epss_percentile": 0.0989,
+      "epss": 0.00277,
+      "epss_percentile": 0.21223,
       "x_mentions": null,
       "sources": [
-        "nvd",
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -227663,7 +227664,7 @@
       "title": "",
       "description": "django-filer is a file and image management application for Django. Prior to 3.5.0, the delete_files_or_folders action in filer/admin/folderadmin.py checks global Django model-level deletion permission but omits check_folder_edit_permissions and check_files_edit_permissions when FILER_ENABLE_PERMISSIONS is enabled. An authenticated staff user who has a global delete_file, delete_folder, or delete_image permission but is limited to read-only access by FolderPermission can therefore delete files, folders, and descendants from the restricted folder. Deployments using the default disabled per-folder permission system are not affected, and the issue does not create a read-confidentiality impact. This issue is fixed in version 3.5.0.",
       "published": "2026-11-18T21:18:01.040",
-      "updated": "2026-11-19T16:21:44.603",
+      "updated": "2026-12-18T21:39:00.563",
       "cvss": 4.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
       "severity": "medium",
@@ -227683,7 +227684,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00301,
-      "epss_percentile": 0.23285,
+      "epss_percentile": 0.24249,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -365143,34 +365144,31 @@
     {
       "id": "CVE-2026-77389",
       "aliases": [],
-      "title": "pmo-platform: Warn-mode security hooks fail open (skip their check) when a co-shipped awk primitive is absent",
+      "title": "",
       "description": "pmo-platform is a modular PMO and release-management platform for Claude Code. Prior to 3.73, core/hooks/block-fragile-refs.sh and core/hooks/block-gh-path-leak.sh source co-shipped awk primitives from core/hooks/lib/ and degrade when a required primitive is absent. In a partial or corrupted deployment, block-gh-path-leak.sh skips its entire path-leak check, while block-fragile-refs.sh skips only the positional-issue-reference detector and continues running its other detectors. Both hooks operate in a warning posture, so the impact is a skipped warning rather than bypass of an enforcing control, with no established exfiltration or code-execution primitive. This issue is fixed in version 3.73.",
-      "published": "2026-11-20T17:56:10.314Z",
-      "updated": "2026-11-20T19:18:55.270",
-      "cvss": 2,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "published": "2026-11-20T18:18:56.430",
+      "updated": "2026-12-18T21:39:00.563",
+      "cvss": 2.0,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "cody-hutson pmo-platform"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-g9g6-28c9-vrx5",
-        "https://github.com/cody-hutson/pmo-platform/pull/3426",
         "https://github.com/cody-hutson/pmo-platform/commit/874f59abee96965a4561a032bb186d7d2377715f",
-        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.73"
+        "https://github.com/cody-hutson/pmo-platform/pull/3426",
+        "https://github.com/cody-hutson/pmo-platform/releases/tag/v3.73",
+        "https://github.com/cody-hutson/pmo-platform/security/advisories/GHSA-g9g6-28c9-vrx5"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
+      "ssvc_exploitation": "",
+      "epss": 0.00276,
+      "epss_percentile": 0.21038,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -365185,7 +365183,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 4
+        "cvss": 4.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
