@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:07:29.221540+00:00",
+  "generated_at": "2026-12-18T22:37:33.879834+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -6829,6 +6829,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141710",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in SurfaceCapture in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:21.587",
+      "updated": "2026-12-18T22:21:30.357",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/586611778"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00408,
+      "epss_percentile": 0.37002,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 74.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "epss": 0.1
+      },
+      "ai_analysis": "Result is a string apparently.【状況】Chrome の SurfaceCapture に use-after-free（解放後使用）があります。細工した HTML ページを開かせる social engineering で、サンドボックス外のコード実行につながり得ます。CVSS 9.6、Chromium の重大度は High です。CISA KEV には未掲載で、EPSS は 0.4% です。悪用の報告は確認できていません。\n\n【原因の部品】脆弱性は Chromium の SurfaceCapture 部分にあり、開発元は Google です。Chromium を取り込む製品は次のとおりです。\n- Microsoft Edge。MSRC によると、Edge は Chromium を取り込むことでこの脆弱性に対処します。\n- Debian の chromium\n- FreeBSD の chromium\n\nBrave などその他の Chromium 系ブラウザの修正状況は未確認です。\n\n【影響範囲】\n- Windows 版 Google Chrome の 158.0.8127.107 未満が対象です。NVD の記載は Windows のみです。\n- Mac と Linux への影響は未確認です。ただし同じビルドが配信されています。\n- Edge の該当バージョンと修正版の番号は未確認です。\n- Debian、FreeBSD、Docker Hardened Images の chromium にも告知があります。Docker の DHI は、156 系を「unfixed」としています。\n\n【対応策】\n1. Chrome を 158.0.8127.107 以降に更新し、ブラウザを再起動します。更新は Windows と Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 です。chrome://settings/help で確認できます。あわせて Edge と他の Chromium 系製品も最新化します。Debian の chromium は DSA 6681-1 と DLA 4968-1 で対応済みです。\n2. すぐ更新できない場合の公式な回避策は未確認です。次の暫定対応をとってください。\n   - 不審なリンクや HTML ページを開かない。\n   - 更新が済んでいない端末を把握して優先的に更新する。\n\n【各告知の関係】\n- Google Chrome Releases は元の部品（Chromium）の修正を告知しています。Chrome 158.0.8127.107 で修正されています。\n- MSRC は組み込み製品の更新を告知しています。Edge が Chromium を取り込んで対応します。\n- Debian と FreeBSD はディストリビューションの chromium パッケージの更新を告知しています。\n- 国内の注意喚起は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://github.com/SecOpsNews/news/issues/78960"
+    },
+    {
       "id": "CVE-2026-141870",
       "aliases": [],
       "title": "",
@@ -11140,6 +11190,55 @@
         "rce": 5,
         "kev": 20,
         "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146888",
+      "aliases": [],
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:01.110",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 9.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146888",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 58.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 18.0,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -19269,6 +19368,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-155111",
+      "aliases": [],
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:15.587",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155111",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 56.2,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-116928",
       "aliases": [],
       "title": "",
@@ -20283,6 +20431,54 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 1.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146868",
+      "aliases": [],
+      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+      "description": "An arbitrary file upload vulnerability in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) could allow an authenticated attacker to upload a crafted file due to insufficient validation of uploaded content. A successful exploit could allow an attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. This vulnerability affects MiCollab through 10.3 (10.3.0.18) and MiVoice Business Solution Virtual Instance (MiVB SVI) through 2.1 (2.1.0.9). It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T15:18:20.373",
+      "updated": "2026-12-18T22:31:43.000",
+      "cvss": 9.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab and MiVoice"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146868",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 54.8,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 19.8,
+        "rce": 5,
+        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -25814,6 +26010,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-155112",
+      "aliases": [],
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "A command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:15.750",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155112",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 52.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 17.6,
+        "rce": 5,
+        "kev": 20
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-118899",
       "aliases": [],
       "title": "",
@@ -30082,6 +30326,54 @@
         "unauth_network": 5,
         "exploit_ref": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155117",
+      "aliases": [],
+      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+      "description": "A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local access to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. A successful exploit could allow the attacker to access sensitive information, modify system configuration and application data, and disrupt services, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T15:18:32.153",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155117",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 50.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 15.6,
+        "rce": 5,
+        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -38130,6 +38422,54 @@
         "unauth_network": 5,
         "exploit_ref": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146859",
+      "aliases": [],
+      "title": "Mitel MiCollab OS Command Injection Vulnerability",
+      "description": "A command injection vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:00.620",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 7.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146859",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 49.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 14.4,
+        "rce": 5,
+        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -47612,6 +47952,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-146879",
+      "aliases": [],
+      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+      "description": "A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to the embedded service account credentials. A successful exploit could allow an attacker to create and schedule conferences, which may result in unauthorized use of conferencing resources and access to conference metadata. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:00.943",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146879",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 48.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "kev": 20
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-118146",
       "aliases": [],
       "title": "",
@@ -53621,6 +54009,58 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 46.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145708",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds write in Microsoft QUIC allows an unauthorized attacker to deny service over a network.",
+      "published": "2026-12-08T18:24:07.717",
+      "updated": "2026-12-18T22:11:36.813",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145708"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00873,
+      "epss_percentile": 0.60731,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T22:37:33.879834+00:00",
       "matched": [
         "windows"
       ],
@@ -75024,6 +75464,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141740",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect reference resolution in Cache in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to obtain sensitive information via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:28.357",
+      "updated": "2026-12-18T22:20:51.890",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/578691708"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00308,
+      "epss_percentile": 0.25172,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 10.6,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-128282",
       "aliases": [],
       "title": "",
@@ -80445,6 +80933,53 @@
         "popularity": 30,
         "cvss": 14.4,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146857",
+      "aliases": [],
+      "title": "Mitel MiCollab SQL Injection Vulnerability",
+      "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. A successful exploit could let the attacker run arbitrary operating system commands with potential impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:00.427",
+      "updated": "2026-12-18T22:32:08.437",
+      "cvss": 7.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146857",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 44.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 14.4,
+        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -132575,51 +133110,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-146888",
-      "aliases": [],
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 40,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "OUT-anthropic-2bh29nlrjdcv",
       "aliases": [],
       "title": "Anthropic Claude: Elevated errors for Claude Mythos 5.2 and Claude Fable 5.2",
@@ -174163,52 +174653,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141740",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect reference resolution in Cache in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to obtain sensitive information via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:28.357",
-      "updated": "2026-12-09T15:18:18.670",
-      "cvss": 5.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/578691708"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00333,
-      "epss_percentile": 0.28534,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 36.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 10.6,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148097",
       "aliases": [],
       "title": "",
@@ -179759,7 +180203,7 @@
       "title": "",
       "description": "Axoflow AxoSyslog 4.7.1 through 4.30.x before 4.31.0 has an out-of-bounds read in the opentelemetry() destination. In modules/grpc/otel/otel-protobuf-formatter.cpp, _get_string() returns an empty string when a field that must be a string has another type, but leaves the length of the original value in place. Callers pass that length to protobuf, so the bytes that follow the empty string in process memory are sent to the configured OTLP server. A remote sender to a syslog-ng-otlp() source, which requires no authentication by default, can trigger this with one request that sets .otel.log.severity_text with a non-string type. A 4000-byte value discloses 4000 bytes of process memory to the OTLP server, and a 3.9 MB value crashes the daemon.",
       "published": "2026-12-15T02:19:49.217",
-      "updated": "2026-12-17T19:18:30.587",
+      "updated": "2026-12-18T22:32:08.437",
       "cvss": 8.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
       "severity": "high",
@@ -179777,7 +180221,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00798,
-      "epss_percentile": 0.58292,
+      "epss_percentile": 0.58347,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -183456,226 +183900,6 @@
         "popularity": 21.0,
         "cvss": 14.0,
         "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-155111",
-      "aliases": [],
-      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "description": "Mitel MiCollab contains an initialization of a resource with an insecure default vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-155112",
-      "aliases": [],
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. Successful exploitation could allow the attacker to achieve remote code execution, impacting the confidentiality, integrity, and availability of the system.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-155112"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "rce": 5,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-155117",
-      "aliases": [],
-      "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
-      "description": "Mitel MiCollab contains an untrusted search path vulnerability in the NuPoint Unified Messaging (NPM) component that could allow an authenticated local attacker to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-155117"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "rce": 5,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-146859",
-      "aliases": [],
-      "title": "Mitel MiCollab OS Command Injection Vulnerability",
-      "description": "Mitel MiCollab contains an OS command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. Successful exploitation could allow remote code execution, potentially impacting the confidentiality, integrity, and availability of the system.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "rce": 5,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-146879",
-      "aliases": [],
-      "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
-      "description": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account credentials. Successful exploitation could allow an attacker to create and schedule conferences, resulting in unauthorized use of conferencing resources and access to conference metadata.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -203976,6 +204200,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-151669",
+      "aliases": [],
+      "title": "",
+      "description": "Mailgoose is vulnerable to Uncontrolled Resource Consumption in its inbound SMTP receiver. The receiver accepts arbitrary recipient addresses from unauthenticated remote SMTP clients and stores message data in Redis without rate limits or per-peer caps. An attacker can send many messages to multiple recipients, causing multiple stored copies and exhausting Redis memory. This can prevent mail scans from being queued or run, causing a denial of service.\n\n\nThis issue was fixed in version 1.4.23.",
+      "published": "2026-12-15T16:18:52.287",
+      "updated": "2026-12-18T22:19:14.143",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://cert.pl/posts/2026/12/CVE-2026-151669",
+        "https://github.com/CERT-Polska/mailgoose",
+        "https://github.com/CERT-Polska/mailgoose/pull/287"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00789,
+      "epss_percentile": 0.581,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 12.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119351",
       "aliases": [],
       "title": "",
@@ -204762,52 +205033,6 @@
         "popularity": 20,
         "cvss": 11.6,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-151669",
-      "aliases": [],
-      "title": "",
-      "description": "Mailgoose is vulnerable to Uncontrolled Resource Consumption in its inbound SMTP receiver. The receiver accepts arbitrary recipient addresses from unauthenticated remote SMTP clients and stores message data in Redis without rate limits or per-peer caps. An attacker can send many messages to multiple recipients, causing multiple stored copies and exhausting Redis memory. This can prevent mail scans from being queued or run, causing a denial of service.\n\n\nThis issue was fixed in version 1.4.23.",
-      "published": "2026-12-15T16:18:52.287",
-      "updated": "2026-12-15T16:18:52.287",
-      "cvss": 6.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://cert.pl/posts/2026/12/CVE-2026-151669",
-        "https://github.com/CERT-Polska/mailgoose",
-        "https://github.com/CERT-Polska/mailgoose/pull/287"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 31.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 12.6,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -209453,49 +209678,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-146868",
-      "aliases": [],
-      "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
-      "description": "Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) contain an unrestricted upload of file with dangerous type vulnerability in the MiCollab Client Service component that could allow an authenticated remote attacker to upload a specially crafted file due to insufficient validation of uploaded content. Successful exploitation could allow arbitrary code execution in the context of the web server, potentially resulting in unauthorized access to sensitive information, modification of system configuration and application data, and disruption of services.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab and MiVoice"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "kev": 20
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-152070",
       "aliases": [],
       "title": "Acronis Backup Improper Authorization Vulnerability",
@@ -209536,49 +209718,6 @@
         "popularity": 10,
         "kev": 20,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-146857",
-      "aliases": [],
-      "title": "Mitel MiCollab SQL Injection Vulnerability",
-      "description": "Mitel MiCollab contains a SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. Successful exploitation could allow an attacker to execute arbitrary operating system commands, potentially impacting the confidentiality, integrity, and availability of the system.",
-      "published": "2026-12-18",
-      "updated": "2026-12-18",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "kev": 20
       },
       "ai_analysis": ""
     },
@@ -220408,52 +220547,6 @@
         "popularity": 21.0,
         "cvss": 5.0,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141710",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in SurfaceCapture in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:46:00.451Z",
-      "updated": "2026-12-08T23:46:00.451Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/586611778"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
       },
       "ai_analysis": ""
     },
