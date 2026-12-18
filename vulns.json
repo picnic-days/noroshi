@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:07:36.162658+00:00",
+  "generated_at": "2026-12-18T13:37:29.141995+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -204096,6 +204096,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-155660",
+      "aliases": [],
+      "title": "Robusta before 0.55.0 Missing Authentication via Runner /api/trigger Endpoint",
+      "description": "Robusta before 0.55.0 contains a missing authentication vulnerability that allows network-adjacent attackers to invoke playbook actions via the runner's POST /api/trigger endpoint. Attackers with network access, such as a compromised pod, can supply action_name and action_params to drain nodes or restart workloads using the runner's Kubernetes service account.",
+      "published": "2026-12-18T13:10:05.933Z",
+      "updated": "2026-12-18T13:18:04.970",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "robusta-dev robusta"
+      ],
+      "references": [
+        "https://github.com/robusta-dev/robusta/issues/2174",
+        "https://github.com/robusta-dev/robusta/security/advisories/GHSA-69rv-pvw8-m2q8",
+        "https://github.com/robusta-dev/robusta/commit/c9faa52d8e4eb35f531d712e0956f966dcce1467",
+        "https://github.com/robusta-dev/robusta/releases/tag/0.55.0",
+        "https://github.com/robusta-dev/robusta/blob/0.54.0/src/robusta/runner/web.py#L142-L159",
+        "https://github.com/robusta-dev/robusta/blob/0.54.0/src/robusta/core/model/env_vars.py#L104",
+        "https://www.vulncheck.com/advisories/robusta-before-0.55.0-missing-authentication-via-runner-api-trigger-endpoint"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T13:37:29.141995+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-154821",
       "aliases": [],
       "title": "",
@@ -223170,6 +223222,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-155675",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Sensitive Data Retention in setts Bitstream Filter",
+      "description": "FFmpeg 5.1 through 9.1 contains a sensitive information retention vulnerability in the setts bitstream filter because ff_setts_bsf defines no flush callback, leaving cur_pkt and timestamp state intact after av_bsf_flush(). When applications reuse an AVBSFContext across streams, the held packet from the previous stream is emitted into the next stream, exposing its data to another recipient.",
+      "published": "2026-12-18T13:09:47.588Z",
+      "updated": "2026-12-18T13:18:08.763",
+      "cvss": 2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26216",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/bsf/setts.c#L173-L199",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/bsf/setts.c#L291-L298",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/bsf.c#L188-L198",
+        "https://www.vulncheck.com/advisories/ffmpeg-5.1-through-9.1-sensitive-data-retention-in-setts-bitstream-filter"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T13:37:29.141995+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 24,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-142648",
       "aliases": [],
       "title": "",
@@ -223637,6 +223739,56 @@
         "popularity": 14.0,
         "cvss": 9.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155639",
+      "aliases": [],
+      "title": "RSSBox before 2026.12.7 Stored XSS via Translation Agent Error Log",
+      "description": "RSSBox before 2026.12.7 contains a stored cross-site scripting vulnerability that allows attackers controlling a LibreTranslate server to inject scripts by returning malicious error messages. Unescaped error text is written to Agent.log and rendered with mark_safe() in AgentAdmin.show_log, executing JavaScript in the administrator's Django admin session.",
+      "published": "2026-12-18T13:10:29.901Z",
+      "updated": "2026-12-18T13:10:29.901Z",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "versun RSSBox"
+      ],
+      "references": [
+        "https://github.com/versun/RSSBox/commit/7355d11c655119ec8e307565c0b0abbd7e40e248",
+        "https://github.com/versun/RSSBox/releases/tag/2026.12.7",
+        "https://github.com/versun/RSSBox/blob/2026.11.23/core/admin/agent_admin.py#L92-L103",
+        "https://github.com/versun/RSSBox/blob/2026.11.23/core/models/agent.py#L1132-L1140",
+        "https://www.vulncheck.com/advisories/rssbox-before-2026.12.7-stored-xss-via-translation-agent-error-log"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T13:37:29.141995+00:00",
+      "matched": [
+        "django"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 23.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 4.6,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
