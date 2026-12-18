@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:37:29.141995+00:00",
+  "generated_at": "2026-12-18T14:07:30.361404+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -223748,7 +223748,7 @@
       "title": "RSSBox before 2026.12.7 Stored XSS via Translation Agent Error Log",
       "description": "RSSBox before 2026.12.7 contains a stored cross-site scripting vulnerability that allows attackers controlling a LibreTranslate server to inject scripts by returning malicious error messages. Unescaped error text is written to Agent.log and rendered with mark_safe() in AgentAdmin.show_log, executing JavaScript in the administrator's Django admin session.",
       "published": "2026-12-18T13:10:29.901Z",
-      "updated": "2026-12-18T13:10:29.901Z",
+      "updated": "2026-12-18T13:32:16.206Z",
       "cvss": 2.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N",
       "severity": "low",
@@ -223768,7 +223768,7 @@
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "",
+      "ssvc_exploitation": "none",
       "epss": null,
       "epss_percentile": null,
       "x_mentions": null,
@@ -223778,6 +223778,56 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-18T13:37:29.141995+00:00",
+      "matched": [
+        "django"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 23.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 4.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155681",
+      "aliases": [],
+      "title": "RSSBox before 2026.12.7 Stored XSS via Digest Log in DigestAdmin",
+      "description": "RSSBox before 2026.12.7 contains a stored cross-site scripting vulnerability that allows attackers to inject scripts because DigestAdmin.show_log renders the Digest.log field with mark_safe(). Attackers controlling a summarizer endpoint error response or a subscribed feed article title can store unescaped HTML and JavaScript that executes in the administrator's Django admin session.",
+      "published": "2026-12-18T13:33:59.058Z",
+      "updated": "2026-12-18T13:51:13.478Z",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "versun RSSBox"
+      ],
+      "references": [
+        "https://github.com/versun/RSSBox/commit/9ebac58cfcf2b1e21fa4a4df8b1ef045ca8b33ff",
+        "https://github.com/versun/RSSBox/releases/tag/2026.12.7",
+        "https://github.com/versun/RSSBox/blob/2026.11.23/core/admin/digest_admin.py#L205-L216",
+        "https://github.com/versun/RSSBox/blob/2026.11.23/core/tasks/generate_digests.py#L441-L448",
+        "https://www.vulncheck.com/advisories/rssbox-before-2026.12.7-stored-xss-via-digest-log-in-digestadmin"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "none",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T14:07:30.361404+00:00",
       "matched": [
         "django"
       ],
