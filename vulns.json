@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:07:33.160514+00:00",
+  "generated_at": "2026-12-18T12:37:32.159302+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -157189,6 +157189,54 @@
         "popularity": 30,
         "cvss": 7.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-ppp2-gjxq-m9fw",
+      "aliases": [],
+      "title": "Fixed chat model selection can be overridden in langchain",
+      "description": "## Impact\r\n\r\nIn affected `langchain` releases, an application that selects a fixed chat model may allow a run caller to cause a different model or provider to be used. This affects deployments that accept runs from less-trusted users and have credentials available for the alternate provider.\r\n\r\nThe request to the alternate provider uses the deployment’s credentials; the caller does not receive those credentials. The unintended provider may process the run’s content, and the deployment may incur unexpected usage.\r\n\r\n## Patches\r\n\r\nUpgrade `langchain` to 1.6.7 or later.\r\n\r\n## Workarounds\r\n\r\nIf an immediate upgrade is not possible, restrict run access to trusted users. Authentication alone is not sufficient if authenticated users are not trusted to choose the provider.",
+      "published": "2026-12-18T11:16:05Z",
+      "updated": "2026-12-18T11:16:05Z",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "npm:langchain"
+      ],
+      "vendor_products": [
+        "langchain-ai/langchainjs"
+      ],
+      "references": [
+        "https://github.com/langchain-ai/langchainjs/security/advisories/GHSA-ppp2-gjxq-m9fw"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T12:37:32.159302+00:00",
+      "matched": [
+        "langchain"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 37.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 12.6,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
