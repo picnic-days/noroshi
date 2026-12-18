@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:37:32.869937+00:00",
+  "generated_at": "2026-12-18T05:07:46.095575+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -143211,6 +143211,106 @@
       "score": 40.0,
       "level": "medium",
       "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155439",
+      "aliases": [],
+      "title": "",
+      "description": "In HAProxy 3.2 before 3.2.29, 3.3 before 3.3.20, 3.4 before 3.4.10 and 3.5 before 3.5.1, the QUIC multiplexer (mux-quic) can leave a stream at the front of its STOP_SENDING/RESET_STREAM send list after emitting only a STOP_SENDING frame for it while the stream still has data to send. If another stream then needs a STOP_SENDING or RESET_STREAM frame, a BUG_ON() assertion fails and the HAProxy process terminates. A remote, unauthenticated client can use this to cause a denial of service on instances with a QUIC listener.",
+      "published": "2026-12-18T04:30:07.176Z",
+      "updated": "2026-12-18T04:30:07.176Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "HAProxy HAProxy",
+        "HAProxy HAProxy Enterprise",
+        "HAProxy HAProxy ALOHA",
+        "HAProxy HAProxy Kubernetes Ingress Controller",
+        "HAProxy HAProxy Unified Gateway for Kubernetes"
+      ],
+      "references": [
+        "https://github.com/haproxy/haproxy/commit/fcb56f6d67949f9cf5db21c8fce8b181582b6949"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T05:07:46.095575+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 15.0,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155440",
+      "aliases": [],
+      "title": "",
+      "description": "In HAProxy 3.4 before 3.4.10 and 3.5 before 3.5.1, the HTTP/2 multiplexer (mux-h2) does not reject a HEADERS frame received on a stream that is already in an error state. A remote, unauthenticated client, or a server reached over an HTTP/2 backend connection, can use this to cause a denial of service. Earlier versions are impacted but do not appear to cause a denial of service.",
+      "published": "2026-12-18T04:34:00.999Z",
+      "updated": "2026-12-18T04:34:00.999Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "HAProxy HAProxy",
+        "HAProxy HAProxy Enterprise",
+        "HAProxy HAProxy ALOHA",
+        "HAProxy HAProxy Kubernetes Ingress Controller",
+        "HAProxy HAProxy Unified Gateway for Kubernetes"
+      ],
+      "references": [
+        "https://github.com/haproxy/haproxy/commit/0abd937941b31d68af3121e05831a8a2f574cf57"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T05:07:46.095575+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 15.0,
+        "unauth_network": 5
+      },
       "ai_analysis": ""
     },
     {
