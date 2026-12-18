@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:07:48.953550+00:00",
+  "generated_at": "2026-12-18T11:37:45.477384+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -128520,7 +128520,7 @@
       "title": "",
       "description": "Netty's PEM certificate loading does not honor the trust settings in OpenSSL `TRUSTED CERTIFICATE` blocks. `PemReader` accepts any block whose label contains `CERTIFICATE` and Base64-decodes it into one buffer holding the certificate DER followed by the OpenSSL auxiliary trust data (X509_AUX). `generateCertificate` reads only the certificate and the leftover bytes are never checked. Every parsed certificate then becomes an unconditional trust anchor. A CA that the bundle marks as rejected, or as trusted only for other purposes, is therefore treated as fully trusted.  An attacker who controls such a restricted or distrusted CA can have it issue a certificate that the application accepts. On the client side, `SslContextBuilder.forClient().trustManager(File | InputStream)` accepts server certificates chaining to that CA. On the server side, `forServer(...).trustManager(File | InputStream)` with `clientAuth(REQUIRE)` accepts client certificates chaining to it. The result is a bypass of certificate validation, which allows impersonation of servers or clients and exposes the connection to interception. The leaf certificate's own extended key usage is still checked, so the restricted CA must issue a certificate that is valid for the purpose, such as one with serverAuth or no EKU.  Users of `netty-handler` are affected when they pass a trust bundle in OpenSSL's `TRUSTED CERTIFICATE` format to `trustManager(File)` or `trustManager(InputStream)`. Examples are the `ca-bundle.trust.crt` files shipped by Fedora, RHEL and derivatives, and Amazon Linux, or the default bundle on NixOS and similar openSUSE per-CA files. Both the JDK and the OpenSSL/BoringSSL (`netty-tcnative`) SSL providers are affected, because the OpenSSL provider verifies through a JDK `X509TrustManager` built from the same parsed certificates. Bundles in the plain `CERTIFICATE` format are not affected. Affected versions are `netty-handler` up to 4.1.141.Final and 4.2.0.Final through 4.2.21.Final.  ---",
       "published": "2026-12-15T18:17:55.527",
-      "updated": "2026-12-17T16:18:24.627",
+      "updated": "2026-12-18T11:17:50.880",
       "cvss": 7.4,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
       "severity": "high",
@@ -191990,57 +191990,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-154579",
-      "aliases": [],
-      "title": "Rhacm2/multiclusterhub-rhel9: red hat advanced cluster management: privilege escalation via improper rbac aggregation",
-      "description": "A flaw was found in Red Hat Advanced Cluster Management for Kubernetes (RHACM) in the multiclusterhub-operator. During the window between operator installation and the first creation of the MulticlusterHub custom resource (CR), a user with namespace edit permissions can create the MulticlusterHub CR in a namespace they control, causing the operator to create its privileged resources in that namespace. This allows privilege escalation on affected clusters. Clusters with an existing MulticlusterHub CR are not affected, as the operator rejects creation of additional instances.",
-      "published": "2026-12-18T10:19:43.840Z",
-      "updated": "2026-12-18T10:19:43.840Z",
-      "cvss": 7.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
-      "severity": "high",
-      "cpes": [
-        "acm:2",
-        "acm:5"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 2",
-        "rhacm2/multiclusterhub-rhel9",
-        "Red Hat Red Hat Advanced Cluster Management for Kubernetes 5"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-154579",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2601232"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T10:37:37.809669+00:00",
-      "matched": [
-        "kubernetes"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 34.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 14.2
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-137987",
       "aliases": [],
       "title": "",
@@ -213394,6 +213343,52 @@
         "popularity": 14.0,
         "cvss": 14.2,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154579",
+      "aliases": [],
+      "title": "",
+      "description": "A flaw was found in Red Hat Advanced Cluster Management for Kubernetes (RHACM) in the multiclusterhub-operator. During the window between operator installation and the first creation of the MulticlusterHub custom resource (CR), a user with namespace edit permissions can create the MulticlusterHub CR in a namespace they control, causing the operator to create its privileged resources in that namespace. This allows privilege escalation on affected clusters. Clusters with an existing MulticlusterHub CR are not affected, as the operator rejects creation of additional instances.",
+      "published": "2026-12-18T11:17:56.733",
+      "updated": "2026-12-18T11:17:56.887",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-133354",
+        "https://access.redhat.com/security/cve/CVE-2026-154579",
+        "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2601232"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T10:37:37.809669+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 14.2
       },
       "ai_analysis": ""
     },
