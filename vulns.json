@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:37:51.383935+00:00",
+  "generated_at": "2026-12-19T23:07:32.293618+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -147197,6 +147197,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-154341",
+      "aliases": [],
+      "title": "Alt cert chain processing clears prior verification errors, yielding incorrect X509_V_OK",
+      "description": "When processing a cert chain with alt cert chain enabled, ASN_NO_SIGNER_E and ASN_SELF_SIGNED_E were properly ignored but cleared any previous verification errors stored on the ssl object. This caused applications using the OpenSSL pattern of checking the ssl object for errors after verification with SSL_get_verify_result() to get an incorrect X509_V_OK. This affects wolfSSL with --enable-opensslextra + --enable-altcertchains (e.g. nginx and Apple native trust store configurations). Affected wolfSSL versions are 4.1.0 through 5.9.4.",
+      "published": "2026-12-19T22:58:20.139Z",
+      "updated": "2026-12-19T22:58:20.139Z",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wolfSSL wolfSSL"
+      ],
+      "references": [
+        "https://github.com/wolfSSL/wolfssl/pull/12024"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-19T23:07:32.293618+00:00",
+      "matched": [
+        "openssl",
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 38.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 12.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-82490",
       "aliases": [],
       "title": "",
@@ -170874,6 +170921,51 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 0.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155377",
+      "aliases": [],
+      "title": "linuxkm pkcs1 sign stack buffer overflow via oversized digest length",
+      "description": "A flaw existed in the linuxkm (wolfSSL Linux kernel module) km_pkcs1_sign() and km_pkcs1pad_sign() implementations that could result in a kernel stack buffer overflow. The linuxkm pkcs1 sign implementations checked the input digest length was bounded by the RSA key size, but not that it matched exactly the specific digest size. If an attacker passed an oversized digest length via the Linux keyctl facility, then linuxkm pkcs1 sign would overwrite a 64-byte stack buffer in wc_EncodeSignature(). Only affects builds with --enable-linuxkm-lkcapi-register=all or --enable-linuxkm-lkcapi-register=rsa. Both the linuxkm pkcs1 implementations and wc_EncodeSignature() were hardened in the fix. The linuxkm code path affected is in wolfSSL versions 5.8.0 through 5.9.4.",
+      "published": "2026-12-19T22:55:31.615Z",
+      "updated": "2026-12-19T22:55:31.615Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wolfSSL wolfSSL"
+      ],
+      "references": [
+        "https://github.com/wolfSSL/wolfssl/pull/12107"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-19T23:07:32.293618+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 35.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 14.6
       },
       "ai_analysis": ""
     },
