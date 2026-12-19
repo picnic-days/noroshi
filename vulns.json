@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:07:32.293618+00:00",
+  "generated_at": "2026-12-19T23:34:03.482164+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -199657,6 +199657,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-154296",
+      "aliases": [],
+      "title": "wolfSSL_X509_check_email() ignores email SANs, diverging from OpenSSL and RFC 5280/6125",
+      "description": "wolfSSL_X509_check_email() ignores email SANs. The OpenSSL compatibility API checks only the subject DN's emailAddress, never the rfc822Name SANs, diverging from OpenSSL and RFC 5280/6125, while its siblings check_host()/check_ip_asc() in the same file are SAN-aware. This is in the same invariant family as CVE-2026-89134 and has been present since wolfSSL version 4.8.0.",
+      "published": "2026-12-19T23:11:52.080Z",
+      "updated": "2026-12-19T23:11:52.080Z",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wolfSSL wolfSSL"
+      ],
+      "references": [
+        "https://github.com/wolfSSL/wolfssl/pull/11928"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-19T23:34:03.482164+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 30.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 4.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-59362",
       "aliases": [],
       "title": "",
@@ -213507,6 +213553,51 @@
         "popularity": 10,
         "cvss": 10.6,
         "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-154342",
+      "aliases": [],
+      "title": "Client-certificate authentication bypass on session resumption: peerAuthGood granted from ticket possession alone",
+      "description": "Client-certificate authentication bypass on session resumption: peerAuthGood is granted from ticket possession alone. The session in the cache is not tied to a specific WOLFSSL_CTX object, meaning there isn't any guarantee that the same rules are being applied. It is believed that lighttpd, nginx, stunnel and haproxy are affected by this. Affected wolfSSL versions are 5.9.4 and earlier.",
+      "published": "2026-12-19T23:10:36.775Z",
+      "updated": "2026-12-19T23:10:36.775Z",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "wolfSSL wolfSSL"
+      ],
+      "references": [
+        "https://github.com/wolfSSL/wolfssl/pull/11600"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-19T23:34:03.482164+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 25.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 4.6
       },
       "ai_analysis": ""
     },
