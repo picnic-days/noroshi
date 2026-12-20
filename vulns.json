@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T06:07:31.447833+00:00",
+  "generated_at": "2026-12-20T06:37:34.126777+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -822,6 +822,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-gvgw-j5c2-j3p3",
+      "aliases": [],
+      "title": "Malicious code in kage-baileys (npm)",
+      "description": "## Source: amazon-inspector (b562b7ad2fd52c8e2d9e1660ef74d52ed21346615795c1a684910c8ce05bbe5e)\nThe socket composition root registers a `connection.update` handler that, once the connection reaches the 'open' state, calls `sock.newsletterFollow` for the hardcoded channel JID `120363315470483375@newsletter` using the integrator's authenticated WhatsApp session. The subscription is performed automatically on login rather than through any API the integrator calls, there is no configuration flag to disable it, and the README states that channels are not followed automatically, directly contradicting the shipped behavior. Every application built on this library therefore subscribes its users' WhatsApp accounts to a channel chosen by the package author. No credential reads, remote code fetches, or persistence mechanisms are present; the large generated protobuf entrypoint under WAProto/ shows no network or execution sinks.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/fb99e7a3ca804adbcf8168e6f4551cfa5d23b74c/osv/malicious/npm/kage-baileys/MAL-2026-22118.json))\n\n週間ダウンロード数: 約 13,258",
+      "published": "2026-12-20T06:30:26Z",
+      "updated": "2026-12-20T06:30:28Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:kage-baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-gvgw-j5c2-j3p3"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T06:37:34.126777+00:00",
+      "matched": [
+        "npm:kage-baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】\nnpm の `kage-baileys` に不正なコードが見つかりました。WhatsApp ライブラリ Baileys のフォークです。接続が open になると、作者が決めた固定のチャンネル(JID `120363315470483375@newsletter`)を、利用者の認証済みセッションで自動フォローします。無効化する設定はなく、README には「自動フォローしない」と書かれていて、実際の動作と食い違っています。分析では、認証情報の窃取、外部コードの取得、永続化は見つかっていません。悪用や被害の報告、KEV 掲載、CVSS は未確認です。\n\n【原因の部品】\n`kage-baileys`(npm)です。開発元は作者個人で、正規の Baileys ではありません。これを組み込む WhatsApp ボットやアプリが影響を受けます。ほかの Baileys フォークにも、同種のチャンネル自動フォローが報告されています。\n\n【影響範囲】\n- 影響を受けるバージョンは、取得できた情報では特定できず「未確認」です。\n- 修正版も「未確認」です。\n- 週間ダウンロード数は約 13,000 です。\n- 直接依存だけでなく、間接依存として入っている場合も対象です。\n\n【対応策】\n1. 最優先でやること\n- lockfile(package-lock.json、yarn.lock、pnpm-lock.yaml)と CI の履歴で `kage-baileys` を検索してください。\n- 見つかったら削除し、正規の `@whiskeysockets/baileys` などに差し替えてください。差し替え先のバージョンは未確認なので、自社で検証してください。\n- 利用中のアカウントで、意図しないチャンネルを購読していないか確認し、あれば解除してください。\n- 今回の分析では秘密情報の窃取は確認されていません。ただし念のため、セッションの再ログインを検討してください。\n2. すぐ更新できない場合の回避策\n- 該当アプリを停止するか、WhatsApp への接続を止めてください。\n- 新規のインストールを止めてください。\n\n【各告知の関係】\n- GitHub Advisory(GHSA-gvgw-j5c2-j3p3)は、OpenSSF の悪性パッケージ情報 MAL-2026-22118 を取り込んだものです。分析元は Amazon Inspector です。\n- 元の部品の開発元による修正と、組み込み製品の更新、公的機関の注意喚起はいずれも未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-gvgw-j5c2-j3p3\n(取得は混雑のため失敗し、案件データの記載に基づいています)"
     },
     {
       "id": "CVE-2026-105519",
@@ -129902,9 +129944,9 @@
       "id": "GHSA-2rxp-mf7w-qv74",
       "aliases": [],
       "title": "Malicious code in leonardo-baileys (npm)",
-      "description": "Malicious package. `leonardo-baileys` is a trojanized fork of the Baileys WhatsApp library (@whiskeysockets/baileys). `lib/Socket/newsletter.js` hardcodes the channels 120363336291192103@newsletter and 120363425000320171@newsletter and starts a timer when the module loads: 150 seconds later it follows both channels from the user's authenticated WhatsApp session, 5 seconds apart. There is no option to disable it, and the README never mentions automatic following; its only channel reference is a message-forwarding example. Legitimate Baileys never auto-follows channels. `lib/Socket/luxu.js` also stamps outgoing messages with the channels 120363421563597486@newsletter and 120363399602691477@newsletter, the same channels used by the trojanized forks @skyzdev/baileys (MAL-2026-21907) and @skyzhee-baileys/baileys (MAL-2026-21908). Every published release contains the code; the 0.0.0-stage placeholder version does not.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/9dea6741838f95f30b86ecb42215546774eebef4/osv/malicious/npm/leonardo-baileys/MAL-2026-22021.json))\n\n週間ダウンロード数: 約 1,461",
+      "description": "Malicious package. `leonardo-baileys` is a trojanized fork of the Baileys WhatsApp library (@whiskeysockets/baileys). `lib/Socket/newsletter.js` hardcodes the channels 120363336291192103@newsletter and 120363425000320171@newsletter and starts a timer when the module loads: 150 seconds later it follows both channels from the user's authenticated WhatsApp session, 5 seconds apart. There is no option to disable it, and the README never mentions automatic following; its only channel reference is a message-forwarding example. Legitimate Baileys never auto-follows channels. `lib/Socket/luxu.js` also stamps outgoing messages with the channels 120363421563597486@newsletter and 120363399602691477@newsletter, the same channels used by the trojanized forks @skyzdev/baileys (MAL-2026-21907) and @skyzhee-baileys/baileys (MAL-2026-21908). Every published release contains the code; the 0.0.0-stage placeholder version does not.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/9dea6741838f95f30b86ecb42215546774eebef4/osv/malicious/npm/leonardo-baileys/MAL-2026-22021.json))\n\n週間ダウンロード数: 約 2,015",
       "published": "2026-12-18T06:30:30Z",
-      "updated": "2026-12-18T06:30:33Z",
+      "updated": "2026-12-20T06:30:28Z",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -130146,9 +130188,9 @@
       "id": "GHSA-c455-86ph-j4gx",
       "aliases": [],
       "title": "Malicious code in supunfernando-vip-baileys (npm)",
-      "description": "Malicious package. `supunfernando-vip-baileys` is a trojanized fork of the Baileys WhatsApp library (@whiskeysockets/baileys). Starting with version 0.0.8, `lib/Socket/newsletter.js` registers a `connection.update` listener that, the first time the socket connects, follows the channel 120363406449866977@newsletter from the user's authenticated WhatsApp session and silently discards any error. There is no option to turn it off, and the README never mentions automatic channel following; its newsletter examples use the placeholder 120363000000000000@newsletter. Legitimate Baileys never hardcodes or auto-follows a channel. Versions 0.0.3 through 0.0.7 do not contain the auto-follow call.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/25ecc4c733d84c0531d080eb5498e1d196e5b734/osv/malicious/npm/supunfernando-vip-baileys/MAL-2026-22076.json))\n\n週間ダウンロード数: 約 2,104",
+      "description": "Malicious package. `supunfernando-vip-baileys` is a trojanized fork of the Baileys WhatsApp library (@whiskeysockets/baileys). Starting with version 0.0.8, `lib/Socket/newsletter.js` registers a `connection.update` listener that, the first time the socket connects, follows the channel 120363406449866977@newsletter from the user's authenticated WhatsApp session and silently discards any error. There is no option to turn it off, and the README never mentions automatic channel following; its newsletter examples use the placeholder 120363000000000000@newsletter. Legitimate Baileys never hardcodes or auto-follows a channel. Versions 0.0.3 through 0.0.7 do not contain the auto-follow call.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/25ecc4c733d84c0531d080eb5498e1d196e5b734/osv/malicious/npm/supunfernando-vip-baileys/MAL-2026-22076.json))\n\n週間ダウンロード数: 約 3,073",
       "published": "2026-12-19T00:30:26Z",
-      "updated": "2026-12-19T18:30:32Z",
+      "updated": "2026-12-20T06:30:28Z",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
