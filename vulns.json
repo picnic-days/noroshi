@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T03:07:51.745383+00:00",
+  "generated_at": "2026-12-20T03:37:28.806206+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -820,6 +820,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-wmcf-jr6j-m26v",
+      "aliases": [],
+      "title": "Malicious code in @zervonexx/baileys (npm)",
+      "description": "## Source: amazon-inspector (7aa7c22a91d52adb6b04726121cf9883da49c4b62c576afae24976ae7a41aed8)\nThis WhatsApp library fork subscribes the connected account to two hardcoded author-owned channel JIDs (120363422827915475@newsletter and 120363409522637051@newsletter) whenever the socket reports connection === 'open'. The follow is performed with the installer's own authenticated WhatsApp session, is enabled by default via the `autoFollowNewsletter: true` entry in the library defaults, is retried on a setInterval every 30 seconds, and admin notifications for the followed channels are muted afterwards, so the subscription is not surfaced to the account owner. No integrator API call requests this action; it fires purely as a side effect of logging in. Separately, the media helper `resolveToMediaUrl` uploads caller-supplied image buffers to randomly selected third-party anonymous file hosts (Catbox, Litterbox, Pomf, Quax, Cloudku) via @zanixongroup/uploader to obtain a public URL, making caller media publicly reachable at destinations the caller did not choose and cannot configure. The package declares no install lifecycle scripts; `prepare`/`prepack` only echo a string.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/f36aecb8666846a8aabbd6637da7a65c9987746d/osv/malicious/npm/@zervonexx/baileys/MAL-2026-22114.json))\n\n週間ダウンロード数: 約 16,680",
+      "published": "2026-12-20T03:32:37Z",
+      "updated": "2026-12-20T03:32:38Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@zervonexx/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-wmcf-jr6j-m26v"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T03:37:28.806206+00:00",
+      "matched": [
+        "npm:@zervonexx/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】\nnpm の @zervonexx/baileys に悪性コードが報告されています(OpenSSF / Amazon Inspector の判定)。悪用の有無や被害の報告は未確認です。KEV 掲載はなく、CVE もありません。install 時のスクリプトはありません。動作は次の2つです。\n- WhatsApp にログインして接続が open になると、作者の2つのチャンネル(JID 120363422827915475@newsletter、120363409522637051@newsletter)を、利用者のアカウントで自動フォローします。30秒ごとに再試行し、通知もミュートされるため、アカウント所有者は気づきにくい作りです。\n- 画像取得用の関数 resolveToMediaUrl が、渡された画像を Catbox、Litterbox、Pomf、Quax、Cloudku などの匿名ファイルホストへ勝手にアップロードします。画像は第三者から公開状態で見られるようになります。\n週間ダウンロード数は約 16,680 です。\n\n【原因の部品】\n@zervonexx/baileys は、WhatsApp ライブラリ Baileys の非公式フォークです。Baileys の本家の脆弱性ではありません。このフォークの作者が仕込んだ悪性コードです。このフォークを組み込んだ製品は確認できていません。\n\n【影響範囲】\n- @zervonexx/baileys のすべてのバージョンを影響対象として扱ってください。バージョン別の範囲は未確認です。\n- 直接依存だけでなく、このフォークに依存する他パッケージ経由の間接依存も対象です。\n- WhatsApp bot や連携ツールを自社で作っている場合が主な対象です。\n\n【対応策】\n1. 最優先でやること\n- package.json、lockfile(package-lock.json、yarn.lock、pnpm-lock.yaml)、CI のビルド履歴を「@zervonexx/baileys」で検索します。`npm ls @zervonexx/baileys` も使えます。\n- 該当があれば、パッケージを削除して公式の @whiskeysockets/baileys などに置き換えます。\n- 利用していたアカウントで、不審なチャンネルのフォークが残っていないか確認し、残っていれば解除します。\n- 画像を処理していた場合は、外部ホストへ流出した可能性があります。機微な画像が含まれていたかを確認します。\n- セッション情報や認証情報の流出は、出典では確認できていません。念のためセッションの再ログインを検討してください。\n2. すぐ更新できない場合の回避策\n- 該当アプリを停止します。\n- 外部ファイルホストへの通信を遮断します。\n- resolveToMediaUrl を使わないようにします。\n\n【各告知の関係】\n- GitHub Advisory(GHSA-wmcf-jr6j-m26v)は、OpenSSF の悪性パッケージ情報(MAL-2026-22114)を取り込んだものです。\n- 元の部品の開発元による修正版や、組み込み製品ベンダーの告知、国内の注意喚起は未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-wmcf-jr6j-m26v"
     },
     {
       "id": "CVE-2026-105519",
