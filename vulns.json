@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:15:27.559679+00:00",
+  "generated_at": "2026-12-20T23:37:33.495850+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -859,46 +859,6 @@
         "npm:kage-baileys"
       ],
       "match_type": "malware",
-      "tier": null,
-      "score": 90.0,
-      "level": "critical",
-      "score_breakdown": {},
-      "ai_analysis": ""
-    },
-    {
-      "id": "OUT-vercel-lvsvjh9pl9wm",
-      "aliases": [],
-      "title": "Vercel: Elevated CDN request and function errors",
-      "description": "Vercel の公式ステータスページに掲載された障害",
-      "published": "2026-12-20T20:19:12.102Z",
-      "updated": "2026-12-20T20:19:12.102Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://stspg.io/hpyv3rdptmv5"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "status:vercel"
-      ],
-      "category": "outage",
-      "resolved_at": "",
-      "first_seen": "2026-12-20T20:37:35.580101+00:00",
-      "matched": [
-        "vercel"
-      ],
-      "match_type": "status",
       "tier": null,
       "score": 90.0,
       "level": "critical",
@@ -119048,6 +119008,46 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-vercel-lvsvjh9pl9wm",
+      "aliases": [],
+      "title": "Vercel: Elevated CDN request and function errors",
+      "description": "Vercel の公式ステータスページに掲載された障害",
+      "published": "2026-12-20T20:19:12.102Z",
+      "updated": "2026-12-20T23:29:23.724Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/hpyv3rdptmv5"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:vercel"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-20T23:29:23.724Z",
+      "first_seen": "2026-12-20T20:37:35.580101+00:00",
+      "matched": [
+        "vercel"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "OUT-openai-01MA8FJX2WRMQ34T4AB3ATABZZ",
       "aliases": [],
       "title": "OpenAI: Elevated errors and latency across several APIs",
@@ -146209,6 +146209,54 @@
       "first_seen": "2026-12-19T00:07:29.567777+00:00",
       "matched": [
         "kubernetes"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 37.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156414",
+      "aliases": [],
+      "title": "FFmpeg 5.0 through 9.1 Heap Out-of-Bounds Access via morpho Filter Oversized Structure Input",
+      "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read and write vulnerability in compute_min_row() and compute_max_row() in libavfilter/vf_morpho.c that use the step between chord lengths of the structuring element as an offset and copy length within lookup table rows sized for the main input width. Attackers who supply a structure input wider than the main video to the morpho filter can make it read and write before the allocated lookup table rows in erosion, dilation and the derived modes, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:19:21.268Z",
+      "updated": "2026-12-20T23:19:21.268Z",
+      "cvss": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26781",
+        "https://github.com/FFmpeg/FFmpeg/commit/c9d616f7de73bc318f705b845616e70b1ce4e2c1",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_morpho.c#L370",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
       ],
       "match_type": "exact",
       "tier": 2,
@@ -176928,6 +176976,486 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156392",
+      "aliases": [],
+      "title": "FFmpeg 4.2 through 9.1 Use-After-Free via nlmeans_opencl Filter Failed Initialization",
+      "description": "FFmpeg 4.2 through 9.1 contains a use-after-free vulnerability in libavfilter/vf_nlmeans_opencl.c, where the CL_RELEASE_*() macros in libavfilter/opencl.h release OpenCL objects without clearing their handles, so after nlmeans_opencl_init() fails, filter_frame() calls clFinish() on the released command queue and uninit() releases the objects again. In builds with OpenCL support, attackers who supply video large enough to make a buffer allocation fail during initialization can trigger the use-after-free and double release inside the OpenCL driver, crashing the process.",
+      "published": "2026-12-20T23:18:01.970Z",
+      "updated": "2026-12-20T23:18:01.970Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26824",
+        "https://github.com/FFmpeg/FFmpeg/commit/250f0aa2c8a3b1d400f93f99d7b1b2c7a3fc2519",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_nlmeans_opencl.c#L374",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156398",
+      "aliases": [],
+      "title": "FFmpeg 4.3 through 9.1 Free of Uninitialized Pointer via deshake_opencl Filter Low Frame Rate",
+      "description": "FFmpeg 4.3 through 9.1 contains a free of an uninitialized pointer vulnerability in libavfilter/vf_deshake_opencl.c, where deshake_opencl_init() sizes the debug queue from the input frame rate times the smoothing multiplier truncated to an int, and filter_frame() does not check whether writing to and reading from that queue succeed. In builds with OpenCL support, attackers who supply video with a low declared frame rate to a deshake_opencl filter with debug enabled can make it read an uninitialized match structure and free the pointer it holds, or fail an assertion, crashing the process and possibly corrupting heap memory.",
+      "published": "2026-12-20T23:18:28.482Z",
+      "updated": "2026-12-20T23:18:28.482Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26824",
+        "https://github.com/FFmpeg/FFmpeg/commit/845b4386d2799b8ed857ecb90752497594ce4eb9",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_deshake_opencl.c#L1158",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156401",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Stack Buffer Overflow via chromakey_cuda Filter Alpha Plane Texture",
+      "description": "FFmpeg 5.1 through 9.1 contains a stack buffer overflow vulnerability in cudachromakey_process_internal() in libavfilter/vf_chromakey_cuda.c that creates a texture object for every input plane in a three-entry stack array, although YUVA420P input has four planes. In builds with CUDA support, attackers who supply YUVA420P video to the chromakey_cuda filter can make it write a texture handle past the array and later destroy that out-of-bounds handle, corrupting the stack and crashing the process.",
+      "published": "2026-12-20T23:18:40.175Z",
+      "updated": "2026-12-20T23:18:40.175Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26806",
+        "https://github.com/FFmpeg/FFmpeg/commit/36cf15c72bd02030728ac70cb5a2db0760763166",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_chromakey_cuda.c#L313",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156402",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Heap Buffer Overflow via avsynctest Source Low Frame Rate",
+      "description": "FFmpeg 5.1 through 9.1 contains a heap buffer overflow vulnerability in audio_frame() in libavfilter/src_avsynctest.c that allocates the audio for one video frame with a 64-bit sample count narrowed to int, while the write loop runs to the full count. Attackers who can set a very low framerate option on the avsynctest source, for example in a filtergraph built from untrusted text, can make the filter write far past the allocated audio buffer, corrupting heap memory and crashing the process.",
+      "published": "2026-12-20T23:18:43.672Z",
+      "updated": "2026-12-20T23:18:43.672Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/d405d5f8c830bfc675bdbce0ecb9539ddcad9fd3",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/src_avsynctest.c#L227",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156404",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Heap Buffer Overflow via siti Filter Buffer Size Overflow on 32-bit Builds",
+      "description": "FFmpeg 5.1 through 9.1 contains a heap buffer overflow vulnerability in config_input() in libavfilter/vf_siti.c that sizes the gradient and motion buffers from the frame dimensions without checking the multiplications for overflow. On builds with a 32-bit size_t, attackers who supply video of about 2^30 pixels to the siti filter can make the sizes wrap so that undersized buffers are allocated and then written past their end, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:18:50.302Z",
+      "updated": "2026-12-20T23:18:50.302Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26781",
+        "https://github.com/FFmpeg/FFmpeg/commit/7323bf25e958e792db040fad9aef7b6ad47fed0c",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_siti.c#L131",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156405",
+      "aliases": [],
+      "title": "FFmpeg through 9.1 Heap Buffer Overflow via afir Filter Partition Buffer Size Overflow",
+      "description": "FFmpeg through 9.1 contains a heap buffer overflow vulnerability in init_segment() in libavfilter/af_afir.c that allocates the partition buffers with the product of the block size and the number of partitions computed in a signed int. Attackers who supply a very long impulse response at a high sample rate to an afir filter configured with large partition sizes can make the product wrap so that an undersized buffer is allocated and later written past its end, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:18:53.140Z",
+      "updated": "2026-12-20T23:18:53.140Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/fbe56a14c9a03b6ed80a353ea335914ac66b135a",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_afir.c#L255",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156408",
+      "aliases": [],
+      "title": "FFmpeg 4.1 through 9.1 Heap Buffer Overflow via lensfun Filter Width Height Overflow",
+      "description": "FFmpeg 4.1 through 9.1 contains a heap buffer overflow vulnerability in config_props() in libavfilter/vf_lensfun.c that sizes the distortion coordinate map with the product of the link width and height computed in a signed int. In builds configured with liblensfun, attackers who can set the frame size reaching the filter, for example through the size options of an upstream filter, so that width times height exceeds INT_MAX can make the product wrap so that liblensfun writes coordinates past the undersized heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:19:03.109Z",
+      "updated": "2026-12-20T23:19:03.109Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26781",
+        "https://github.com/FFmpeg/FFmpeg/commit/f4a6f562c095b0e25190305b1f38a09fda6dadea",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_lensfun.c#L238",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156410",
+      "aliases": [],
+      "title": "FFmpeg 5.0 through 9.1 Heap Buffer Overflow via asoftclip Filter Oversampled Frame Size",
+      "description": "FFmpeg 5.0 through 9.1 contains a heap buffer overflow vulnerability in filter_frame() in libavfilter/af_asoftclip.c that computes the oversampled output frame size as the input sample count times the oversample factor in a signed int without an overflow check. Attackers who supply very large audio frames to an asoftclip filter configured with a high oversample value can make the product wrap so that an undersized output frame is allocated and then written past its end, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:19:10.123Z",
+      "updated": "2026-12-20T23:19:10.123Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/8b4e7f848a4ef9c2b7ad6ce7df1800d3cef377ec",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_asoftclip.c#L434",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156416",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Heap Out-of-Bounds Write via blurdetect Filter Chroma Block Count",
+      "description": "FFmpeg 5.1 through 9.1 contains a heap out-of-bounds write vulnerability in blurdetect_config_input() in libavfilter/vf_blurdetect.c that sizes the block score array from the luma dimensions with floor division, while calculate_blur() counts chroma blocks from rounded-up plane and block sizes. Attackers who supply subsampled video with odd dimensions to a blurdetect filter configured with explicit block sizes and chroma planes can make the filter write block scores past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:19:28.123Z",
+      "updated": "2026-12-20T23:19:28.123Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26781",
+        "https://github.com/FFmpeg/FFmpeg/commit/8eddd4b36fe2a296d9cd839be5b6b905880f439b",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_blurdetect.c#L117",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156417",
+      "aliases": [],
+      "title": "FFmpeg 8.0 through 9.1 Heap Buffer Overflow via whisper Filter Oversized Audio Frames",
+      "description": "FFmpeg 8.0 through 9.1 contains a heap buffer overflow vulnerability in filter_frame() in libavfilter/af_whisper.c that copies each whole input frame into the audio queue buffer, which is sized from the queue option, without checking that the frame fits. In builds configured with --enable-whisper, attackers who supply audio whose frames hold more samples than the configured queue, for example with a small queue value, can make the filter write past the heap buffer, corrupting heap memory and causing crashes or possibly code execution.",
+      "published": "2026-12-20T23:19:34.722Z",
+      "updated": "2026-12-20T23:19:34.722Z",
+      "cvss": 7.3,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/dbc0b0f50d290325e689bff447ef3b632652a005",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_whisper.c#L358",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-123908",
       "aliases": [],
       "title": "",
@@ -181548,6 +182076,150 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156407",
+      "aliases": [],
+      "title": "FFmpeg 5.0 through 9.1 Heap Out-of-Bounds Read via varblur Filter NaN Radius",
+      "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read vulnerability in the 32-bit float blur function in libavfilter/vf_varblur.c that converts each radius sample to an int without rejecting NaN, infinite or very large values. Attackers who supply a floating-point radius stream containing such values to the varblur filter can produce a radius that escapes the upper-bound clamps and indexes the summed-area table out of bounds, crashing the process or leaking heap memory into the output picture.",
+      "published": "2026-12-20T23:19:00.129Z",
+      "updated": "2026-12-20T23:19:00.129Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/db86ed61ebf2b9040e6ed404945d218f0d4c15f5",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_varblur.c#L163",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156412",
+      "aliases": [],
+      "title": "FFmpeg through 9.1 Heap Out-of-Bounds Read via deshake Filter Motion Search Block Rows",
+      "description": "FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in find_motion() in libavfilter/vf_deshake.c that ends its vertical block loop blocksize * 2 rows before the bottom of the search area while the SAD comparison reads 16 rows. Attackers who supply video to the deshake filter with default settings can make the motion search read past the end of the luma plane, crashing the process or feeding adjacent heap memory into the motion estimate.",
+      "published": "2026-12-20T23:19:15.695Z",
+      "updated": "2026-12-20T23:19:15.695Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/ee1a4781c2d19da201208cae28421c0d925ed995",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_deshake.c#L310",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156413",
+      "aliases": [],
+      "title": "FFmpeg 5.0 through 9.1 Heap Out-of-Bounds Read via segment Filter Maximum Timestamp",
+      "description": "FFmpeg 5.0 through 9.1 contains a heap out-of-bounds read vulnerability in activate() in libavfilter/f_segment.c that keeps advancing the current split point while the segment is finished without checking it against the number of points, although the last point is the INT64_MAX sentinel. Attackers who supply media with a frame timestamp of INT64_MAX to the segment or asegment filter in timestamps mode can make it read past the split point array and use an output index beyond the filter's outputs, crashing the process.",
+      "published": "2026-12-20T23:19:18.511Z",
+      "updated": "2026-12-20T23:19:18.511Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/f2d1d92f66170030fc51291fa5d8c3e9a51fb494",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/f_segment.c#L228",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-135726",
       "aliases": [],
       "title": "",
@@ -184119,6 +184791,54 @@
       "first_seen": "2026-12-20T16:37:50.974885+00:00",
       "matched": [
         "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156415",
+      "aliases": [],
+      "title": "FFmpeg 4.0 through 9.1 Uncontrolled Recursion via paletteuse Filter Fully Transparent Palette",
+      "description": "FFmpeg 4.0 through 9.1 contains an uncontrolled recursion vulnerability in load_colormap() in libavfilter/vf_paletteuse.c that ignores the failure of colormap_insert() when no palette entry is opaque enough, leaving a color tree whose root node refers to itself. Attackers who supply a palette in which every color is below the transparency threshold, together with video containing opaque pixels, can make colormap_nearest_node() recurse without end, exhausting the stack and crashing the process.",
+      "published": "2026-12-20T23:19:24.016Z",
+      "updated": "2026-12-20T23:19:24.016Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/846435084de501904fa897d780a4f8a3f05a665f",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_paletteuse.c#L675",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
       ],
       "match_type": "exact",
       "tier": 2,
@@ -188905,6 +189625,390 @@
         "popularity": 20,
         "cvss": 11.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156395",
+      "aliases": [],
+      "title": "FFmpeg 8.1 through 9.1 GPU Out-of-Bounds Read via scale_vulkan Debayer Shader Image Borders",
+      "description": "FFmpeg 8.1 through 9.1 contains an out-of-bounds read vulnerability in the debayer compute shader in libavfilter/vulkan/debayer.comp.glsl that loads the neighboring pixels of each 2x2 Bayer block without clamping their coordinates to the source image, so blocks at the image borders read outside it. In builds with Vulkan support, attackers who supply Bayer video to the scale_vulkan filter can make the shader read outside the source image, which is undefined because FFmpeg does not request robust image access, and can fault the GPU device or mix unintended GPU memory into the output.",
+      "published": "2026-12-20T23:18:18.962Z",
+      "updated": "2026-12-20T23:18:18.962Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26824",
+        "https://github.com/FFmpeg/FFmpeg/commit/18fcd804b62742f5ba297de60389df17ad0d80a9",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vulkan/debayer.comp.glsl#L43",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156396",
+      "aliases": [],
+      "title": "FFmpeg 4.3 through 9.1 Use of Uninitialized Variables via deshake_opencl Filter Alpha Plane",
+      "description": "FFmpeg 4.3 through 9.1 contains a use of uninitialized variable vulnerability in filter_frame() in libavfilter/vf_deshake_opencl.c that sets the per-plane transform and crop arguments only for the first three planes but processes every plane of the frame. In builds with OpenCL support, attackers who supply video in a four-plane format such as YUVA to the deshake_opencl filter can make it pass uninitialized transform and crop values to the OpenCL kernels, which can crash the process or make the kernels use unintended memory.",
+      "published": "2026-12-20T23:18:22.138Z",
+      "updated": "2026-12-20T23:18:22.138Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26824",
+        "https://github.com/FFmpeg/FFmpeg/commit/424b0b9d23269461a0ebc430bb1d4d98097d820a",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_deshake_opencl.c#L1519",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156399",
+      "aliases": [],
+      "title": "FFmpeg 6.0 through 9.1 GPU Out-of-Bounds Write via bilateral_cuda Filter Odd-Width Chroma",
+      "description": "FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in the bilateral_cuda filter in libavfilter/vf_bilateral_cuda.c and libavfilter/vf_bilateral_cuda.cu that derives the chroma subsampling ratio by dividing the luma width by the rounded-up chroma width, which gives 1 instead of 2 for odd widths. In builds with CUDA support, attackers who supply odd-width 4:2:0 video to the bilateral_cuda filter can make the kernel address chroma at full resolution and write past the chroma planes in GPU memory, corrupting other GPU allocations or faulting the CUDA context and crashing the process.",
+      "published": "2026-12-20T23:18:33.860Z",
+      "updated": "2026-12-20T23:18:33.860Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26806",
+        "https://github.com/FFmpeg/FFmpeg/commit/088e0c83d69c84d0db6f759538258718e6926cdc",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_bilateral_cuda.c#L285",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156400",
+      "aliases": [],
+      "title": "FFmpeg 6.0 through 9.1 GPU Out-of-Bounds Write via colorspace_cuda Filter Input Pitch",
+      "description": "FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in conv_cuda_convert() in libavfilter/vf_colorspace_cuda.c that launches the range conversion kernel with the input linesize as the pitch of both the source and the destination rows. In builds with CUDA support, attackers who supply video whose CUDA frames have a larger pitch than the filter's output frames to a colorspace_cuda filter that converts the color range can make the kernel write past the output allocation in GPU memory, corrupting other GPU allocations or faulting the CUDA context and crashing the process.",
+      "published": "2026-12-20T23:18:37.025Z",
+      "updated": "2026-12-20T23:18:37.025Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26806",
+        "https://github.com/FFmpeg/FFmpeg/commit/07639eaac41a2192aff608da1479aafff2014253",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_colorspace_cuda.c#L303",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156403",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Heap Out-of-Bounds Read via crossfeed Filter Short Last Block",
+      "description": "FFmpeg 5.1 through 9.1 contains a heap out-of-bounds read vulnerability in filter_frame() in libavfilter/af_crossfeed.c that processes a full block of samples even when the last input frame at the end of the stream is shorter than the block. Attackers who supply audio whose length is not a multiple of the block size to a crossfeed filter configured with a non-zero block_size can make the filter read past the end of the input frame, crashing the process or mixing adjacent heap memory into the output audio.",
+      "published": "2026-12-20T23:18:46.818Z",
+      "updated": "2026-12-20T23:18:46.818Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/eac213c1f8d84cf395f4be1845443cf8d9c001c1",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_crossfeed.c#L220",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156406",
+      "aliases": [],
+      "title": "FFmpeg 4.2 through 9.1 Out-of-Bounds Read via anlmdn Filter NaN Samples",
+      "description": "FFmpeg 4.2 through 9.1 contains an out-of-bounds read vulnerability in filter_channel() in libavfilter/af_anlmdn.c that lets a NaN distance pass both the clamp and the smoothing check and converts it to an unsigned weight table index. Attackers who supply floating-point audio containing NaN samples to the anlmdn filter can make it read far outside the weight table on platforms where that conversion yields a large value, such as riscv64, crashing the process.",
+      "published": "2026-12-20T23:18:56.247Z",
+      "updated": "2026-12-20T23:18:56.247Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/4786b060b6ea79c33f441e323e8fce1480b9ff68",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_anlmdn.c#L246",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156409",
+      "aliases": [],
+      "title": "FFmpeg 8.0 through 9.1 Out-of-Bounds Read via blackdetect Filter AVX2 Row Loads",
+      "description": "FFmpeg 8.0 through 9.1 contains an out-of-bounds read vulnerability in the AVX2 blackdetect functions in libavfilter/x86/vf_blackdetect.asm that load a full 32-byte vector at the end of each row and mask the excess bytes only afterwards, reading up to 31 bytes past the row. On x86 CPUs with AVX2, attackers who control the width of video analyzed by the blackdetect filter in an application that supplies frames without padding after the last row can make the filter read past the frame buffer, crashing the process.",
+      "published": "2026-12-20T23:19:07.618Z",
+      "updated": "2026-12-20T23:19:07.618Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/f7857c6d2c79587b8c85afffb7073a4d2fcf35c6",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/x86/vf_blackdetect.asm#L45",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156411",
+      "aliases": [],
+      "title": "FFmpeg through 9.1 Heap Out-of-Bounds Read via deshake Filter Zero Search Radius",
+      "description": "FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in find_block_motion() in libavfilter/vf_deshake.c that refines the less exhaustive search around the best match without clipping the candidate positions to the frame. Attackers who supply video to a deshake filter configured with search=less and a zero rx or ry search radius can make the SAD comparison read a block that starts before the luma plane, crashing the process or feeding adjacent heap memory into the motion estimate.",
+      "published": "2026-12-20T23:19:13.027Z",
+      "updated": "2026-12-20T23:19:13.027Z",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26785",
+        "https://github.com/FFmpeg/FFmpeg/commit/7b79d2bb82a774554d2d0f0efade9634b36c24a3",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_deshake.c#L219",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 11.6
       },
       "ai_analysis": ""
     },
@@ -209553,6 +210657,198 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-18T13:37:29.141995+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 24,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156393",
+      "aliases": [],
+      "title": "FFmpeg 4.2 through 9.1 GPU Memory Disclosure via yadif_cuda Filter Alpha Plane",
+      "description": "FFmpeg 4.2 through 9.1 contains a use of uninitialized memory vulnerability in filter() in libavfilter/vf_yadif_cuda.c that treats every plane after the first as chroma and deinterlaces the alpha plane of YUVA 4:2:0 frames with half its width and height. In builds with CUDA support, attackers who supply such video to the yadif_cuda filter and receive the output can obtain stale GPU memory from the uncleared output frame pool in the unwritten three quarters of the alpha plane.",
+      "published": "2026-12-20T23:18:05.579Z",
+      "updated": "2026-12-20T23:18:05.579Z",
+      "cvss": 2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26806",
+        "https://github.com/FFmpeg/FFmpeg/commit/b3bf18ba1228d8b04ac0a66c6e2346dde6f4636d",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_yadif_cuda.c#L182",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 24,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156394",
+      "aliases": [],
+      "title": "FFmpeg 5.1 through 9.1 Stack Memory Disclosure via remap_opencl Filter Fill Color",
+      "description": "FFmpeg 5.1 through 9.1 contains a use of uninitialized memory vulnerability in remap_opencl_process_frame() in libavfilter/vf_remap_opencl.c that sets only the first component of the per-plane fill color for multi-plane formats but passes the whole vector to the kernel. In builds with OpenCL support, attackers who supply map inputs with out-of-range coordinates to the remap_opencl filter on video with two-channel planes, such as NV12, and receive the output can obtain fragments of uninitialized stack memory in the filled pixels.",
+      "published": "2026-12-20T23:18:08.485Z",
+      "updated": "2026-12-20T23:18:08.485Z",
+      "cvss": 2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26824",
+        "https://github.com/FFmpeg/FFmpeg/commit/9e64295f91847c73265ae43540e84a0e7492b386",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_remap_opencl.c#L181",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 24,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156397",
+      "aliases": [],
+      "title": "FFmpeg 6.1 through 9.1 GPU Memory Disclosure via bwdif_cuda Filter Skipped Planes",
+      "description": "FFmpeg 6.1 through 9.1 contains a use of uninitialized memory vulnerability in filter() in libavfilter/vf_bwdif_cuda.c that indexes frame planes by component number instead of by the plane holding the component, so for formats such as GBRP and GBRAP, whose component order differs from their plane order, some output planes are never written. In builds with CUDA support, attackers who supply such video to the bwdif_cuda filter and receive the output can obtain stale GPU memory from the uncleared output frame pool, which may hold data from other frames.",
+      "published": "2026-12-20T23:18:25.599Z",
+      "updated": "2026-12-20T23:18:25.599Z",
+      "cvss": 2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26806",
+        "https://github.com/FFmpeg/FFmpeg/commit/a0707bc8a6aa6762897fe78b6acd6d3f01131198",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/vf_bwdif_cuda.c#L144",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
+      "matched": [
+        "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 24,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156418",
+      "aliases": [],
+      "title": "FFmpeg 8.0 through 9.1 JSON Injection via whisper Filter Unescaped Transcription Text",
+      "description": "FFmpeg 8.0 through 9.1 contains an improper output encoding vulnerability in run_transcription() in libavfilter/af_whisper.c that inserts the transcribed text into JSON records without escaping quotes, backslashes or control characters. In builds configured with --enable-whisper, attackers who supply speech audio to a whisper filter writing format=json output can make the transcript break out of the text string, producing malformed records or injecting forged fields and records into the output read by downstream applications.",
+      "published": "2026-12-20T23:19:31.054Z",
+      "updated": "2026-12-20T23:19:31.054Z",
+      "cvss": 2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "FFmpeg FFmpeg"
+      ],
+      "references": [
+        "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26715",
+        "https://github.com/FFmpeg/FFmpeg/commit/fbe24d0c9a93111d7e4f93b5d1808d37913e8b9e",
+        "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavfilter/af_whisper.c#L297",
+        "https://github.com/FFmpeg/FFmpeg"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T23:37:33.495850+00:00",
       "matched": [
         "ffmpeg"
       ],
