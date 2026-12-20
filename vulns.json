@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T00:37:33.318677+00:00",
+  "generated_at": "2026-12-20T01:07:33.840681+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -780,6 +780,46 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": "【状況】\nnpm の @expofp/floorplan が、OpenSSF の悪性パッケージ DB（MAL-2026-21920）と GitHub Advisory に「悪性コード」として登録されています。ただし、ツールのエラーで出典ページを取得できず、原文は未確認です。以下は案件データの記載だけに基づきます。\n- 記載された検知根拠（Amazon Inspector）は、悪性の実行経路を示していません。\n- 悪用の有無は未確認です。CVSS と KEV は該当なしです。\n- 誤検知の可能性があります。\n\n【原因の部品】\n- @expofp/floorplan（ExpoFP 社の展示会フロアプラン SDK）。週間DLは約2.1万です。\n- 依存の `particlesjs` が、レジストリ版ではなく個人の GitHub リポジトリ（evgenyt1/particles.js）を指しています。コミット固定も整合性検証もありません。リポジトリの中身が変わると、次回インストール時に別のコードが取り込まれます。\n- 同梱のブラウザ用バンドルは、console 出力とエラーイベントのログ、ホスト名、UA などを expofp.com 系のエンドポイントへ送信します。送信は同意確認が条件です。検知側はこれを自社テレメトリと判断しています。\n- 組み込み先の製品は未確認です。\n\n【影響範囲】\n- 影響バージョンと修正版は未確認です。\n- このパッケージを使う自社の Web サイトやアプリが対象です。間接依存も含みます。\n\n【対応策】\n1. 最優先でやること\n- lockfile（package-lock.json、yarn.lock、pnpm-lock.yaml）と CI のインストール履歴で、@expofp/floorplan と `evgenyt1/particles.js` を検索してください。\n- 使っていなければ対応は不要です。\n- 使っている場合は、次の作業をしてください。\n  - GitHub Advisory で影響バージョンを確認する。\n  - 該当バージョンのインストール履歴があれば、その CI やビルド端末の秘密情報（トークン、鍵）の再発行を検討する。\n  - ExpoFP 社に見解を確認する。\n2. すぐ更新できない場合の回避策\n- バージョンを固定し、`npm ci --ignore-scripts` を使ってください。\n- 問題の git 依存はレジストリ版へ置換するか、overrides で固定してください。\n- 送信先（sdk-telemetry/app/msg.expofp.com）への通信を、必要に応じて CSP やプロキシで制限してください。\n\n【各告知の関係】\n- OpenSSF malicious-packages：悪性パッケージとしての登録（MAL-2026-21920）。\n- GitHub Advisory：上記を取り込んだ告知（GHSA-fqh6-2frf-qhqj）。\n- 開発元や、組み込み製品ベンダー、国内機関の告知：未確認。\n\n【出典】\nhttps://github.com/advisories/GHSA-fqh6-2frf-qhqj"
+    },
+    {
+      "id": "OUT-openai-01MA8FJX2WRMQ34T4AB3ATABZZ",
+      "aliases": [],
+      "title": "OpenAI: Elevated errors and latency across several APIs",
+      "description": "OpenAI の公式ステータスページに掲載された障害",
+      "published": "2026-12-20T01:03:17Z",
+      "updated": "2026-12-20T01:03:17Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://status.openai.com"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:openai"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T01:07:33.840681+00:00",
+      "matched": [
+        "openai"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-105519",
