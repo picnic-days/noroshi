@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:07:27.929412+00:00",
+  "generated_at": "2026-12-20T16:37:50.974885+00:00",
   "items": [
     {
       "id": "CVE-2026-109618",
@@ -131466,6 +131466,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156311",
+      "aliases": [],
+      "title": "ProFTPD 1.3.10rc5 before 1.3.10rc7 mod_sftp Out-of-Bounds Read via Certificate Underflow",
+      "description": "ProFTPD 1.3.10rc5 before 1.3.10rc7 contains an integer underflow in the mod_sftp OpenSSH certificate parser that allows unauthenticated remote attackers to crash SFTP session processes. Attackers can send a publickey SSH_MSG_USERAUTH_REQUEST naming an existing user with a crafted ssh-ed25519-cert-v01@openssh.com blob, wrapping cert_datalen and triggering a heap out-of-bounds read and segmentation fault before signature checks.",
+      "published": "2026-12-20T16:14:26.154Z",
+      "updated": "2026-12-20T16:14:26.154Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "ProFTPD Project ProFTPD"
+      ],
+      "references": [
+        "https://github.com/proftpd/proftpd/pull/2573",
+        "https://github.com/proftpd/proftpd/commit/4c2d8280c087636ed653b5badc93d5bdd54b4b0a",
+        "https://github.com/proftpd/proftpd/commit/4c1c1e028842d42452eb9f2fff30602797f338a8",
+        "https://github.com/proftpd/proftpd/releases/tag/v1.3.10rc7",
+        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/certs.c#L374-L393",
+        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/msg.c#L347-L360",
+        "https://www.vulncheck.com/advisories/proftpd-1.3-10rc5-before-1.3-10rc7-mod-sftp-out-of-bounds-read-via-certificate-underflow"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 39.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 13.8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-123912",
       "aliases": [],
       "title": "",
@@ -143514,6 +143566,57 @@
       "first_seen": "2026-12-19T15:37:36.349678+00:00",
       "matched": [
         "jquery"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156301",
+      "aliases": [],
+      "title": "HeadlessX before 2.2.0 Default Credentials via Exposed PostgreSQL and Redis",
+      "description": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
+      "published": "2026-12-20T16:14:37.530Z",
+      "updated": "2026-12-20T16:14:37.530Z",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "saifyxpro HeadlessX"
+      ],
+      "references": [
+        "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
+        "https://github.com/saifyxpro/HeadlessX/commit/cb8155d6aba8b677132b0049dc5142afb95bbf76",
+        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/docker-compose.yml#L2-L26",
+        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/.env.example#L16-L29",
+        "https://www.vulncheck.com/advisories/headlessx-before-2.2.0-default-credentials-via-exposed-postgresql-and-redis"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "postgresql",
+        "redis"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -181097,6 +181200,106 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156332",
+      "aliases": [],
+      "title": "SQLite 3.52.0 before 3.55.0 Heap Buffer Overflow via qrfEscape() Integer Overflow",
+      "description": "SQLite 3.52.0 before 3.55.0 contains an integer overflow in qrfEscape() in ext/qrf/qrf.c that causes a heap buffer overflow in the sqlite3 command-line shell. In builds with an enlarged SQLITE_MAX_LENGTH, attackers can supply values with over a billion control characters to overwrite heap memory and crash the shell during -escape symbol output.",
+      "published": "2026-12-20T16:14:02.602Z",
+      "updated": "2026-12-20T16:14:02.602Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/600d2afed6",
+        "https://sqlite.org/src/info/3e6a95842ea14ca5",
+        "https://github.com/sqlite/sqlite/commit/e3e7f05ae4eac4816620bdfd405690b9731b6fc1",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/qrf/qrf.c#L774-L830",
+        "https://www.vulncheck.com/advisories/sqlite-3.52.0-before-3.55.0-heap-buffer-overflow-via-qrfescape-integer-overflow"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156335",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 Heap Buffer Over-Read in sqlite3Insert()",
+      "description": "SQLite before 3.55.0 built with SQLITE_ENABLE_HIDDEN_COLUMNS contains a heap buffer over-read in sqlite3Insert() caused by miscalculating the INTEGER PRIMARY KEY position. Attackers able to execute SQL can create tables with hidden columns preceding an INTEGER PRIMARY KEY and insert without a column list to read heap memory, corrupt rowids, or crash applications.",
+      "published": "2026-12-20T16:13:59.151Z",
+      "updated": "2026-12-20T16:13:59.151Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/8c41d47ab9",
+        "https://sqlite.org/src/info/0f62467761be5d8d",
+        "https://github.com/sqlite/sqlite/commit/c490851f1c38d0366870d0e1befbdf1028219f8b",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/insert.c#L1215-L1230",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-over-read-in-sqlite3insert"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-135726",
       "aliases": [],
       "title": "",
@@ -183420,6 +183623,254 @@
       "first_seen": "2026-12-12T18:57:49.649708+00:00",
       "matched": [
         "ffmpeg"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156182",
+      "aliases": [],
+      "title": "GNOME libxml2 through 2.15.4 NULL Pointer Dereference in xmlRegExecPushStringInternal()",
+      "description": "GNOME libxml2 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlRegExecPushStringInternal() in xmlregexp.c that reads exec->inputStack before it is allocated. Attackers who supply a pattern like a negated Unicode property class with fixed count to xmlRegexpCompile() and push strings via xmlRegExecPushString2() can crash the application, causing denial of service.",
+      "published": "2026-12-20T16:14:57.895Z",
+      "updated": "2026-12-20T16:14:57.895Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "GNOME libxml2"
+      ],
+      "references": [
+        "https://gitlab.gnome.org/GNOME/libxml2/-/issues/1256",
+        "https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.15.4/xmlregexp.c#L4032-4047",
+        "https://www.vulncheck.com/advisories/gnome-libxml2-through-2.15.4-null-pointer-dereference-in-xmlregexecpushstringinternal"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "libxml2"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156327",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 NULL Pointer Dereference via SHA1 Extension sha1_query()",
+      "description": "SQLite before 3.55.0 contains a NULL pointer dereference vulnerability in the sha1_query() function of the SHA1 extension that passes a stale blob length with a NULL pointer to hash_step(). Attackers able to execute SQL can set a low PRAGMA hard_heap_limit and hash a large zeroblob to trigger an invalid read and crash the host process.",
+      "published": "2026-12-20T16:14:08.189Z",
+      "updated": "2026-12-20T16:14:08.189Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/c818462d7e",
+        "https://sqlite.org/src/info/bd9d4b843f",
+        "https://github.com/sqlite/sqlite/commit/5264ae4cb8801292772bdb08851aa5f66260931b",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/misc/sha1.c#L393-L398",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-null-pointer-dereference-via-sha1-extension-sha1-query"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156328",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 Stack Exhaustion via R-Tree removeNode() Recursion",
+      "description": "SQLite before 3.55.0 with the R-Tree extension contains an uncontrolled recursion vulnerability in removeNode() and deleteCell() because fixLeafParent() does not bound parent chain length. Attackers can supply a crafted database whose %_parent shadow table chains thousands of nodes back to the root, causing stack overflow crashes when R-Tree rows are deleted.",
+      "published": "2026-12-20T16:14:07.119Z",
+      "updated": "2026-12-20T16:14:07.119Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/3b6b5163a0",
+        "https://sqlite.org/src/info/b6edb25b374b1464",
+        "https://github.com/sqlite/sqlite/commit/7bc8f5b4229500618e568e3e1f83b4c9ef9113ab",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/rtree/rtree.c#L2749-L2780",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/rtree/rtree.c#L2784-L2832",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-stack-exhaustion-via-r-tree-removenode-recursion"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156329",
+      "aliases": [],
+      "title": "SQLite 3.35.0 before 3.55.0 Stack Exhaustion via VACUUM execSql() Recursion",
+      "description": "SQLite 3.35.0 before 3.55.0 contains an uncontrolled recursion vulnerability in execSql() in src/vacuum.c that runs returned CRE or INS rows without verifying a SELECT. Attackers can supply a crafted database whose sqlite_schema holds a self-returning INSERT ... SELECT ... RETURNING statement, causing stack overflow and crash when VACUUM runs.",
+      "published": "2026-12-20T16:14:05.998Z",
+      "updated": "2026-12-20T16:14:05.998Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/dc362e6e71",
+        "https://sqlite.org/src/info/eca6785f35034acd",
+        "https://github.com/sqlite/sqlite/commit/7379e9243411a79b413267cb2420cdf38b49743e",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/vacuum.c#L32-L61",
+        "https://www.vulncheck.com/advisories/sqlite-3.35.0-before-3.55.0-stack-exhaustion-via-vacuum-execsql-recursion"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156334",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 Divide by Zero in FTS3 fts3EvalAverageDocsize()",
+      "description": "SQLite before 3.55.0 with FTS3 or FTS4 enabled contains a divide by zero vulnerability in fts3EvalAverageDocsize() that allows attackers to crash the process via crafted %_stat values. Attackers can supply a crafted FTS4 database with a negative document count to trigger a fatal integer division fault during MATCH query deferred phrase evaluation.",
+      "published": "2026-12-20T16:14:00.260Z",
+      "updated": "2026-12-20T16:14:00.260Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/d252a8316a",
+        "https://sqlite.org/src/info/0890bfc77a",
+        "https://github.com/sqlite/sqlite/commit/d0c118d9235e3facb483eb0919665fa5a867660b",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts3/fts3.c#L5013-L5058",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-divide-by-zero-in-fts3-fts3evalaveragedocsize"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
       ],
       "match_type": "exact",
       "tier": 2,
@@ -196528,6 +196979,156 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 15.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156330",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 Memory Leak via FTS5 sqlite3Fts5ExprAnd()",
+      "description": "SQLite before 3.55.0 with FTS5 enabled contains a memory leak in sqlite3Fts5ExprAnd() that fails to free the parser error message when combining two MATCH expressions fails. Attackers able to execute SQL can repeatedly submit rejected full-text queries, such as deeply chained NOT operators, to leak memory and increase host process memory use.",
+      "published": "2026-12-20T16:14:04.902Z",
+      "updated": "2026-12-20T16:14:04.902Z",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/4f8a7564af",
+        "https://sqlite.org/src/info/c91d44a869",
+        "https://github.com/sqlite/sqlite/commit/8e878f8774f0280a7eb62c50f87d904c8896daf2",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_expr.c#L457-L491",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-memory-leak-via-fts5-sqlite3fts5exprand"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 9.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156331",
+      "aliases": [],
+      "title": "SQLite 3.53.7 before 3.55.0 Memory Leak in sqlite3WhereRightJoinLoop() via RIGHT JOIN Limit",
+      "description": "SQLite 3.53.7 before 3.55.0 contains a memory leak in sqlite3WhereRightJoinLoop() that fails to free duplicated WHERE expressions when the nested RIGHT JOIN limit is exceeded. Attackers able to execute SQL can repeatedly submit queries with 100 or more nested RIGHT JOINs to leak memory and increase host process memory use.",
+      "published": "2026-12-20T16:14:03.788Z",
+      "updated": "2026-12-20T16:14:03.788Z",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/dfd26071e5",
+        "https://sqlite.org/src/info/2dc38f64c1a4967a",
+        "https://github.com/sqlite/sqlite/commit/5fcc3da9d353f49c8e1a4c59b2b4c8aa8587b57d",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/wherecode.c#L2940-L2976",
+        "https://www.vulncheck.com/advisories/sqlite-3.53.7-before-3.55.0-memory-leak-in-sqlite3whererightjoinloop-via-right-join-limit"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 9.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156333",
+      "aliases": [],
+      "title": "SQLite before 3.55.0 Memory Leak in FTS3 fts3EvalDeferredPhrase()",
+      "description": "SQLite before 3.55.0 with FTS3 or FTS4 enabled contains a memory leak in fts3EvalDeferredPhrase() in ext/fts3/fts3.c that fails to free the aPoslist position list on error. Attackers able to run full-text queries against a crafted FTS4 index under a restricted heap limit can trigger sqlite3Fts3DeferredTokenList() failures to leak memory on each failed query.",
+      "published": "2026-12-20T16:14:01.401Z",
+      "updated": "2026-12-20T16:14:01.401Z",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/30a43017d5",
+        "https://sqlite.org/src/info/05f0ce6ccc",
+        "https://github.com/sqlite/sqlite/commit/d60b63001e728dc68e255384c82e0e90c6ae0718",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts3/fts3.c#L4383-L4400",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-memory-leak-in-fts3-fts3evaldeferredphrase"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 9.6
       },
       "ai_analysis": ""
     },
