@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:07:34.301450+00:00",
+  "generated_at": "2026-12-21T15:37:32.619383+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -2805,7 +2805,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "まず references を読みます。【状況】\nCVE-2026-141778 は、Android 版 Chrome の Skia にあるメモリ解放後使用（UAF）の脆弱性です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。Chromium の深刻度は High、CVSS は 9.6 です。CISA KEV には未掲載で、悪用の確認は未確認です。EPSS は 0.7% です。\n\n【原因の部品】\n- 部品は Skia（2D 描画ライブラリ）で、開発元は Google です。\n- Chrome 本体の部品です。\n- Skia を組み込む他製品（Chromium 派生ブラウザ、Android WebView、Flutter など）への影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Android 版 Google Chrome の 158.0.8127.107 より前のバージョンが対象です。\n- 同じ Skia の脆弱性が Windows、Mac、Linux のデスクトップ版に影響するかは未確認です。\n- Chromium 派生ブラウザや WebView への影響は未確認です。\n\n【対応策】\n1. 最優先でやること\n- 業務用 Android 端末の Chrome を、Google Play または MDM で 158.0.8127.107 以降に更新してください。\n- MDM で Chrome のバージョンを棚卸しし、古い端末を洗い出してください。\n- Edge、Brave、Samsung Internet などの Chromium 派生ブラウザは、各ベンダーの更新を確認してください。\n2. すぐ更新できない場合の回避策\n- 確認できた回避策はありません。\n- 暫定対応として、未更新端末では信頼できないサイトの閲覧を控えてください。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ版）: Chrome 本体の修正告知です。158.0.8127.107/.108 を公開しており、229 件のセキュリティ修正を含みます。ただし本 CVE の個別記載は、取得した本文では見つかりませんでした。Android 版の告知は未確認です。\n- Chromium Issue 585389786: 課題票です。内容は未確認です。\n- 組み込み製品ベンダーや公的機関の注意喚起: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/585389786"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141785",
@@ -2856,7 +2856,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "Return shape is a string; parse it.【状況】Google は 2026年12月1日、Chrome 158 の Stable 更新で、ANGLE の Use after free（CVE-2026-141785、深刻度 High、CVSS 9.6）を修正しました。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.4% です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。\n\n【原因の部品】ANGLE は WebGL などの描画を担う Google 側の部品で、Chromium に組み込まれています。Chromium ベースの他ブラウザや Electron アプリへの影響、および各社の修正版の有無は未確認です。\n\n【影響範囲】\n- Android 版 Chrome の 158.0.8127.107 未満が対象です（CVE の記述による）。\n- デスクトップ版の告知は、修正版を Windows/Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 としています。ただし、この CVE がデスクトップ版にも影響するかは未確認です。\n- Android 版の修正バージョンと配信状況は、Android 向けの告知ページを確認できなかったため未確認です。\n- ChromeOS、Edge など他製品は未確認です。\n\n【対応策】\n1. 最優先でやること\n- 管理下の Android 端末で、Chrome を Google Play から 158.0.8127.107 以上に更新します。MDM で端末のバージョンを棚卸しします。\n- デスクトップの Chrome も 158.0.8127.107 以上に更新し、再起動します。ロールアウトは数日から数週間かけて行われます。\n2. すぐ更新できない場合の回避策\n- 公式の回避策は未確認です。\n- 更新が済むまでは、未知のサイトの閲覧を避けます。\n- 更新できない端末は、業務での利用を制限します。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ版 Stable 更新）：開発元の修正告知です。この CVE を一覧に載せています。\n- Chromium のバグチケット 577141997：同じ件の課題票です。詳細は制限されている可能性があります。\n- 他社製品の更新や国内の注意喚起：未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/577141997"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141796",
@@ -2907,7 +2907,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "Format differs; print robustly.【状況】CVE-2026-141796 は、Chrome の描画ライブラリ Skia にある use-after-free（解放済みメモリの再利用）です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。CVSS は 9.6 で、Chromium の重大度は High です。CISA KEV には未掲載です。EPSS は 0.4% です。悪用は確認できていません。ただし exploit_reference は true になっています。Google の社内報告（2026-11-02）で見つかった件です。\n\n【原因の部品】部品は Skia です。開発元は Google で、Chromium に組み込まれています。Skia を使う他の製品への影響や修正版の有無は、今回の出典では未確認です。\n\n【影響範囲】\n- Android 版 Chrome の 158.0.8127.107 より前が対象です。\n- 同じ修正ビルドは Windows と Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 で配信されています。デスクトップ版に影響するかは、説明文に Android とだけ書かれているため未確認です。\n- Chromium ベースの他ブラウザ（Edge など）や、Skia を組み込んだ他製品は未確認です。各ベンダーの告知を確認してください。\n- Android 版の Stable 告知ページは今回読めていません。Android 側の修正版の番号は、説明文の「158.0.8127.107 より前」以外は未確認です。\n\n【対応策】\n1. 最優先: 業務用 Android 端末の Chrome を Google Play で最新版に更新し、158.0.8127.107 以上か確認します。MDM で端末ごとのバージョンを確認し、更新を強制してください。\n2. 回避策: すぐ更新できない端末は、信頼できないサイトの閲覧を控えさせるか、業務での利用を一時的に止めます。個別の回避策は出典に記載がなく、未確認です。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ Stable 更新）: 開発元による修正告知です。本件を含む修正ビルドを案内しています。\n- Chromium のバグ票 580859133: 同じ件の課題管理票です。詳細は制限されている可能性があります。\n- 組み込み製品のベンダー告知や国内の注意喚起: 確認できていません（未確認）。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/580859133"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-148093",
@@ -6095,7 +6095,7 @@
         "tier1_critical": 15,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】Chrome の WebGPU 実装「Dawn」に境界外書き込みがあります。細工した HTML ページを開くと、サンドボックス外でコードを実行される恐れがあります。CVSS は 9.6、Chromium の深刻度は High です。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.7% です。Google の告知ページ(12/1 付)で CVE-2026-141777 の個別行は確認できませんでした。この点は未確認です。ただし、NVD 系のデータでは修正版が 158.0.8127.107 と示されています。\n\n【原因の部品】Dawn は Chromium プロジェクト(Google)の部品です。Dawn を組み込む主な製品は Chrome で、Chromium 系ブラウザの Edge も該当する可能性があります。Edge、Brave、Opera などへの影響は、各社の公表を未確認です。\n\n【影響範囲】\n- Windows 版 Chrome の 158.0.8127.107 より前が対象です。\n- Mac と Linux は、CVE の記載上は対象外です。\n- Edge は、Tenable が「158.0.4370.61 未満」を複数脆弱性の対象としています。この CVE が含まれるかは未確認です。\n\n【対応策】\n1. 最優先: Windows の Chrome を 158.0.8127.107 以降に更新し、再起動してください。確認は chrome://settings/help で行えます。社内展開は、管理コンソールや配布ツールで版数を確認してください。同じ更新に重大な修正が計 229 件含まれます。そのため、この CVE だけでなく更新自体を急いでください。\n2. 更新できない場合: 信頼できないサイトの閲覧を制限してください。可能なら WebGPU やハードウェアアクセラレーションの無効化を検討してください。ただし、この回避策の有効性は出典では未確認です。\n\n【各告知の関係】\n- 元の部品の修正: Chrome Releases が、Dawn を含む Chrome 158.0.8127.107/.108 の更新を告知しています。\n- 組み込み製品の更新: Edge など Chromium 系の対応は未確認です。各ベンダーの告知を確認してください。\n- 注意喚起: 国内の公的機関の告知は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://vulners.com/vulnrichment/VULNRICHMENT:CVE-2026-141777"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141870",
@@ -7872,6 +7872,56 @@
       "ssvc_exploitation": "",
       "epss": 0.00467,
       "epss_percentile": 0.4197,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 62.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141817",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Paint in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:42.147",
+      "updated": "2026-12-21T15:17:41.947",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584385833"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00366,
+      "epss_percentile": 0.32223,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -17633,6 +17683,55 @@
       "ssvc_exploitation": "",
       "epss": 0.00471,
       "epss_percentile": 0.42292,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.1,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148018",
+      "aliases": [],
+      "title": "",
+      "description": "Privilege elevation in FreezeDriedTabs in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass web origin policy via a crafted HTML page. (Chromium security severity: Low)",
+      "published": "2026-12-09T07:23:20.043",
+      "updated": "2026-12-21T15:07:40.000",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/583183583"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00547,
+      "epss_percentile": 0.47349,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -125276,6 +125375,48 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-5wcx-rrr9-wf5x",
+      "aliases": [],
+      "title": "Malware in @depaynika/baileys",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 2,113",
+      "published": "2026-12-21T15:10:21Z",
+      "updated": "2026-12-21T15:10:23Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@depaynika/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-5wcx-rrr9-wf5x"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:37:32.619383+00:00",
+      "matched": [
+        "npm:@depaynika/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -128840,52 +128981,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00478,
       "epss_percentile": 0.42907,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148018",
-      "aliases": [],
-      "title": "",
-      "description": "Privilege elevation in FreezeDriedTabs in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass web origin policy via a crafted HTML page. (Chromium security severity: Low)",
-      "published": "2026-12-09T07:23:20.043",
-      "updated": "2026-12-14T22:19:01.720",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/583183583"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00496,
-      "epss_percentile": 0.44211,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -197079,52 +197174,6 @@
       "references": [
         "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
         "https://issues.chromium.org/issues/582143775"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141817",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Paint in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:56.347Z",
-      "updated": "2026-12-08T23:45:56.347Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584385833"
       ],
       "exploit_ref": false,
       "kev": false,
