@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:37:26.808606+00:00",
+  "generated_at": "2026-12-21T20:07:48.717550+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -3309,7 +3309,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】Google が 2026/12/1 の Chrome 158 安定版更新（セキュリティ修正229件）で修正しました。この更新に CVE-2026-141841 が含まれます。Android 版 Chrome の ANGLE に境界外書き込みがあり、細工した HTML ページを開くとサンドボックス外でコードを実行される恐れがあります。CVSS は 9.6 で、Chromium の重大度は High です。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.4% です。\n\n【原因の部品】ANGLE（WebGL の呼び出しを Vulkan、OpenGL、Direct3D に変換する層）です。開発元は Google（Chromium）です。Chrome に組み込まれています。Chromium 系の他ブラウザ（Edge、Brave など）や WebView 経由の影響は未確認です。\n\n【影響範囲】Android 版 Chrome の 158.0.8127.107 より前のバージョンが対象です。デスクトップ版の記載は未確認です。デスクトップ版の更新は Windows/Mac が 158.0.8127.107/.108、Linux が .107 です。\n\n【対応策】\n1. 最優先: 業務端末や BYOD の Android で、Google Play から Chrome を 158.0.8127.107 以降に更新し、更新後にブラウザを再起動してください。MDM でバージョンを棚卸しします。配信は数日から数週間かけて段階的に行われるため、未配信の端末があります。デスクトップ版も同時に更新してください。\n2. 回避策: 公式の回避策は未確認です。更新できない間は、不審なリンクを開かない、WebGL を使う不要なサイトを避ける、といった運用で対応してください。\n\n【各告知の関係】\n- Google（元の部品の開発元）: Chrome Releases のデスクトップ版告知に CVE が載っています。Android 版は 158.0.8127.107 の告知が別にあります。\n- 組み込み製品の更新: Chromium 系の他ブラウザ（Edge など）の修正版は未確認です。\n- 注意喚起: 日本の国家サイバー統括室が、この更新の早急な適用を呼びかけていると報じられています。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/568903530"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141887",
@@ -3360,7 +3360,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】Android版Chromeの脆弱性です。ANGLEの状態検証不備が原因で、細工したHTMLページを開くとサンドボックス外で任意コードが実行される恐れがあります。Chromiumの深刻度は Critical、CVSSは9.6です。CISA KEVには未掲載で、悪用は未確認です。EPSSは0.44%です。PoC等の公開参照を示すフラグはありますが、内容は未確認です。\n\n【原因の部品】ANGLE(GPU向けグラフィックス変換層)です。開発元はGoogle/Chromiumです。ChromiumベースのブラウザやFreeBSDのchromiumパッケージも関連する可能性があります。ただし、他のブラウザやOSの修正版の有無は未確認です。\n\n【影響範囲】\n- Android版Google Chrome 158.0.8127.107より前のバージョンが対象です。\n- 脆弱性を示す記述はAndroid版のみです。デスクトップ版への影響は未確認です。\n- 他社のChromium系製品(Edge、Brave、WebView搭載アプリなど)は未確認です。\n\n【対応策】\n1. 最優先: 業務端末や私物端末のAndroid版Chromeを、Google Playで158.0.8127.107以降に更新してください。MDMでバージョンを棚卸しし、更新を強制してください。\n2. 更新できない場合: 信頼できないサイトの閲覧を控えてください。MDMで更新までの間のChrome利用を制限してください。\n※有効な個別の回避策は未確認です。\n\n【各告知の関係】\n- Google Chrome Releases(開発元): 修正版を告知しています。\n- 公的機関の注意喚起: 未確認です。\n- 組み込み製品ベンダー: FreeBSDなどがchromiumの修正を告知している形跡がありますが、詳細は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html (取得失敗のため本文は未確認)\nhttps://vulners.com/vulnrichment/VULNRICHMENT:CVE-2026-141887"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141844",
@@ -3411,7 +3411,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "Return shape varies; handle it.【状況】\nChrome の QUIC 実装に use-after-free(CVE-2026-141844、CWE-416)があります。細工した HTML ページを開くと、遠隔の攻撃者にサンドボックス外でコードを実行されるおそれがあります。Chromium の深刻度は High、CVSS は 9.6 です。CISA KEV には未掲載で、悪用は確認できていません。EPSS は 0.004 と低めです。\n\n【原因の部品】\nChromium の QUIC 実装で、開発元は Google です。Chromium ベースの他ブラウザ(Edge、Brave など)も同じコードを使いますが、各社の対応状況は未確認です。\n\n【影響範囲】\n- NVD の記述では、Android 版 Chrome の 158.0.8127.107 未満が対象です。\n- Google の Desktop 版の安定版告知(2026-12-01)にも、この CVE が修正項目として載っています。Desktop 版のリリースは Windows/Mac が 158.0.8127.107/.108、Linux が .107 です。\n- ただし、この告知は Desktop 版向けです。Desktop 版が影響を受けるかどうかは、告知からは判断できませんでした。Android 版専用の告知は確認できておらず、未確認です。\n- Chromium 派生ブラウザや組み込み製品の修正版は未確認です。\n\n【対応策】\n1. 最優先: Android 端末の Chrome を Google Play で 158.0.8127.107 以上に更新します。MDM で配布済みバージョンを確認してください。念のため Desktop 版も 158.0.8127.107 以上にそろえてください。\n2. 更新できない場合: 管理対象外の Web サイトの閲覧を控えてください。MDM で Chrome の更新を強制してください。個別の回避策は確認できていません。\n\n【各告知の関係】\n- Google Chrome Releases は、元の部品(Chromium)の修正を告知しています。これは Desktop 版の告知で、同じ CVE を掲載しています。\n- 公的機関の注意喚起と組み込み製品ベンダーの告知は、確認できていません。\n- issues.chromium.org のバグ票は、詳細が非公開の可能性があります。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://guide.sonatype.com/vulnerability/CVE-2026-141844"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141874",
@@ -3462,7 +3462,7 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】Windows版Chromeの「Views」にuse-after-free（解放後メモリ使用）の脆弱性があります。細工したHTMLページを開かせる手口で、サンドボックス外でのコード実行につながるおそれがあります。深刻度はCVSS 9.6で、Chromium基準ではHigh（高）です。CISA KEV（悪用済み脆弱性カタログ）には未掲載で、EPSSは0.4%です。悪用の有無は、Googleの告知では確認できませんでした（未確認）。\n\n【原因の部品】原因はChrome本体のViews（UI部品）です。外部ライブラリではありません。そのため、Chromiumを組み込んだEdgeなどへの影響は未確認です。\n\n【影響範囲】\n- Windows版Google Chromeの158.0.8127.107より前のバージョンが対象です。\n- Google公式ブログの安定版更新は、Windows/Macが158.0.8127.107/.108、Linuxが.107です。ただし、取得できた本文にこのCVE番号の記載は見つかりませんでした（未確認）。同じ更新の別CVEは多数確認できました。\n- ほかのChromium系ブラウザの修正版は未確認です。\n\n【対応策】\n1. 最優先: Windows端末のChromeを158.0.8127.107以降へ更新し、再起動します。確認は、メニューの「Chromeについて」で行います。社内管理なら、配布状況と未更新端末を確認します。\n2. すぐ更新できない場合: 不審なリンクやページを開かないよう周知します。重要端末ではChromeの使用を一時的に控えます。公式の回避策は未確認です。\n\n【各告知の関係】\n- Google Chrome Releases: 元の部品（Chrome本体）の修正版の告知です。\n- Chromiumの課題票: 詳細は制限されている可能性があり、内容は未確認です。\n- 組み込み製品のベンダー告知や国内の注意喚起: 確認できていません（未確認）。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/586246587"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141889",
@@ -7005,6 +7005,56 @@
         "epss": 0.1
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-153256",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in TabStrip in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-16T00:23:51.833",
+      "updated": "2026-12-21T19:37:25.987",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        "https://issues.chromium.org/issues/590269806"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00642,
+      "epss_percentile": 0.52438,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 74.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】Chrome の TabStrip に use-after-free(解放後使用)があります。細工した HTML ページを開かせる手口(ソーシャルエンジニアリング)で、サンドボックス外のコード実行につながる恐れがあります。CVSS は 9.6、Chromium 側の深刻度は High です。CISA KEV には未掲載で、EPSS は 0.64% です。悪用の有無は、公開情報では確認できていません。\n\nただし、出典の Chrome Releases(2026-12-15)の本文には、この CVE-2026-153256 と issue 590269806 の記載を見つけられませんでした。本文の取得結果が一部だけだった可能性があります。同じ TabStrip の UAF として CVE-2026-153220 は載っていますが、別の番号なので同一とは断定しません。\n\n【原因の部品】Google Chrome 本体(Chromium の TabStrip)です。ライブラリではなく、サードパーティ部品の問題でもありません。ただし、Chromium ベースの他ブラウザ(Edge など)への影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Chrome 159.0.8154.107 より前のバージョンが対象です。\n- 修正版は、Windows と Mac が 159.0.8154.107/.108、Linux が 159.0.8154.107 です。展開は数日から数週間かけて行われます。\n- Chromium ベースの他ブラウザや、Electron などの組み込み製品は未確認です。\n\n【対応策】\n1. 最優先は、全端末の Chrome を 159.0.8154.107 以上に更新し、再起動して適用することです。管理コンソールや資産管理ツールで、旧バージョンが残っている端末を洗い出してください。\n2. すぐ更新できない場合の回避策です。\n   - 不審なリンクや HTML ページを開かないよう、利用者に周知してください。\n   - 更新までは、重要な業務端末での未知のサイト閲覧を控えてください。\n   - Edge などの Chromium 系ブラウザは、各ベンダーの更新情報を確認してください。\n\n【各告知の関係】\n- Google(Chrome Releases): 開発元として、修正版 Chrome を告知しています。\n- Chromium の issue tracker: バグ票です。内容は公開制限中の可能性があります。\n- 他ブラウザのベンダーや公的機関の告知: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://issues.chromium.org/issues/590269806"
     },
     {
       "id": "CVE-2026-141870",
@@ -29052,53 +29102,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00642,
       "epss_percentile": 0.52435,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 50.3,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 19.2,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-153256",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in TabStrip in Google Chrome prior to 159.0.8154.107 allowed a remote attacker leveraging social engineering to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-16T00:23:51.833",
-      "updated": "2026-12-17T15:25:25.900",
-      "cvss": 9.6,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-        "https://issues.chromium.org/issues/590269806"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00642,
-      "epss_percentile": 0.52429,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -60143,6 +60146,64 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-135319",
+      "aliases": [],
+      "title": "",
+      "description": "Use of uninitialized resource in Windows SMB Client allows an unauthorized attacker to disclose information over a network.",
+      "published": "2026-12-08T18:22:30.480",
+      "updated": "2026-12-21T19:41:03.620",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135319"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00733,
+      "epss_percentile": 0.5618,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 10.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119847",
       "aliases": [],
       "title": "",
@@ -66747,6 +66808,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-142679",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Print Spooler Components allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:23:23.580",
+      "updated": "2026-12-21T19:38:08.797",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142679"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00333,
+      "epss_percentile": 0.28177,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.6,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-128282",
       "aliases": [],
       "title": "",
@@ -73264,6 +73382,55 @@
         "popularity": 30,
         "cvss": 14.2,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-135321",
+      "aliases": [],
+      "title": "",
+      "description": "Improper neutralization of special elements used in a command ('command injection') in Windows File Server Resource Management Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:22:30.690",
+      "updated": "2026-12-21T19:40:32.297",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135321"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01652,
+      "epss_percentile": 0.77872,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -87735,6 +87902,177 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122942",
+      "aliases": [],
+      "title": "",
+      "description": "Weak authentication in Push Message Routing Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:57.493",
+      "updated": "2026-12-21T20:00:07.413",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122942"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00255,
+      "epss_percentile": 0.17797,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-122953",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Application Virtualization allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:19:59.247",
+      "updated": "2026-12-21T19:55:38.793",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122953"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00276,
+      "epss_percentile": 0.20997,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-135322",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Routing and Remote Access Service (RRAS) allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:22:30.877",
+      "updated": "2026-12-21T19:39:19.550",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135322"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20017,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
       "matched": [
         "windows"
       ],
@@ -134203,6 +134541,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-21T19:37:26.808606+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124087",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Microsoft User Experience Virtualization (UE-V) allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:04.410",
+      "updated": "2026-12-21T19:53:25.090",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124087"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00318,
+      "epss_percentile": 0.2638,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T20:07:48.717550+00:00",
       "matched": [
         "windows"
       ],
