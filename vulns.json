@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T16:07:33.388075+00:00",
+  "generated_at": "2026-12-21T16:37:47.422170+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -714,6 +714,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-3mg2-mjmh-74cj",
+      "aliases": [],
+      "title": "Malware in @zervonexx/baileys",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 15,082",
+      "published": "2026-12-21T16:24:36Z",
+      "updated": "2026-12-21T16:24:43Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@zervonexx/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-3mg2-mjmh-74cj"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T16:37:47.422170+00:00",
+      "matched": [
+        "npm:@zervonexx/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】npm パッケージ @zervonexx/baileys にマルウェアが見つかり、GitHub Advisory(GHSA-3mg2-mjmh-74cj)と OSSF の MAL-2026-22114 に登録されています。インストールまたは実行した環境は、完全に侵害されたものとして扱ってください。悪用の有無や具体的な挙動、混入したバージョンは未確認です。GitHub の本文は取得できませんでした。週間ダウンロード数は約15,000です。\n\n【原因の部品】悪性パッケージそのものです。正規ライブラリの脆弱性ではなく、元の開発元や組み込み製品の修正版はありません。名前が似た別パッケージ @zervonex/baileys(MAL-2026-20362 / GHSA-j2m6-4cjj-vv5m)にも悪性判定が出ています。2件の関係(同一作者かなど)は未確認です。\n\n【影響範囲】@zervonexx/baileys を依存関係に含めて install または実行した開発PC、CI、サーバ。影響バージョンは未確認なので、全バージョンを対象にしてください。\n\n【対応策】\n1. 最優先でやること\n- package.json、package-lock.json、yarn.lock、pnpm-lock.yaml を `@zervonexx` で検索します。CI のビルド履歴やキャッシュ、コンテナイメージも調べます。\n- 該当した場合は、その端末を隔離し、別の端末から次の秘密情報をすべて再発行します。対象は npm トークン、GitHub トークン、SSH鍵、クラウド鍵、.env の内容、CI のシークレットです。\n- Baileys は WhatsApp 用ライブラリです。WhatsApp のセッション情報が端末にあれば、ログアウトさせて再連携してください。\n- パッケージを削除しても、マルウェアが消える保証はありません。端末は再構築(クリーンな状態から作り直し)を推奨します。\n- 異常な外部通信やログイン履歴がないか確認します。\n2. すぐ更新できない場合の回避策\n- 修正版はありません。lockfile から外し、正規の @whiskeysockets/baileys への置換を検討してください。ただし、その版が安全かは別途確認が必要です。\n- 当面は、該当パッケージを社内レジストリやCIでブロックしてください。\n\n【各告知の関係】\n- GitHub Advisory(GHSA-3mg2-mjmh-74cj)と OSSF(MAL-2026-22114)は、同じ悪性パッケージについて告知しています。\n- @zervonex/baileys の告知は別名のパッケージについてのものです。\n\n【出典】\nhttps://github.com/advisories/GHSA-3mg2-mjmh-74cj\nhttps://osv.dev/vulnerability/MAL-2026-22114"
     },
     {
       "id": "CVE-2026-105519",
@@ -6145,7 +6187,7 @@
         "tier1_critical": 15,
         "epss": 0.1
       },
-      "ai_analysis": "【状況】\nChrome のFileSystem機能にUse after free(解放後メモリ使用)の脆弱性があります。細工したHTMLページを開くと、サンドボックス外でコードが実行される恐れがあります。CVSSは9.6、Chromium側の重大度はHighです。悪用は未確認です。CISA KEVには未掲載で、EPSSは0.6%です。\n\n注意点が1つあります。Googleのリリースノート(2026/12/15)を取得しましたが、本文にCVE-2026-153255と課題番号589895021は見つかりませんでした。取得できたのは一部かもしれません。Chromeの修正版が出ていること自体は、このCVE記載の「159.0.8154.107より前」と整合します。ただし、このCVEがそのリリースで修正されたことまでは、出典で直接確認できていません。\n\n【原因の部品】\nGoogle Chrome(Chromium)のFileSystem。Chromiumを組み込んだ他製品も影響を受ける可能性があります。Edge、Brave、Electron製アプリなどです。これらの修正版の有無は未確認です。\n\n【影響範囲】\n- Google Chrome 159.0.8154.107より前のバージョンが対象です。\n- Chromium系ブラウザやElectron製アプリへの影響は未確認です。\n\n【対応策】\n1. 最優先: Chromeを159.0.8154.107以降へ更新し、再起動します。\n - Windows/Macは159.0.8154.107/.108、Linuxは159.0.8154.107です。\n - 配信は数日〜数週間かけて段階的に行われます。\n - 「chrome://settings/help」で手動確認し、MDMや資産管理で社内の旧バージョンを洗い出してください。\n2. 更新できない場合:\n - 信頼できないサイトの閲覧を控えてください。\n - Webフィルタで不審なサイトを制限してください。\n - 更新まで、ブラウザの再起動を促してください。\n\n【各告知の関係】\n- Google Chrome Releases: 開発元による修正版の告知です(159.0.8154.107)。\n- Chromiumの課題票(issues.chromium.org): 詳細は修正が行き渡るまで非公開の可能性があります。\n- 他社製Chromium系製品の告知や公的機関の注意喚起: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://issues.chromium.org/issues/589895021"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-141870",
@@ -14786,6 +14828,55 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 56.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-153253",
+      "aliases": [],
+      "title": "",
+      "description": "Race condition in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-16T00:23:51.460",
+      "updated": "2026-12-21T16:07:39.757",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        "https://issues.chromium.org/issues/592453996"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00473,
+      "epss_percentile": 0.42441,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
       "matched": [
         "chrome"
       ],
@@ -24663,6 +24754,55 @@
       "ssvc_exploitation": "",
       "epss": 0.00272,
       "epss_percentile": 0.20592,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 50.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 10.6,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141816",
+      "aliases": [],
+      "title": "",
+      "description": "Race condition in Loader in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:41.993",
+      "updated": "2026-12-21T16:15:58.527",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/580879655"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00235,
+      "epss_percentile": 0.15078,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -42323,53 +42463,6 @@
       "references": [
         "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
         "https://issues.chromium.org/issues/590863690"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00473,
-      "epss_percentile": 0.4248,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 47.7,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 16.6,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-153253",
-      "aliases": [],
-      "title": "",
-      "description": "Race condition in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-16T00:23:51.460",
-      "updated": "2026-12-17T15:25:25.590",
-      "cvss": 8.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-        "https://issues.chromium.org/issues/592453996"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -83160,6 +83253,61 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124107",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:07.477",
+      "updated": "2026-12-21T16:14:32.400",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124107"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00295,
+      "epss_percentile": 0.23392,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T16:37:47.422170+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-138050",
       "aliases": [],
       "title": "OpenAirInterface oai-cn5g-udr Nudr_DR mysql_db.cpp sql injection",
@@ -89792,6 +89940,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-18T19:37:29.352833+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124108",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows Problem Steps Recorder allows an authorized attacker to execute code with a physical attack.",
+      "published": "2026-12-08T18:20:07.723",
+      "updated": "2026-12-21T16:12:52.340",
+      "cvss": 6.6,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124108"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00372,
+      "epss_percentile": 0.32941,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T16:37:47.422170+00:00",
       "matched": [
         "windows"
       ],
@@ -109164,6 +109369,63 @@
         "popularity": 21.0,
         "cvss": 15.0,
         "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124104",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows Management Instrumentation allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:07.230",
+      "updated": "2026-12-21T16:33:51.203",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124104"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00414,
+      "epss_percentile": 0.37479,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T16:37:47.422170+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -152236,52 +152498,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141816",
-      "aliases": [],
-      "title": "",
-      "description": "Race condition in Loader in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:41.993",
-      "updated": "2026-12-15T18:17:54.737",
-      "cvss": 5.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/580879655"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.0027,
-      "epss_percentile": 0.20265,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 36.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 10.6,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-147405",
       "aliases": [],
       "title": "",
@@ -192542,7 +192758,7 @@
       "title": "",
       "description": "Redis 8.0.0 through 8.12.2 contains a use-after-free vulnerability in Vector Sets RDB deserialization that accepts duplicate HNSW node IDs in serialized payloads. Authenticated attackers can RESTORE a crafted payload, remove a node with VREM, then dereference the stale link with VLINKS to crash the server.",
       "published": "2026-12-21T15:38:36.957",
-      "updated": "2026-12-21T15:38:36.957",
+      "updated": "2026-12-21T16:17:21.683",
       "cvss": 7.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
