@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T15:37:32.619383+00:00",
+  "generated_at": "2026-12-21T16:07:33.388075+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -6096,6 +6096,56 @@
         "epss": 0.1
       },
       "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-153255",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in FileSystem in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-16T00:23:51.713",
+      "updated": "2026-12-21T16:06:55.747",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        "https://issues.chromium.org/issues/589895021"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00642,
+      "epss_percentile": 0.52438,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 74.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】\nChrome のFileSystem機能にUse after free(解放後メモリ使用)の脆弱性があります。細工したHTMLページを開くと、サンドボックス外でコードが実行される恐れがあります。CVSSは9.6、Chromium側の重大度はHighです。悪用は未確認です。CISA KEVには未掲載で、EPSSは0.6%です。\n\n注意点が1つあります。Googleのリリースノート(2026/12/15)を取得しましたが、本文にCVE-2026-153255と課題番号589895021は見つかりませんでした。取得できたのは一部かもしれません。Chromeの修正版が出ていること自体は、このCVE記載の「159.0.8154.107より前」と整合します。ただし、このCVEがそのリリースで修正されたことまでは、出典で直接確認できていません。\n\n【原因の部品】\nGoogle Chrome(Chromium)のFileSystem。Chromiumを組み込んだ他製品も影響を受ける可能性があります。Edge、Brave、Electron製アプリなどです。これらの修正版の有無は未確認です。\n\n【影響範囲】\n- Google Chrome 159.0.8154.107より前のバージョンが対象です。\n- Chromium系ブラウザやElectron製アプリへの影響は未確認です。\n\n【対応策】\n1. 最優先: Chromeを159.0.8154.107以降へ更新し、再起動します。\n - Windows/Macは159.0.8154.107/.108、Linuxは159.0.8154.107です。\n - 配信は数日〜数週間かけて段階的に行われます。\n - 「chrome://settings/help」で手動確認し、MDMや資産管理で社内の旧バージョンを洗い出してください。\n2. 更新できない場合:\n - 信頼できないサイトの閲覧を控えてください。\n - Webフィルタで不審なサイトを制限してください。\n - 更新まで、ブラウザの再起動を促してください。\n\n【各告知の関係】\n- Google Chrome Releases: 開発元による修正版の告知です(159.0.8154.107)。\n- Chromiumの課題票(issues.chromium.org): 詳細は修正が行き渡るまで非公開の可能性があります。\n- 他社製Chromium系製品の告知や公的機関の注意喚起: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html\nhttps://issues.chromium.org/issues/589895021"
     },
     {
       "id": "CVE-2026-141870",
@@ -17756,6 +17806,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-147944",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in Interstitials in Google Chrome prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
+      "published": "2026-12-09T07:23:04.893",
+      "updated": "2026-12-21T15:45:51.490",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/496306856"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00526,
+      "epss_percentile": 0.46088,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.1,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147961",
       "aliases": [],
       "title": "",
@@ -18727,6 +18826,55 @@
       "ssvc_exploitation": "",
       "epss": 0.00269,
       "epss_percentile": 0.19882,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-147940",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in CustomElements in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy into a privileged page via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:04.250",
+      "updated": "2026-12-21T15:46:37.323",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/553054858"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00316,
+      "epss_percentile": 0.26106,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -23707,6 +23855,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-147942",
+      "aliases": [],
+      "title": "",
+      "description": "Privilege elevation in Workers in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:04.573",
+      "updated": "2026-12-21T15:46:13.753",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/573252246"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00309,
+      "epss_percentile": 0.25243,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 51.2,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-137827",
       "aliases": [],
       "title": "",
@@ -26302,53 +26498,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00642,
       "epss_percentile": 0.52435,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 50.3,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 19.2,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-153255",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in FileSystem in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-16T00:23:51.713",
-      "updated": "2026-12-17T15:25:25.753",
-      "cvss": 9.6,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-        "https://issues.chromium.org/issues/589895021"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00642,
-      "epss_percentile": 0.52436,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -40006,6 +40155,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-148013",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in Bindings in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass web origin policy via a crafted Chrome extension. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:19.183",
+      "updated": "2026-12-21T15:45:26.120",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/577455288"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0031,
+      "epss_percentile": 0.25299,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 48.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-118146",
       "aliases": [],
       "title": "",
@@ -43616,57 +43813,6 @@
         "cvss": 17.0,
         "kev": 20,
         "epss": 0.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-156548",
-      "aliases": [],
-      "title": "Nginx UI before 2.9.0 Secure Session Step-Up Bypass via X-Node-ID Proxy",
-      "description": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
-      "published": "2026-12-21T14:28:36.131Z",
-      "updated": "2026-12-21T14:28:36.131Z",
-      "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "0xJacky nginx-ui"
-      ],
-      "references": [
-        "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-wggv-7fr9-wr6h",
-        "https://github.com/0xJacky/nginx-ui/commit/b6d5d39b2fb00d9e2f51b58d21e3114f84bd80e6",
-        "https://github.com/0xJacky/nginx-ui/releases/tag/v2.9.0",
-        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/proxy.go#L40-L115",
-        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/secure_session.go#L73-L78",
-        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/router/routers.go#L107",
-        "https://www.vulncheck.com/advisories/nginx-ui-before-2.9.0-secure-session-step-up-bypass-via-x-node-id-proxy"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-21T15:07:34.301450+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 47.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 17.4
       },
       "ai_analysis": ""
     },
@@ -62846,6 +62992,54 @@
       "ssvc_exploitation": "",
       "epss": 0.00308,
       "epss_percentile": 0.25172,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 10.6,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148097",
+      "aliases": [],
+      "title": "",
+      "description": "Race condition in Canvas in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:23:35.060",
+      "updated": "2026-12-21T15:46:50.900",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/580863819"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00235,
+      "epss_percentile": 0.15077,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -82909,6 +83103,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124109",
+      "aliases": [],
+      "title": "",
+      "description": "Stack-based buffer overflow in Windows Local Security Authority (LSA) allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:07.970",
+      "updated": "2026-12-21T15:37:58.150",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124109"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.2001,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T16:07:33.388075+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-138050",
       "aliases": [],
       "title": "OpenAirInterface oai-cn5g-udr Nudr_DR mysql_db.cpp sql injection",
@@ -86561,6 +86812,54 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-153254",
+      "aliases": [],
+      "title": "",
+      "description": "Origin validation error in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-16T00:23:51.583",
+      "updated": "2026-12-21T16:07:17.370",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        "https://issues.chromium.org/issues/574520172"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00253,
+      "epss_percentile": 0.1754,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T05:14:28.150020+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.6,
         "unauth_network": 5,
         "epss": 0.0
       },
@@ -93200,54 +93499,6 @@
         "popularity": 30,
         "cvss": 12.8,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-156530",
-      "aliases": [],
-      "title": "OpenPanel before 3.38.0 Webhook Template Sandbox Escape RCE via validate.ts",
-      "description": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
-      "published": "2026-12-21T12:53:59.523Z",
-      "updated": "2026-12-21T13:07:46.808Z",
-      "cvss": 9.4,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Openpanel-dev openpanel"
-      ],
-      "references": [
-        "https://github.com/Openpanel-dev/openpanel/security/advisories/GHSA-8vg5-8rxw-wx38",
-        "https://www.vulncheck.com/advisories/openpanel-before-3.38.0-webhook-template-sandbox-escape-rce-via-validate-ts"
-      ],
-      "exploit_ref": true,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "poc",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-21T13:07:32.202284+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 42.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.8,
-        "rce": 5,
-        "exploit_ref": 5
       },
       "ai_analysis": ""
     },
@@ -100703,52 +100954,6 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 12.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-147942",
-      "aliases": [],
-      "title": "",
-      "description": "Privilege elevation in Workers in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:04.573",
-      "updated": "2026-12-15T17:17:53.337",
-      "cvss": 8.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/573252246"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00308,
-      "epss_percentile": 0.25159,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 42.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 16.2,
-        "unauth_network": 5,
-        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -128958,52 +129163,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-147944",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in Interstitials in Google Chrome prior to 159.0.8154.58 allowed a remote attacker who had compromised the renderer process to bypass system access restrictions via a crafted HTML page. (Chromium security severity: Low)",
-      "published": "2026-12-09T07:23:04.893",
-      "updated": "2026-12-14T23:17:58.653",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/496306856"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00478,
-      "epss_percentile": 0.42907,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148090",
       "aliases": [],
       "title": "",
@@ -129672,98 +129831,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00313,
       "epss_percentile": 0.25893,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-147940",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in CustomElements in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy into a privileged page via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:04.250",
-      "updated": "2026-12-15T18:17:56.957",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/553054858"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00313,
-      "epss_percentile": 0.25893,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148013",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in Bindings in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass web origin policy via a crafted Chrome extension. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:19.183",
-      "updated": "2026-12-14T23:17:59.297",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/577455288"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00289,
-      "epss_percentile": 0.22813,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -134422,6 +134489,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156548",
+      "aliases": [],
+      "title": "",
+      "description": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
+      "published": "2026-12-21T15:38:34.023",
+      "updated": "2026-12-21T15:38:34.200",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/proxy.go#L40-L115",
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/secure_session.go#L73-L78",
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/router/routers.go#L107",
+        "https://github.com/0xJacky/nginx-ui/commit/b6d5d39b2fb00d9e2f51b58d21e3114f84bd80e6",
+        "https://github.com/0xJacky/nginx-ui/releases/tag/v2.9.0",
+        "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-wggv-7fr9-wr6h",
+        "https://www.vulncheck.com/advisories/nginx-ui-before-2.9.0-secure-session-step-up-bypass-via-x-node-id-proxy"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 17.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-141121",
       "aliases": [],
       "title": "",
@@ -137249,7 +137365,7 @@
       "title": "",
       "description": "AVideo before 29.11.0 contains a cross-site scripting vulnerability where anonymous socket clients relay forged socketLiveONCallback messages whose html reaches jQuery's element constructor. Attackers can obtain an anonymous WebSocket token and broadcast crafted markup to run JavaScript in every open page including admins, enabling account takeover and plugin-based code execution.",
       "published": "2026-12-20T21:16:49.183",
-      "updated": "2026-12-20T21:16:49.343",
+      "updated": "2026-12-21T15:37:14.990",
       "cvss": 9.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "critical",
@@ -137258,15 +137374,16 @@
       "vendor_products": [],
       "references": [
         "https://github.com/WWBN/AVideo/security/advisories/GHSA-6hmv-7wwx-cgch",
-        "https://www.vulncheck.com/advisories/avideo-before-29.11.0-cross-site-scripting-via-forged-yptsocket-live-callbacks"
+        "https://www.vulncheck.com/advisories/avideo-before-29.11.0-cross-site-scripting-via-forged-yptsocket-live-callbacks",
+        "https://github.com/WWBN/AVideo/security/advisories/GHSA-6hmv-7wwx-cgch"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00797,
-      "epss_percentile": 0.58313,
+      "epss": 0.00766,
+      "epss_percentile": 0.57337,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -152115,52 +152232,6 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 6.6
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148097",
-      "aliases": [],
-      "title": "",
-      "description": "Race condition in Canvas in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:23:35.060",
-      "updated": "2026-12-15T18:17:57.733",
-      "cvss": 5.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/580863819"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00263,
-      "epss_percentile": 0.19038,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 36.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 10.6,
-        "unauth_network": 5,
-        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -169496,52 +169567,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-153254",
-      "aliases": [],
-      "title": "",
-      "description": "Origin validation error in Downloads in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to obtain cross-origin data via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-16T00:23:51.583",
-      "updated": "2026-12-16T18:19:09.920",
-      "cvss": 4.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
-        "https://issues.chromium.org/issues/574520172"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00258,
-      "epss_percentile": 0.18302,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T05:14:28.150020+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 34.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 8.6,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-153259",
       "aliases": [],
       "title": "",
@@ -171759,55 +171784,6 @@
         "popularity": 30,
         "cvss": 4.2,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-156562",
-      "aliases": [],
-      "title": "Redis 8.0.0 through 8.12.2 Use-After-Free via Vector Set RESTORE",
-      "description": "Redis 8.0.0 through 8.12.2 contains a use-after-free vulnerability in Vector Sets RDB deserialization that accepts duplicate HNSW node IDs in serialized payloads. Authenticated attackers can RESTORE a crafted payload, remove a node with VREM, then dereference the stale link with VLINKS to crash the server.",
-      "published": "2026-12-21T14:28:20.440Z",
-      "updated": "2026-12-21T14:28:20.440Z",
-      "cvss": 7.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "redis redis"
-      ],
-      "references": [
-        "https://github.com/redis/redis/issues/15385",
-        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2593-L2625",
-        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2771-L2783",
-        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/vset.c#L2145-L2162",
-        "https://www.vulncheck.com/advisories/redis-8.0.0-through-8.12.2-use-after-free-via-vector-set-restore"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-21T15:07:34.301450+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 34.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 14.2
       },
       "ai_analysis": ""
     },
@@ -178438,6 +178414,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156530",
+      "aliases": [],
+      "title": "",
+      "description": "OpenPanel before 3.38.0 contains a sandbox escape vulnerability in the webhook JavaScript template validator that allows project members with write access to execute host-realm code. Attackers can shadow globalThis and Reflect via callback parameters and rebind built-ins under allowlisted method names to reach the host Function, executing commands and reading worker database, ClickHouse and Redis credentials.",
+      "published": "2026-12-21T15:38:29.290",
+      "updated": "2026-12-21T15:38:30.400",
+      "cvss": 9.4,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/Openpanel-dev/openpanel/security/advisories/GHSA-8vg5-8rxw-wx38",
+        "https://www.vulncheck.com/advisories/openpanel-before-3.38.0-webhook-template-sandbox-escape-rce-via-validate-ts",
+        "https://github.com/Openpanel-dev/openpanel/security/advisories/GHSA-8vg5-8rxw-wx38"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T13:07:32.202284+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 32.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147856",
       "aliases": [],
       "title": "",
@@ -180665,7 +180686,7 @@
       "title": "",
       "description": "Snipe-IT before 8.8.1 contains an algorithmic complexity vulnerability in Api\\ImportController::store that allows users with the import permission to exhaust CPU through quadratic duplicate-header checking. Attackers can repeatedly submit small CSV files with thousands of unique columns to occupy PHP-FPM workers for seconds each, degrading worker pool availability.",
       "published": "2026-12-20T21:17:08.010",
-      "updated": "2026-12-20T21:17:08.173",
+      "updated": "2026-12-21T15:37:42.647",
       "cvss": 5.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -180682,8 +180703,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00451,
-      "epss_percentile": 0.40738,
+      "epss": 0.0033,
+      "epss_percentile": 0.2787,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -180696,12 +180717,12 @@
       ],
       "match_type": "keyword",
       "tier": 1,
-      "score": 31.7,
+      "score": 31.6,
       "level": "medium",
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 10.6,
-        "epss": 0.1
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -180711,7 +180732,7 @@
       "title": "",
       "description": "Snipe-IT before 8.8.1 contains a denial of service vulnerability in ImageUploadRequest that allows authenticated users to exhaust memory by uploading images without dimension limits. Attackers can submit small, highly compressed PNG, GIF, JPEG, or BMP files with huge declared dimensions, forcing Intervention Image to allocate massive pixel buffers and exhaust PHP-FPM workers.",
       "published": "2026-12-20T21:17:08.777",
-      "updated": "2026-12-20T21:17:08.943",
+      "updated": "2026-12-21T15:37:43.907",
       "cvss": 5.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -180728,8 +180749,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00451,
-      "epss_percentile": 0.40738,
+      "epss": 0.0033,
+      "epss_percentile": 0.2787,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -180742,12 +180763,12 @@
       ],
       "match_type": "keyword",
       "tier": 1,
-      "score": 31.7,
+      "score": 31.6,
       "level": "medium",
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 10.6,
-        "epss": 0.1
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -191815,18 +191836,16 @@
     {
       "id": "CVE-2026-141174",
       "aliases": [],
-      "title": "SQL Injection in qcadoo MES",
+      "title": "",
       "description": "qcadoo MES is vulnerable to SQL Injection via the sidx parameter in the documentPositions endpoint.  The sidx value from the HTTP request is placed into an SQL query without validation. An authenticated attacker with any account, including one without warehouse-related roles, can inject SQL and read arbitrary data from the PostgreSQL database, including password hashes, order, recipe and inventory data. Injected SQL can also delay responses, causing denial of service.\n\n\nThis issue was fixed in version 3.2.3.",
-      "published": "2026-12-21T13:35:25.453Z",
-      "updated": "2026-12-21T13:35:25.453Z",
+      "published": "2026-12-21T15:35:57.660",
+      "updated": "2026-12-21T15:35:57.660",
       "cvss": 7.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Qcadoo qcadoo MES"
-      ],
+      "vendor_products": [],
       "references": [
         "https://cert.pl/posts/2026/12/CVE-2026-141174"
       ],
@@ -191839,7 +191858,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -191860,18 +191879,16 @@
     {
       "id": "CVE-2026-141176",
       "aliases": [],
-      "title": "SQL Injection in qcadoo MES",
+      "title": "",
       "description": "qcadoo MES is vulnerable to SQL injection through the names of attribute filter parameters (attrs.*) of the documentPositions endpoint. A crafted parameter name is placed into an SQL query without proper sanitization. An authenticated attacker with any account, including one without warehouse permissions, can perform blind SQL injection and read arbitrary data from the PostgreSQL database.\n\n\nThis issue was fixed in version 3.2.3.",
-      "published": "2026-12-21T13:35:36.899Z",
-      "updated": "2026-12-21T13:35:36.899Z",
+      "published": "2026-12-21T15:35:58.013",
+      "updated": "2026-12-21T15:35:58.013",
       "cvss": 7.2,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Qcadoo qcadoo MES"
-      ],
+      "vendor_products": [],
       "references": [
         "https://cert.pl/posts/2026/12/CVE-2026-141174"
       ],
@@ -191884,7 +191901,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -192516,6 +192533,53 @@
         "popularity": 14.0,
         "cvss": 14.2,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156562",
+      "aliases": [],
+      "title": "",
+      "description": "Redis 8.0.0 through 8.12.2 contains a use-after-free vulnerability in Vector Sets RDB deserialization that accepts duplicate HNSW node IDs in serialized payloads. Authenticated attackers can RESTORE a crafted payload, remove a node with VREM, then dereference the stale link with VLINKS to crash the server.",
+      "published": "2026-12-21T15:38:36.957",
+      "updated": "2026-12-21T15:38:36.957",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2593-L2625",
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2771-L2783",
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/vset.c#L2145-L2162",
+        "https://github.com/redis/redis/issues/15385",
+        "https://www.vulncheck.com/advisories/redis-8.0.0-through-8.12.2-use-after-free-via-vector-set-restore"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 14.2
       },
       "ai_analysis": ""
     },
@@ -194042,7 +194106,7 @@
       "title": "",
       "description": "SQLite before 3.55.0 contains a NULL pointer dereference vulnerability in the sha1_query() function of the SHA1 extension that passes a stale blob length with a NULL pointer to hash_step(). Attackers able to execute SQL can set a low PRAGMA hard_heap_limit and hash a large zeroblob to trigger an invalid read and crash the host process.",
       "published": "2026-12-21T09:50:57.457",
-      "updated": "2026-12-21T09:50:57.630",
+      "updated": "2026-12-21T15:38:09.757",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -194062,8 +194126,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00216,
+      "epss_percentile": 0.12358,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -194080,7 +194144,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 13.6
+        "cvss": 13.6,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -194862,23 +194927,16 @@
     {
       "id": "CVE-2026-156504",
       "aliases": [],
-      "title": "Github.com/cri-o/crio-credential-provider: crio-credential-provider: tls certificate verification disabled while sending service-account token to the kubernetes api server",
+      "title": "",
       "description": "A flaw was found in crio-credential-provider, where TLS certificate verification is disabled while communicating with the Kubernetes API server. An adjacent-network attacker could intercept the connection and expose or modify service-account credential data.",
-      "published": "2026-12-21T14:48:46.706Z",
-      "updated": "2026-12-21T14:48:46.706Z",
+      "published": "2026-12-21T15:38:28.887",
+      "updated": "2026-12-21T15:38:29.040",
       "cvss": 6.8,
       "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
       "severity": "medium",
-      "cpes": [
-        "openshift:4",
-        "openshift:5"
-      ],
+      "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Red Hat Red Hat OpenShift Container Platform 4",
-        "ose-crio-credential-provider",
-        "Red Hat Red Hat OpenShift Container Platform 5"
-      ],
+      "vendor_products": [],
       "references": [
         "https://access.redhat.com/security/cve/CVE-2026-156504",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2604076"
@@ -194892,7 +194950,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -203214,7 +203272,7 @@
       "title": "",
       "description": "SQLite before 3.55.0 with FTS5 enabled contains a memory leak in sqlite3Fts5ExprAnd() that fails to free the parser error message when combining two MATCH expressions fails. Attackers able to execute SQL can repeatedly submit rejected full-text queries, such as deeply chained NOT operators, to leak memory and increase host process memory use.",
       "published": "2026-12-21T09:50:58.080",
-      "updated": "2026-12-21T09:50:58.257",
+      "updated": "2026-12-21T15:38:11.023",
       "cvss": 4.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -203234,8 +203292,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0021,
+      "epss_percentile": 0.11487,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -203252,7 +203310,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 9.6
+        "cvss": 9.6,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -203310,7 +203369,7 @@
       "title": "",
       "description": "SQLite before 3.55.0 with FTS3 or FTS4 enabled contains a memory leak in fts3EvalDeferredPhrase() in ext/fts3/fts3.c that fails to free the aPoslist position list on error. Attackers able to run full-text queries against a crafted FTS4 index under a restricted heap limit can trigger sqlite3Fts3DeferredTokenList() failures to leak memory on each failed query.",
       "published": "2026-12-21T09:50:58.703",
-      "updated": "2026-12-21T09:50:58.883",
+      "updated": "2026-12-21T15:38:13.363",
       "cvss": 4.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -203330,8 +203389,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.0021,
+      "epss_percentile": 0.11486,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -203348,7 +203407,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 9.6
+        "cvss": 9.6,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
