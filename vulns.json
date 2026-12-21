@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:07:28.019863+00:00",
+  "generated_at": "2026-12-21T11:37:40.050945+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -321223,6 +321223,104 @@
       "score_breakdown": {
         "popularity": 21.0,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146241",
+      "aliases": [],
+      "title": "HID: logitech-hidpp: Check bounds when deleting force-feedback effects",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: logitech-hidpp: Check bounds when deleting force-feedback effects\n\nWithout this bounds check, this might otherwise overwrite index -1.\n\nTriggering this condition requires action both from the USB device and from\nuserspace, which reduces the scenarios in which it can be exploited.",
+      "published": "2026-12-21T11:19:17.138Z",
+      "updated": "2026-12-21T11:19:17.138Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Linux Linux"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/b80ffb9e3e51b833d9df8b9e74a4a66fda6a05ea",
+        "https://git.kernel.org/stable/c/6f3f5f3c9bdc0c32369428d19c6e1bc0abbb1d4b",
+        "https://git.kernel.org/stable/c/92dc8a6208190300eea93dc5804a602f27d4fd8d",
+        "https://git.kernel.org/stable/c/fbf0e336a906944a9bd90373c932a4d8ba6342af",
+        "https://git.kernel.org/stable/c/e606d8329be1e19b7eb3e0c6c72a73cbbb25ae3d"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T11:37:40.050945+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-99998",
+      "aliases": [],
+      "title": "HID: magicmouse: Prevent out-of-bounds (OOB) read during DOUBLE_REPORT_ID",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: magicmouse: Prevent out-of-bounds (OOB) read during DOUBLE_REPORT_ID\n\nIt is currently possible for a malicious or misconfigured USB device to\ncause an out-of-bounds (OOB) read when submitting reports using\nDOUBLE_REPORT_ID by specifying a large report length and providing a\nsmaller one.\n\nLet's prevent that by comparing the specified report length with the\nactual size of the data read in from userspace.  If the actual data\nlength ends up being smaller than specified, we'll politely warn the\nuser and prevent any further processing.",
+      "published": "2026-12-21T11:04:17.580Z",
+      "updated": "2026-12-21T11:04:17.580Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Linux Linux"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/8d287fc6d95540072c96b765ed44b157abc6f4e8",
+        "https://git.kernel.org/stable/c/abe00b7668b140b0f222440d7b3aa355013fe185",
+        "https://git.kernel.org/stable/c/da86a2bf716ff2bb1bced0a1bebd48d0765ff355",
+        "https://git.kernel.org/stable/c/9b3469d162e3ab2594ae3f2dc4e65229f915bd17",
+        "https://git.kernel.org/stable/c/ba6af07e700bebf85724905e7e0e76a309e2147c",
+        "https://git.kernel.org/stable/c/ace7fc4d38799c6dbc2b79d7e7587196bd61964c",
+        "https://git.kernel.org/stable/c/d93ba918a185aca2594da63e92fdc5495b559c0f"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T11:37:40.050945+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
       },
       "ai_analysis": ""
     },
