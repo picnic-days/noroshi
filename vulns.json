@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:37:28.837303+00:00",
+  "generated_at": "2026-12-21T15:07:34.301450+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -2754,7 +2754,160 @@
         "exploit_ref": 5,
         "epss": 0.1
       },
-      "ai_analysis": "Result is a JSON string.【状況】Chrome の GPU コンポーネントに、入力検証不備の脆弱性(CVE-2026-141809、CVSS 9.6、Chromium 重大度は Critical)があります。細工した HTML ページを開くと、サンドボックス外でコードを実行される可能性があります。Google の告知に悪用確認の記載はなく、CISA KEV にも未掲載です(EPSS 0.4%)。ただし、このバージョンは Critical を複数含む計229件のセキュリティ修正をまとめた更新です。\n\n【原因の部品】Google Chrome の GPU 部分(開発元は Google)です。Chromium ベースのブラウザや組み込み製品が同じコードを使っている可能性はあります。ただし、それらの影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Chrome の 158.0.8127.107 未満が対象です。\n- 修正版は、Windows/Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 です。段階的に配信されます。\n- Edge、Brave、Opera、Electron 製アプリなどの対応状況は未確認です。\n\n【対応策】\n1. 最優先: 全端末の Chrome を修正版以上に更新し、再起動します。確認は chrome://settings/help で行います。管理端末では更新ポリシーと再起動の強制を確認してください。\n2. すぐ更新できない場合は、次の対策をとります。\n- 信頼できないサイトの閲覧を控えます。\n- Web フィルタを強化します。\n- 公式の回避策は未確認です。\n\n【各告知の関係】\n- Google Chrome Releases: Chrome 本体の修正版を告知しています。これが一次情報です。\n- Chromium バグトラッカー: 同じ件の課題票です。詳細は制限されている可能性があります。\n- 他社製品や公的機関の注意喚起: 確認できませんでした(未確認)。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/577781532"
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141778",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:35.247",
+      "updated": "2026-12-21T14:56:10.750",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/585389786"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00725,
+      "epss_percentile": 0.55857,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 79.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": "まず references を読みます。【状況】\nCVE-2026-141778 は、Android 版 Chrome の Skia にあるメモリ解放後使用（UAF）の脆弱性です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。Chromium の深刻度は High、CVSS は 9.6 です。CISA KEV には未掲載で、悪用の確認は未確認です。EPSS は 0.7% です。\n\n【原因の部品】\n- 部品は Skia（2D 描画ライブラリ）で、開発元は Google です。\n- Chrome 本体の部品です。\n- Skia を組み込む他製品（Chromium 派生ブラウザ、Android WebView、Flutter など）への影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Android 版 Google Chrome の 158.0.8127.107 より前のバージョンが対象です。\n- 同じ Skia の脆弱性が Windows、Mac、Linux のデスクトップ版に影響するかは未確認です。\n- Chromium 派生ブラウザや WebView への影響は未確認です。\n\n【対応策】\n1. 最優先でやること\n- 業務用 Android 端末の Chrome を、Google Play または MDM で 158.0.8127.107 以降に更新してください。\n- MDM で Chrome のバージョンを棚卸しし、古い端末を洗い出してください。\n- Edge、Brave、Samsung Internet などの Chromium 派生ブラウザは、各ベンダーの更新を確認してください。\n2. すぐ更新できない場合の回避策\n- 確認できた回避策はありません。\n- 暫定対応として、未更新端末では信頼できないサイトの閲覧を控えてください。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ版）: Chrome 本体の修正告知です。158.0.8127.107/.108 を公開しており、229 件のセキュリティ修正を含みます。ただし本 CVE の個別記載は、取得した本文では見つかりませんでした。Android 版の告知は未確認です。\n- Chromium Issue 585389786: 課題票です。内容は未確認です。\n- 組み込み製品ベンダーや公的機関の注意喚起: 未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/585389786"
+    },
+    {
+      "id": "CVE-2026-141785",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:36.557",
+      "updated": "2026-12-21T14:51:43.423",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/577141997"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00401,
+      "epss_percentile": 0.36208,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 79.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": "Return shape is a string; parse it.【状況】Google は 2026年12月1日、Chrome 158 の Stable 更新で、ANGLE の Use after free（CVE-2026-141785、深刻度 High、CVSS 9.6）を修正しました。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.4% です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。\n\n【原因の部品】ANGLE は WebGL などの描画を担う Google 側の部品で、Chromium に組み込まれています。Chromium ベースの他ブラウザや Electron アプリへの影響、および各社の修正版の有無は未確認です。\n\n【影響範囲】\n- Android 版 Chrome の 158.0.8127.107 未満が対象です（CVE の記述による）。\n- デスクトップ版の告知は、修正版を Windows/Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 としています。ただし、この CVE がデスクトップ版にも影響するかは未確認です。\n- Android 版の修正バージョンと配信状況は、Android 向けの告知ページを確認できなかったため未確認です。\n- ChromeOS、Edge など他製品は未確認です。\n\n【対応策】\n1. 最優先でやること\n- 管理下の Android 端末で、Chrome を Google Play から 158.0.8127.107 以上に更新します。MDM で端末のバージョンを棚卸しします。\n- デスクトップの Chrome も 158.0.8127.107 以上に更新し、再起動します。ロールアウトは数日から数週間かけて行われます。\n2. すぐ更新できない場合の回避策\n- 公式の回避策は未確認です。\n- 更新が済むまでは、未知のサイトの閲覧を避けます。\n- 更新できない端末は、業務での利用を制限します。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ版 Stable 更新）：開発元の修正告知です。この CVE を一覧に載せています。\n- Chromium のバグチケット 577141997：同じ件の課題票です。詳細は制限されている可能性があります。\n- 他社製品の更新や国内の注意喚起：未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/577141997"
+    },
+    {
+      "id": "CVE-2026-141796",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:38.480",
+      "updated": "2026-12-21T14:39:07.147",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/580859133"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00408,
+      "epss_percentile": 0.36931,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 79.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": "Format differs; print robustly.【状況】CVE-2026-141796 は、Chrome の描画ライブラリ Skia にある use-after-free（解放済みメモリの再利用）です。細工した HTML ページを開くと、サンドボックス外でコードが実行される恐れがあります。CVSS は 9.6 で、Chromium の重大度は High です。CISA KEV には未掲載です。EPSS は 0.4% です。悪用は確認できていません。ただし exploit_reference は true になっています。Google の社内報告（2026-11-02）で見つかった件です。\n\n【原因の部品】部品は Skia です。開発元は Google で、Chromium に組み込まれています。Skia を使う他の製品への影響や修正版の有無は、今回の出典では未確認です。\n\n【影響範囲】\n- Android 版 Chrome の 158.0.8127.107 より前が対象です。\n- 同じ修正ビルドは Windows と Mac が 158.0.8127.107/.108、Linux が 158.0.8127.107 で配信されています。デスクトップ版に影響するかは、説明文に Android とだけ書かれているため未確認です。\n- Chromium ベースの他ブラウザ（Edge など）や、Skia を組み込んだ他製品は未確認です。各ベンダーの告知を確認してください。\n- Android 版の Stable 告知ページは今回読めていません。Android 側の修正版の番号は、説明文の「158.0.8127.107 より前」以外は未確認です。\n\n【対応策】\n1. 最優先: 業務用 Android 端末の Chrome を Google Play で最新版に更新し、158.0.8127.107 以上か確認します。MDM で端末ごとのバージョンを確認し、更新を強制してください。\n2. 回避策: すぐ更新できない端末は、信頼できないサイトの閲覧を控えさせるか、業務での利用を一時的に止めます。個別の回避策は出典に記載がなく、未確認です。\n\n【各告知の関係】\n- Google Chrome Releases（デスクトップ Stable 更新）: 開発元による修正告知です。本件を含む修正ビルドを案内しています。\n- Chromium のバグ票 580859133: 同じ件の課題管理票です。詳細は制限されている可能性があります。\n- 組み込み製品のベンダー告知や国内の注意喚起: 確認できていません（未確認）。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://issues.chromium.org/issues/580859133"
     },
     {
       "id": "CVE-2026-148093",
@@ -5895,6 +6048,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141777",
+      "aliases": [],
+      "title": "",
+      "description": "Out of bounds write in Dawn in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:35.087",
+      "updated": "2026-12-21T14:57:01.880",
+      "cvss": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/586388186"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00725,
+      "epss_percentile": 0.55857,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 74.3,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 19.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "epss": 0.1
+      },
+      "ai_analysis": "【状況】Chrome の WebGPU 実装「Dawn」に境界外書き込みがあります。細工した HTML ページを開くと、サンドボックス外でコードを実行される恐れがあります。CVSS は 9.6、Chromium の深刻度は High です。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.7% です。Google の告知ページ(12/1 付)で CVE-2026-141777 の個別行は確認できませんでした。この点は未確認です。ただし、NVD 系のデータでは修正版が 158.0.8127.107 と示されています。\n\n【原因の部品】Dawn は Chromium プロジェクト(Google)の部品です。Dawn を組み込む主な製品は Chrome で、Chromium 系ブラウザの Edge も該当する可能性があります。Edge、Brave、Opera などへの影響は、各社の公表を未確認です。\n\n【影響範囲】\n- Windows 版 Chrome の 158.0.8127.107 より前が対象です。\n- Mac と Linux は、CVE の記載上は対象外です。\n- Edge は、Tenable が「158.0.4370.61 未満」を複数脆弱性の対象としています。この CVE が含まれるかは未確認です。\n\n【対応策】\n1. 最優先: Windows の Chrome を 158.0.8127.107 以降に更新し、再起動してください。確認は chrome://settings/help で行えます。社内展開は、管理コンソールや配布ツールで版数を確認してください。同じ更新に重大な修正が計 229 件含まれます。そのため、この CVE だけでなく更新自体を急いでください。\n2. 更新できない場合: 信頼できないサイトの閲覧を制限してください。可能なら WebGPU やハードウェアアクセラレーションの無効化を検討してください。ただし、この回避策の有効性は出典では未確認です。\n\n【各告知の関係】\n- 元の部品の修正: Chrome Releases が、Dawn を含む Chrome 158.0.8127.107/.108 の更新を告知しています。\n- 組み込み製品の更新: Edge など Chromium 系の対応は未確認です。各ベンダーの告知を確認してください。\n- 注意喚起: 国内の公的機関の告知は未確認です。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html\nhttps://vulners.com/vulnrichment/VULNRICHMENT:CVE-2026-141777"
+    },
+    {
       "id": "CVE-2026-141870",
       "aliases": [],
       "title": "",
@@ -8861,6 +9064,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-141784",
+      "aliases": [],
+      "title": "",
+      "description": "Integer overflow in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:36.350",
+      "updated": "2026-12-21T14:52:41.677",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/584312553"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00377,
+      "epss_percentile": 0.33501,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 61.7,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-148065",
       "aliases": [],
       "title": "",
@@ -9277,11 +9530,13 @@
       "title": "Mitel MiCollab OS Command Injection Vulnerability",
       "description": "A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T16:18:01.110",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:19.930",
       "cvss": 9.0,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
       "severity": "critical",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -9296,8 +9551,8 @@
       "kev_date_added": "2026-12-18",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.03068,
-      "epss_percentile": 0.88337,
+      "epss": 0.0408,
+      "epss_percentile": 0.91225,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -9309,7 +9564,7 @@
       "matched": [],
       "match_type": "kev-only",
       "tier": null,
-      "score": 58.5,
+      "score": 58.6,
       "level": "high",
       "score_breakdown": {
         "popularity": 10,
@@ -9317,7 +9572,7 @@
         "unauth_network": 5,
         "rce": 5,
         "kev": 20,
-        "epss": 0.5
+        "epss": 0.6
       },
       "ai_analysis": ""
     },
@@ -14497,6 +14752,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-155111",
+      "aliases": [],
+      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+      "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
+      "published": "2026-12-18T16:18:15.587",
+      "updated": "2026-12-21T14:52:08.013",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "mitel:micollab"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Mitel MiCollab"
+      ],
+      "references": [
+        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155111",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01771,
+      "epss_percentile": 0.79372,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 56.5,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20,
+        "epss": 0.3
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-139934",
       "aliases": [],
       "title": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
@@ -14544,56 +14851,6 @@
         "unauth_network": 5,
         "kev": 20,
         "epss": 1.8
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-155111",
-      "aliases": [],
-      "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
-      "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
-      "published": "2026-12-18T16:18:15.587",
-      "updated": "2026-12-21T12:50:29.870",
-      "cvss": 8.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Mitel MiCollab"
-      ],
-      "references": [
-        "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155111",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.01642,
-      "epss_percentile": 0.77741,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 56.4,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 10,
-        "cvss": 16.2,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20,
-        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -15359,11 +15616,14 @@
       "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
       "description": "An arbitrary file upload vulnerability in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) could allow an authenticated attacker to upload a crafted file due to insufficient validation of uploaded content. A successful exploit could allow an attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. This vulnerability affects MiCollab through 10.3 (10.3.0.18) and MiVoice Business Solution Virtual Instance (MiVB SVI) through 2.1 (2.1.0.9). It was exploited in the wild in December 2026.",
       "published": "2026-12-18T15:18:20.373",
-      "updated": "2026-12-20T21:07:03.930",
+      "updated": "2026-12-21T14:52:28.833",
       "cvss": 9.9,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
       "severity": "critical",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab",
+        "mitel:mivoice_business_solution_virtual_instance"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab and MiVoice"
@@ -15379,7 +15639,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.02095,
-      "epss_percentile": 0.82679,
+      "epss_percentile": 0.82689,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -17302,11 +17562,13 @@
       "title": "Mitel MiCollab OS Command Injection Vulnerability",
       "description": "A command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T16:18:15.750",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:04.533",
       "cvss": 8.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -17321,8 +17583,8 @@
       "kev_date_added": "2026-12-18",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.03215,
-      "epss_percentile": 0.88862,
+      "epss": 0.03292,
+      "epss_percentile": 0.89142,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -17342,6 +17604,55 @@
         "rce": 5,
         "kev": 20,
         "epss": 0.5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148042",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in Extensions in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted Chrome extension. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:24.147",
+      "updated": "2026-12-21T14:50:53.173",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/578678235"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00471,
+      "epss_percentile": 0.42292,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.1,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -18219,6 +18530,104 @@
       "ssvc_exploitation": "",
       "epss": 0.00316,
       "epss_percentile": 0.26105,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-148040",
+      "aliases": [],
+      "title": "",
+      "description": "Improper input validation in DOM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:23.837",
+      "updated": "2026-12-21T14:53:13.107",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/577353102"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00311,
+      "epss_percentile": 0.25404,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 53.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "exploit_ref": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141788",
+      "aliases": [],
+      "title": "",
+      "description": "Out of bounds read in Storage in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via crafted network traffic. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:37.163",
+      "updated": "2026-12-21T14:40:57.347",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/581371635"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00269,
+      "epss_percentile": 0.19882,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -23839,11 +24248,13 @@
       "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
       "description": "A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local access to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. A successful exploit could allow the attacker to access sensitive information, modify system configuration and application data, and disrupt services, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T15:18:32.153",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:00.607",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -23858,8 +24269,8 @@
       "kev_date_added": "2026-12-18",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00601,
-      "epss_percentile": 0.50356,
+      "epss": 0.00642,
+      "epss_percentile": 0.52408,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -24120,53 +24531,6 @@
         "popularity": 30,
         "kev": 20,
         "epss": 0.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141777",
-      "aliases": [],
-      "title": "",
-      "description": "Out of bounds write in Dawn in Google Chrome on on Windows prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:35.087",
-      "updated": "2026-12-09T15:18:21.617",
-      "cvss": 9.6,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/586388186"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00692,
-      "epss_percentile": 0.54503,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 50.3,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 19.2,
-        "unauth_network": 5,
-        "rce": 5,
-        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -29737,11 +30101,13 @@
       "title": "Mitel MiCollab OS Command Injection Vulnerability",
       "description": "A command injection vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T16:18:00.620",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:32.327",
       "cvss": 7.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -29757,7 +30123,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.03403,
-      "epss_percentile": 0.89487,
+      "epss_percentile": 0.89492,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -38239,11 +38605,13 @@
       "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
       "description": "A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to the embedded service account credentials. A successful exploit could allow an attacker to create and schedule conferences, which may result in unauthorized use of conferencing resources and access to conference metadata. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T16:18:00.943",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:23.640",
       "cvss": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
       "severity": "medium",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -38259,7 +38627,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.01572,
-      "epss_percentile": 0.76755,
+      "epss_percentile": 0.76767,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -38787,11 +39155,13 @@
       "title": "Acronis Backup OS Command Injection Vulnerability",
       "description": "Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
       "published": "2026-12-17T15:24:44.807",
-      "updated": "2026-12-20T21:13:45.393",
+      "updated": "2026-12-21T14:52:11.510",
       "cvss": 8.8,
       "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "acronis:acronis_backup"
+      ],
       "packages": [],
       "vendor_products": [
         "Acronis Acronis Backup"
@@ -38807,7 +39177,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.03502,
-      "epss_percentile": 0.89781,
+      "epss_percentile": 0.89787,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -39489,6 +39859,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-148041",
+      "aliases": [],
+      "title": "",
+      "description": "Incorrect authorization in API in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass system access restrictions via a crafted Chrome extension. (Chromium security severity: Medium)",
+      "published": "2026-12-09T07:23:23.993",
+      "updated": "2026-12-21T14:51:50.110",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        "https://issues.chromium.org/issues/517236121"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00276,
+      "epss_percentile": 0.20958,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 48.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-118146",
       "aliases": [],
       "title": "",
@@ -39654,6 +40072,56 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 17.6,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-152070",
+      "aliases": [],
+      "title": "Acronis Backup Improper Authorization Vulnerability",
+      "description": "Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
+      "published": "2026-12-17T15:24:42.450",
+      "updated": "2026-12-21T14:52:16.553",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "acronis:acronis_backup"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Acronis Acronis Backup"
+      ],
+      "references": [
+        "https://security-advisory.acronis.com/advisories/SEC-12765",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152070",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-18",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01124,
+      "epss_percentile": 0.67986,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-18T20:37:35.796347+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 47.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 17.6,
+        "kev": 20,
         "epss": 0.2
       },
       "ai_analysis": ""
@@ -42218,54 +42686,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-152070",
-      "aliases": [],
-      "title": "Acronis Backup Improper Authorization Vulnerability",
-      "description": "Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
-      "published": "2026-12-17T15:24:42.450",
-      "updated": "2026-12-20T21:13:44.590",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Acronis Acronis Backup"
-      ],
-      "references": [
-        "https://security-advisory.acronis.com/advisories/SEC-12765",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152070",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-18",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00801,
-      "epss_percentile": 0.58456,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-18T20:37:35.796347+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 47.7,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "cvss": 17.6,
-        "kev": 20,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-95960",
       "aliases": [],
       "title": "",
@@ -43097,6 +43517,57 @@
         "cvss": 17.0,
         "kev": 20,
         "epss": 0.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156548",
+      "aliases": [],
+      "title": "Nginx UI before 2.9.0 Secure Session Step-Up Bypass via X-Node-ID Proxy",
+      "description": "Nginx UI before 2.9.0 contains a missing authorization vulnerability in the cluster node proxy middleware that allows authenticated users to bypass secure-session step-up by sending an X-Node-ID header. Attackers without fresh OTP or passkey verification can invoke protected peer operations like configuration writes, nginx restart, and auto-backups that upload encrypted backups and decryption keys to attacker-chosen S3 endpoints.",
+      "published": "2026-12-21T14:28:36.131Z",
+      "updated": "2026-12-21T14:28:36.131Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "0xJacky nginx-ui"
+      ],
+      "references": [
+        "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-wggv-7fr9-wr6h",
+        "https://github.com/0xJacky/nginx-ui/commit/b6d5d39b2fb00d9e2f51b58d21e3114f84bd80e6",
+        "https://github.com/0xJacky/nginx-ui/releases/tag/v2.9.0",
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/proxy.go#L40-L115",
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/internal/middleware/secure_session.go#L73-L78",
+        "https://github.com/0xJacky/nginx-ui/blob/v2.8.4/router/routers.go#L107",
+        "https://www.vulncheck.com/advisories/nginx-ui-before-2.9.0-secure-session-step-up-bypass-via-x-node-id-proxy"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 47.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.4
       },
       "ai_analysis": ""
     },
@@ -66097,11 +66568,13 @@
       "title": "Mitel MiCollab SQL Injection Vulnerability",
       "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. A successful exploit could let the attacker run arbitrary operating system commands with potential impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
       "published": "2026-12-18T16:18:00.427",
-      "updated": "2026-12-21T12:50:29.870",
+      "updated": "2026-12-21T14:52:35.770",
       "cvss": 7.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "mitel:micollab"
+      ],
       "packages": [],
       "vendor_products": [
         "Mitel MiCollab"
@@ -66117,7 +66590,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.01649,
-      "epss_percentile": 0.77831,
+      "epss_percentile": 0.77842,
       "x_mentions": null,
       "sources": [
         "nvd",
@@ -66982,6 +67455,54 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 14.4,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-141787",
+      "aliases": [],
+      "title": "",
+      "description": "Out of bounds read in WebGL in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+      "published": "2026-12-09T07:21:37.003",
+      "updated": "2026-12-21T14:44:44.487",
+      "cvss": 4.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "google:chrome"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+        "https://issues.chromium.org/issues/549347571"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0025,
+      "epss_percentile": 0.1708,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-09T00:59:37.459758+00:00",
+      "matched": [
+        "chrome"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.4,
+        "unauth_network": 5,
         "epss": 0.0
       },
       "ai_analysis": ""
@@ -82217,6 +82738,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-18T21:59:58.226489+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124110",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Diagnostic Policy Service allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:08.300",
+      "updated": "2026-12-21T14:38:54.033",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124110"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20016,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
       "matched": [
         "windows"
       ],
@@ -124656,6 +125234,48 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-pcff-wg2w-62gj",
+      "aliases": [],
+      "title": "Malware in @dekzypedia/baileys",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,500",
+      "published": "2026-12-21T15:07:26Z",
+      "updated": "2026-12-21T15:07:28Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@dekzypedia/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-pcff-wg2w-62gj"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "npm:@dekzypedia/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -128289,52 +128909,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148042",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in Extensions in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to obtain sensitive information via a crafted Chrome extension. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:24.147",
-      "updated": "2026-12-14T23:17:59.603",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/578678235"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.0044,
-      "epss_percentile": 0.39922,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148090",
       "aliases": [],
       "title": "",
@@ -129118,98 +129692,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-148040",
-      "aliases": [],
-      "title": "",
-      "description": "Improper input validation in DOM in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to bypass web origin policy via a crafted HTML page. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:23.837",
-      "updated": "2026-12-15T18:17:57.287",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/577353102"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00329,
-      "epss_percentile": 0.27916,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-148041",
-      "aliases": [],
-      "title": "",
-      "description": "Incorrect authorization in API in Google Chrome prior to 159.0.8154.58 allowed a remote attacker leveraging social engineering to bypass system access restrictions via a crafted Chrome extension. (Chromium security severity: Medium)",
-      "published": "2026-12-09T07:23:23.993",
-      "updated": "2026-12-15T17:17:54.150",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
-        "https://issues.chromium.org/issues/517236121"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00293,
-      "epss_percentile": 0.23243,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-148075",
       "aliases": [],
       "title": "",
@@ -129325,52 +129807,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00317,
       "epss_percentile": 0.26384,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.0,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141788",
-      "aliases": [],
-      "title": "",
-      "description": "Out of bounds read in Storage in Google Chrome on on Mac prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to read memory outside the sandbox via crafted network traffic. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:37.163",
-      "updated": "2026-12-15T18:17:54.583",
-      "cvss": 6.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/581371635"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00295,
-      "epss_percentile": 0.23485,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -132144,7 +132580,7 @@
       "title": "",
       "description": "When processing a cert chain with alt cert chain enabled, ASN_NO_SIGNER_E and ASN_SELF_SIGNED_E were properly ignored but cleared any previous verification errors stored on the ssl object. This caused applications using the OpenSSL pattern of checking the ssl object for errors after verification with SSL_get_verify_result() to get an incorrect X509_V_OK. This affects wolfSSL with --enable-opensslextra + --enable-altcertchains (e.g. nginx and Apple native trust store configurations). Affected wolfSSL versions are 4.1.0 through 5.9.4.",
       "published": "2026-12-20T21:15:18.083",
-      "updated": "2026-12-20T21:15:18.083",
+      "updated": "2026-12-21T14:38:15.220",
       "cvss": 6.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -132159,8 +132595,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00452,
-      "epss_percentile": 0.40838,
+      "epss": 0.00516,
+      "epss_percentile": 0.45445,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -136759,6 +137195,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156301",
+      "aliases": [],
+      "title": "",
+      "description": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
+      "published": "2026-12-21T09:50:51.570",
+      "updated": "2026-12-21T15:06:42.270",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/.env.example#L16-L29",
+        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/docker-compose.yml#L2-L26",
+        "https://github.com/saifyxpro/HeadlessX/commit/cb8155d6aba8b677132b0049dc5142afb95bbf76",
+        "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
+        "https://www.vulncheck.com/advisories/headlessx-before-2.2.0-default-credentials-via-exposed-postgresql-and-redis"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00719,
+      "epss_percentile": 0.55631,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "postgresql",
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-99541",
       "aliases": [],
       "title": "",
@@ -137151,55 +137637,6 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 12.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-156301",
-      "aliases": [],
-      "title": "",
-      "description": "HeadlessX before 2.2.0 contains a default credentials vulnerability where its Docker Compose stack exposes PostgreSQL and Redis on all interfaces with weak or no authentication. Unauthenticated network attackers can log in to PostgreSQL as postgres:postgres or connect to passwordless Redis to read or alter API keys, job results, and job queue state.",
-      "published": "2026-12-21T09:50:51.570",
-      "updated": "2026-12-21T09:50:51.570",
-      "cvss": 9.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/.env.example#L16-L29",
-        "https://github.com/saifyxpro/HeadlessX/blob/v2.1.2/infra/docker/docker-compose.yml#L2-L26",
-        "https://github.com/saifyxpro/HeadlessX/commit/cb8155d6aba8b677132b0049dc5142afb95bbf76",
-        "https://github.com/saifyxpro/HeadlessX/releases/tag/v2.2.0",
-        "https://www.vulncheck.com/advisories/headlessx-before-2.2.0-default-credentials-via-exposed-postgresql-and-redis"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-20T16:37:50.974885+00:00",
-      "matched": [
-        "postgresql",
-        "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 37.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.6,
         "unauth_network": 5
       },
       "ai_analysis": ""
@@ -137789,6 +138226,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-153824",
+      "aliases": [],
+      "title": "",
+      "description": "In Eclipse Vert.x versions [5.2.0,5.2.4], \n\n\n\nIn the Vert.x PostgreSQL client, the `ChannelBinding.REQUIRE` option is not enforced outside the SCRAM authentication path.\\\n\n\n\nThe setting is only passed to the SCRAM session, so connections are completed when the server replies with `AuthenticationOk`, `AuthenticationCleartextPassword` or `AuthenticationMD5Password`. An attacker in a man-in-the-middle position who terminates TLS with a certificate the client accepts (for example, when the client is configured with trust-all or without hostname verification) can exploit this to impersonate the PostgreSQL server. The client completes the connection without any channel-bound exchange and, in the cleartext and MD5 cases, discloses its password or an offline-crackable MD5 response to the attacker.\n\n\n\nVersions before 5.2.0 are not affected: the `ChannelBinding` connect option was introduced in 5.2.0. Earlier versions only use channel binding opportunistically and provide no way to require it.",
+      "published": "2026-12-17T17:20:31.723",
+      "updated": "2026-12-21T14:38:15.220",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/eclipse-vertx/vertx-sql-client/security/advisories/GHSA-2h7m-j69c-62vc",
+        "https://gitlab.eclipse.org/security/cve-assignment/-/work_items/840"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00453,
+      "epss_percentile": 0.40876,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T16:35:59.152879+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-99793",
       "aliases": [],
       "title": "",
@@ -138070,51 +138553,6 @@
         "popularity": 21.0,
         "cvss": 16.2,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-153824",
-      "aliases": [],
-      "title": "",
-      "description": "In Eclipse Vert.x versions [5.2.0,5.2.4], \n\n\n\nIn the Vert.x PostgreSQL client, the `ChannelBinding.REQUIRE` option is not enforced outside the SCRAM authentication path.\\\n\n\n\nThe setting is only passed to the SCRAM session, so connections are completed when the server replies with `AuthenticationOk`, `AuthenticationCleartextPassword` or `AuthenticationMD5Password`. An attacker in a man-in-the-middle position who terminates TLS with a certificate the client accepts (for example, when the client is configured with trust-all or without hostname verification) can exploit this to impersonate the PostgreSQL server. The client completes the connection without any channel-bound exchange and, in the cleartext and MD5 cases, discloses its password or an offline-crackable MD5 response to the attacker.\n\n\n\nVersions before 5.2.0 are not affected: the `ChannelBinding` connect option was introduced in 5.2.0. Earlier versions only use channel binding opportunistically and provide no way to require it.",
-      "published": "2026-12-17T17:20:31.723",
-      "updated": "2026-12-17T22:18:12.140",
-      "cvss": 9.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/eclipse-vertx/vertx-sql-client/security/advisories/GHSA-2h7m-j69c-62vc",
-        "https://gitlab.eclipse.org/security/cve-assignment/-/work_items/840"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-17T16:35:59.152879+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 37.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.2,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -156628,7 +157066,7 @@
       "title": "",
       "description": "A flaw existed in the linuxkm (wolfSSL Linux kernel module) km_pkcs1_sign() and km_pkcs1pad_sign() implementations that could result in a kernel stack buffer overflow. The linuxkm pkcs1 sign implementations checked the input digest length was bounded by the RSA key size, but not that it matched exactly the specific digest size. If an attacker passed an oversized digest length via the Linux keyctl facility, then linuxkm pkcs1 sign would overwrite a 64-byte stack buffer in wc_EncodeSignature(). Only affects builds with --enable-linuxkm-lkcapi-register=all or --enable-linuxkm-lkcapi-register=rsa. Both the linuxkm pkcs1 implementations and wc_EncodeSignature() were hardened in the fix. The linuxkm code path affected is in wolfSSL versions 5.8.0 through 5.9.4.",
       "published": "2026-12-20T21:16:05.047",
-      "updated": "2026-12-20T21:16:05.047",
+      "updated": "2026-12-21T14:38:15.220",
       "cvss": 7.3,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -156644,7 +157082,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00133,
-      "epss_percentile": 0.02848,
+      "epss_percentile": 0.02851,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -157444,52 +157882,6 @@
       "ssvc_exploitation": "",
       "epss": 0.00255,
       "epss_percentile": 0.17898,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 35.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 9.4,
-        "unauth_network": 5,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141787",
-      "aliases": [],
-      "title": "",
-      "description": "Out of bounds read in WebGL in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to read memory outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-09T07:21:37.003",
-      "updated": "2026-12-14T19:17:55.793",
-      "cvss": 4.7,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/549347571"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00234,
-      "epss_percentile": 0.14992,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -171276,6 +171668,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156562",
+      "aliases": [],
+      "title": "Redis 8.0.0 through 8.12.2 Use-After-Free via Vector Set RESTORE",
+      "description": "Redis 8.0.0 through 8.12.2 contains a use-after-free vulnerability in Vector Sets RDB deserialization that accepts duplicate HNSW node IDs in serialized payloads. Authenticated attackers can RESTORE a crafted payload, remove a node with VREM, then dereference the stale link with VLINKS to crash the server.",
+      "published": "2026-12-21T14:28:20.440Z",
+      "updated": "2026-12-21T14:28:20.440Z",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "redis redis"
+      ],
+      "references": [
+        "https://github.com/redis/redis/issues/15385",
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2593-L2625",
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/hnsw.c#L2771-L2783",
+        "https://github.com/redis/redis/blob/8.12.2/modules/vector-sets/vset.c#L2145-L2162",
+        "https://www.vulncheck.com/advisories/redis-8.0.0-through-8.12.2-use-after-free-via-vector-set-restore"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 34.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 14.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-137987",
       "aliases": [],
       "title": "",
@@ -176913,7 +177354,7 @@
       "title": "",
       "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) versions 1.18.0 and later where setting AzureClusterIdentity.spec.certPath causes the CAPZ controller manager to read an arbitrary file from its own pod filesystem, and the ASO credential controller copies the file contents into the <cluster>-aso-secret Secret in the cluster's namespace. On management clusters where non-cluster-admin users can create or update AzureClusterIdentity objects, a tenant can read any file readable by the controller, including its Kubernetes ServiceAccount token (which can read and write Secrets across the management cluster) and any mounted Azure workload identity token. This issue is fixed in v1.26.3, v1.27.2, and v1.28.2.",
       "published": "2026-12-20T21:14:28.867",
-      "updated": "2026-12-20T21:14:28.867",
+      "updated": "2026-12-21T14:38:15.220",
       "cvss": 9.6,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
       "severity": "critical",
@@ -176935,8 +177376,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00547,
-      "epss_percentile": 0.47363,
+      "epss": 0.00718,
+      "epss_percentile": 0.55597,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -179262,6 +179703,56 @@
         "popularity": 14.0,
         "cvss": 13.0,
         "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-156567",
+      "aliases": [],
+      "title": "langchain4j-aideepin before 3.34.0 IDOR via POST /workflow/run/{wfUuid}",
+      "description": "langchain4j-aideepin before 3.34.0 contains an authorization bypass vulnerability that allows authenticated users to execute other users' private workflows via the POST /workflow/run/{wfUuid} endpoint. Attackers who know a workflow uuid can trigger the owner's HTTP, email, model and webhook nodes and receive output, including internal service responses, through the SSE stream.",
+      "published": "2026-12-21T14:28:14.832Z",
+      "updated": "2026-12-21T14:28:14.832Z",
+      "cvss": 6,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "moyangzhan langchain4j-aideepin"
+      ],
+      "references": [
+        "https://github.com/moyangzhan/langchain4j-aideepin/security/advisories/GHSA-37vf-4wcr-pfjx",
+        "https://github.com/moyangzhan/langchain4j-aideepin/commit/27e2fc7a086ffd6c00d42496ca30338ebb346e67",
+        "https://github.com/moyangzhan/langchain4j-aideepin/releases/tag/v3.34.0",
+        "https://github.com/moyangzhan/langchain4j-aideepin/blob/v3.33.0/server/adi-common/src/main/java/com/moyz/adi/common/workflow/WorkflowStarter.java#L59-L77",
+        "https://github.com/moyangzhan/langchain4j-aideepin/blob/v3.33.0/server/adi-common/src/main/java/com/moyz/adi/common/service/WorkflowService.java#L200-L206",
+        "https://www.vulncheck.com/advisories/langchain4j-aideepin-before-3.34.0-idor-via-post-workflow-run-wfuuid"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "langchain"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 32,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 12
       },
       "ai_analysis": ""
     },
@@ -184445,7 +184936,7 @@
       "title": "",
       "description": "wolfSSL_X509_check_email() ignores email SANs. The OpenSSL compatibility API checks only the subject DN's emailAddress, never the rfc822Name SANs, diverging from OpenSSL and RFC 5280/6125, while its siblings check_host()/check_ip_asc() in the same file are SAN-aware. This is in the same invariant family as CVE-2026-89134 and has been present since wolfSSL version 4.8.0.",
       "published": "2026-12-20T21:15:16.740",
-      "updated": "2026-12-21T09:48:54.253",
+      "updated": "2026-12-21T14:38:15.220",
       "cvss": 2.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -184460,8 +184951,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00429,
-      "epss_percentile": 0.38811,
+      "epss": 0.00489,
+      "epss_percentile": 0.43608,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -185104,7 +185595,7 @@
       "title": "",
       "description": "django-helpdesk is a Django application for managing help desk tickets. In versions up to and including 2.4.0, when per-queue staff permissions are enabled, several views that resolve tickets or follow-ups from caller-supplied IDs omit the required queue permission check or check the wrong object. Restricted staff can consequently read ticket descriptions, submitter details, attachment metadata, and private follow-ups, and can modify or move tickets in queues outside their permissions. Version 2.4.1 fixes the issue.",
       "published": "2026-12-20T21:13:46.320",
-      "updated": "2026-12-20T21:13:46.320",
+      "updated": "2026-12-21T15:06:42.270",
       "cvss": 8.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
       "severity": "high",
@@ -185121,8 +185612,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.0053,
-      "epss_percentile": 0.46354,
+      "epss": 0.00406,
+      "epss_percentile": 0.36684,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -194274,6 +194765,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156504",
+      "aliases": [],
+      "title": "Github.com/cri-o/crio-credential-provider: crio-credential-provider: tls certificate verification disabled while sending service-account token to the kubernetes api server",
+      "description": "A flaw was found in crio-credential-provider, where TLS certificate verification is disabled while communicating with the Kubernetes API server. An adjacent-network attacker could intercept the connection and expose or modify service-account credential data.",
+      "published": "2026-12-21T14:48:46.706Z",
+      "updated": "2026-12-21T14:48:46.706Z",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "medium",
+      "cpes": [
+        "openshift:4",
+        "openshift:5"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat OpenShift Container Platform 4",
+        "ose-crio-credential-provider",
+        "Red Hat Red Hat OpenShift Container Platform 5"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-156504",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2604076"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T15:07:34.301450+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147363",
       "aliases": [],
       "title": "",
@@ -196520,190 +197062,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-141778",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:57.557Z",
-      "updated": "2026-12-08T23:45:57.557Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/585389786"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141784",
-      "aliases": [],
-      "title": "",
-      "description": "Integer overflow in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:55.838Z",
-      "updated": "2026-12-08T23:45:55.838Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/584312553"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141785",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in ANGLE in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:46.887Z",
-      "updated": "2026-12-08T23:45:46.887Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/577141997"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-141796",
-      "aliases": [],
-      "title": "",
-      "description": "Use after free in Skia in Google Chrome on on Android prior to 158.0.8127.107 allowed a remote attacker to potentially execute arbitrary code outside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-      "published": "2026-12-08T23:45:50.704Z",
-      "updated": "2026-12-08T23:45:50.704Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Google Chrome"
-      ],
-      "references": [
-        "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
-        "https://issues.chromium.org/issues/580859133"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-09T00:59:37.459758+00:00",
-      "matched": [
-        "chrome"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 26.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "rce": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141812",
       "aliases": [],
       "title": "",
@@ -197909,6 +198267,50 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-154342",
+      "aliases": [],
+      "title": "",
+      "description": "Client-certificate authentication bypass on session resumption: peerAuthGood is granted from ticket possession alone. The session in the cache is not tied to a specific WOLFSSL_CTX object, meaning there isn't any guarantee that the same rules are being applied. It is believed that lighttpd, nginx, stunnel and haproxy are affected by this. Affected wolfSSL versions are 5.9.4 and earlier.",
+      "published": "2026-12-20T21:15:18.237",
+      "updated": "2026-12-21T14:38:15.220",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/wolfSSL/wolfssl/pull/11600"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00361,
+      "epss_percentile": 0.31605,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-19T23:34:03.482164+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 25.7,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 4.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156395",
       "aliases": [],
       "title": "",
@@ -199042,56 +199444,12 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-154342",
-      "aliases": [],
-      "title": "",
-      "description": "Client-certificate authentication bypass on session resumption: peerAuthGood is granted from ticket possession alone. The session in the cache is not tied to a specific WOLFSSL_CTX object, meaning there isn't any guarantee that the same rules are being applied. It is believed that lighttpd, nginx, stunnel and haproxy are affected by this. Affected wolfSSL versions are 5.9.4 and earlier.",
-      "published": "2026-12-20T21:15:18.237",
-      "updated": "2026-12-21T09:48:55.117",
-      "cvss": 2.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/wolfSSL/wolfssl/pull/11600"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00327,
-      "epss_percentile": 0.27498,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-19T23:34:03.482164+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 25.6,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 4.6,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-154291",
       "aliases": [],
       "title": "",
       "description": "When verifying a PKCS7 bundle and using NOVERIFY + NOINTERN, wolfSSL will accept a bundle that is signed by an untrusted signer, whereas OpenSSL rejects it. Affected wolfSSL versions are 5.9.4 and earlier.",
       "published": "2026-12-20T21:15:16.293",
-      "updated": "2026-12-21T09:48:53.907",
+      "updated": "2026-12-21T14:38:15.220",
       "cvss": 2.3,
       "cvss_vector": "CVSS:4.0/AV:A/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "low",
@@ -199106,8 +199464,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00181,
-      "epss_percentile": 0.0764,
+      "epss": 0.00295,
+      "epss_percentile": 0.23445,
       "x_mentions": null,
       "sources": [
         "nvd"
