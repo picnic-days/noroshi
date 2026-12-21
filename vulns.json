@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T18:07:33.391473+00:00",
+  "generated_at": "2026-12-21T18:37:33.294850+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -3055,6 +3055,62 @@
         "epss": 0.0
       },
       "ai_analysis": "【状況】\nChrome の Windows 版で、ANGLE（グラフィックス層）の境界外書き込みが見つかりました（CVE-2026-148093、Chromium 深刻度 High、CVSS 9.6）。細工した HTML ページを開くと、サンドボックス外で任意のコードを実行される恐れがあります。悪用は未確認です。CISA KEV には未掲載で、EPSS は 0.27% です。Google 社内の報告（2026-10-24）で、悪用報告の記載は確認できませんでした。\n\n【原因の部品】\nANGLE は Chromium プロジェクト（Google）の部品です。Chromium ベースの他ブラウザ（Edge、Brave など）や Electron 製アプリが組み込んでいる可能性があります。ただし、それらへの影響と修正版の有無は未確認です。\n\n【影響範囲】\n- Windows 版 Chrome の 159.0.8154.58 より前のバージョンが対象です。\n- 他 OS（Mac、Linux）への影響は、CVE の記載上は未確認です。\n- Chromium 系ブラウザや Electron 製アプリの影響は未確認です。\n\n【対応策】\n1. 最優先: Windows の Chrome を 159.0.8154.58 以降（Windows/Mac は .58/.59）に更新し、再起動してください。展開は数日から数週間かけて行われるため、chrome://settings/help で手動確認してください。社内配布は管理コンソールや資産管理ツールで進めてください。\n2. 更新できない場合の回避策は、出典では未確認です。暫定対応として、信頼できないサイトの閲覧を控えてください。\n- Edge などの Chromium 系ブラウザや Electron 製アプリは、各ベンダーの更新情報を確認してください。\n\n【各告知の関係】\n- Chrome Releases（Google）: 元の部品の修正と、Chrome 159 stable での製品更新を兼ねた告知です。\n- CVE.org（Chrome が CNA）: 同じ件の CVE 登録です。\n- 注意喚起や他ベンダーの告知: 今回は確認できませんでした。\n\n【出典】\nhttps://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html\nhttps://www.cve.org/CVERecord?id=CVE-2026-148093"
+    },
+    {
+      "id": "CVE-2026-155815",
+      "aliases": [],
+      "title": "mcp-python-interpreter through 1.2.5 Unauthenticated Remote Code Execution via HTTP Transport",
+      "description": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes caller-supplied Python to eval() and exec() in the server process with full builtins. When the HTTP transport is enabled, as it is by default in the project's Dockerfile with DNS rebinding protection disabled, any unauthenticated network client can complete the MCP handshake and call run_python_code to execute arbitrary code with the privileges of the server process.",
+      "published": "2026-12-21T18:29:59.905Z",
+      "updated": "2026-12-21T18:29:59.905Z",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "yzfly mcp-python-interpreter",
+        "mcp-python-interpreter"
+      ],
+      "references": [
+        "https://github.com/yzfly/mcp-python-interpreter/issues/17",
+        "https://github.com/Teycir/mcp-python-interpreter-cve",
+        "https://github.com/yzfly/mcp-python-interpreter/blob/0e7b72b901bab9a245865e0e334d4e8c6bee1699/mcp_python_interpreter/main.py#L35-L51",
+        "https://github.com/yzfly/mcp-python-interpreter/blob/0e7b72b901bab9a245865e0e334d4e8c6bee1699/mcp_python_interpreter/server.py#L519-L520",
+        "https://github.com/yzfly/mcp-python-interpreter/blob/0e7b72b901bab9a245865e0e334d4e8c6bee1699/mcp_python_interpreter/server.py#L99-L107",
+        "https://github.com/yzfly/mcp-python-interpreter/blob/0e7b72b901bab9a245865e0e334d4e8c6bee1699/Dockerfile#L27-L38",
+        "https://www.vulncheck.com/advisories/mcp-python-interpreter-through-1.2.5-unauthenticated-remote-code-execution-via-http-transport"
+      ],
+      "exploit_ref": true,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 78.6,
+      "level": "critical",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "tier1_critical": 15,
+        "exploit_ref": 5
+      },
+      "ai_analysis": "【状況】\nmcp-python-interpreter(MCPサーバ)の認証欠如によるRCE(CVE-2026-155815、CVSS v4 9.3)です。HTTP系トランスポート(streamable-http/sse)は、既定で0.0.0.0:8000に待ち受け、認証がありません。ネットワーク上の誰でも run_python_code を呼べば、任意のPythonコードをサーバ権限で実行できます。公式Dockerfileは、このHTTP転送を既定で有効にし、DNSリバインディング保護も無効にしています。悪用の観測は未確認です。CISA KEVには未掲載で、EPSSもありません。研究者が公開したPoCはあります。公開日は2026-12-21です。\n\n【原因の部品】\nmcp-python-interpreter(開発元:yzfly)そのものの脆弱性です。ライブラリとして他製品に組み込まれる件ではありません。組み込み製品は未確認です。ウォッチリストの「python」はPython本体の件ではなく、この部品名に由来する一致です。\n\n【影響範囲】\n・1.2.4〜1.2.5(確認できた範囲)\n・HTTPトランスポートを有効にして到達可能な環境が対象です。公式Dockerイメージは既定で該当します。\n・標準入出力(stdio)利用のみの場合の影響は、出典では未確認です。\n\n【対応策】\n1. 最優先:\n・社内のMCP設定、Dockerイメージ、コンテナ、ポート8000の待受を棚卸しします。\n・該当があれば、外部や他セグメントからの到達を遮断します。\n・不審な実行や接続のログを確認し、侵害が疑われる場合は、そのホストの秘密情報を再発行します。\n2. 回避策:\n・HTTPを使わず、stdioで利用します。\n・やむを得ずHTTPを使う場合は、MCP_HOSTを127.0.0.1にします。DNSリバインディング保護を無効化しないでください。\n・認証付きのリバースプロキシやFW許可リストを前段に置きます。\n・使わないなら停止・削除します。\n・修正版:未確認です。確認できた時点で、公式の修正リリースを待って更新してください。\n\n【各告知の関係】\n・元の部品(yzfly):issue #17で報告され、修正は未確認です。担当者割当てなしのBacklogです。\n・研究者(Teycir):脆弱性の発見者で、PoCを公開しています。\n・VulnCheck:CVE採番元で、同じ件を告知しています。\n・組み込み製品・公的機関の告知:未確認です。\n\n【出典】\nhttps://www.vulncheck.com/advisories/mcp-python-interpreter-through-1.2.5-unauthenticated-remote-code-execution-via-http-transport\nhttps://github.com/yzfly/mcp-python-interpreter/issues/17"
     },
     {
       "id": "CVE-2026-130963",
@@ -43175,6 +43231,63 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-21T18:07:33.391473+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 47.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124085",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows SNMP Service allows an authorized attacker to execute code over a network.",
+      "published": "2026-12-08T18:20:03.907",
+      "updated": "2026-12-21T18:28:25.030",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124085"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00927,
+      "epss_percentile": 0.62296,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
       "matched": [
         "windows"
       ],
@@ -84035,6 +84148,232 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124083",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Network Connection Broker allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:03.433",
+      "updated": "2026-12-21T18:29:31.977",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124083"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00248,
+      "epss_percentile": 0.1674,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124086",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted pointer dereference in Windows Cloud Files Mini Filter Driver allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:04.157",
+      "updated": "2026-12-21T18:27:49.670",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124086"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0027,
+      "epss_percentile": 0.20011,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124088",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows TCP/IP allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:04.650",
+      "updated": "2026-12-21T18:26:54.923",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124088"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00266,
+      "epss_percentile": 0.19276,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124090",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Camera Frame Server allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:20:05.130",
+      "updated": "2026-12-21T18:18:26.960",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124090"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00295,
+      "epss_percentile": 0.23391,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-138050",
       "aliases": [],
       "title": "OpenAirInterface oai-cn5g-udr Nudr_DR mysql_db.cpp sql injection",
@@ -104693,6 +105032,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124084",
+      "aliases": [],
+      "title": "",
+      "description": "Improper access control in Windows Named Pipe File System allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:03.663",
+      "updated": "2026-12-21T18:29:02.700",
+      "cvss": 5.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124084"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.003,
+      "epss_percentile": 0.24061,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.2,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-138782",
       "aliases": [],
       "title": "",
@@ -110332,6 +110728,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-124089",
+      "aliases": [],
+      "title": "",
+      "description": "Out-of-bounds read in Windows Management Instrumentation allows an authorized attacker to disclose information locally.",
+      "published": "2026-12-08T18:20:04.890",
+      "updated": "2026-12-21T18:26:06.247",
+      "cvss": 5.5,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124089"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00452,
+      "epss_percentile": 0.40843,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-112974",
       "aliases": [],
       "title": "",
@@ -112964,7 +113417,7 @@
       "title": "",
       "description": "Netty's PEM certificate loading does not honor the trust settings in OpenSSL `TRUSTED CERTIFICATE` blocks. `PemReader` accepts any block whose label contains `CERTIFICATE` and Base64-decodes it into one buffer holding the certificate DER followed by the OpenSSL auxiliary trust data (X509_AUX). `generateCertificate` reads only the certificate and the leftover bytes are never checked. Every parsed certificate then becomes an unconditional trust anchor. A CA that the bundle marks as rejected, or as trusted only for other purposes, is therefore treated as fully trusted.  An attacker who controls such a restricted or distrusted CA can have it issue a certificate that the application accepts. On the client side, `SslContextBuilder.forClient().trustManager(File | InputStream)` accepts server certificates chaining to that CA. On the server side, `forServer(...).trustManager(File | InputStream)` with `clientAuth(REQUIRE)` accepts client certificates chaining to it. The result is a bypass of certificate validation, which allows impersonation of servers or clients and exposes the connection to interception. The leaf certificate's own extended key usage is still checked, so the restricted CA must issue a certificate that is valid for the purpose, such as one with serverAuth or no EKU.  Users of `netty-handler` are affected when they pass a trust bundle in OpenSSL's `TRUSTED CERTIFICATE` format to `trustManager(File)` or `trustManager(InputStream)`. Examples are the `ca-bundle.trust.crt` files shipped by Fedora, RHEL and derivatives, and Amazon Linux, or the default bundle on NixOS and similar openSUSE per-CA files. Both the JDK and the OpenSSL/BoringSSL (`netty-tcnative`) SSL providers are affected, because the OpenSSL provider verifies through a JDK `X509TrustManager` built from the same parsed certificates. Bundles in the plain `CERTIFICATE` format are not affected. Affected versions are `netty-handler` up to 4.1.141.Final and 4.2.0.Final through 4.2.21.Final.  ---",
       "published": "2026-12-15T18:17:55.527",
-      "updated": "2026-12-18T15:18:20.830",
+      "updated": "2026-12-21T18:19:51.517",
       "cvss": 7.4,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
       "severity": "high",
@@ -112972,6 +113425,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://access.redhat.com/errata/RHSA-2026:120604",
         "https://access.redhat.com/security/cve/CVE-2026-147407",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2593148",
         "https://github.com/netty/netty/security/advisories/GHSA-7w5q-wxx8-vfjx"
@@ -112981,8 +113435,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00401,
-      "epss_percentile": 0.36237,
+      "epss": 0.00459,
+      "epss_percentile": 0.41364,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -126926,6 +127380,46 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-cloudflare-l5wiasj8yc5m",
+      "aliases": [],
+      "title": "Cloudflare: Elevated R2 error rates in Europe",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-12-21T18:12:24.758Z",
+      "updated": "2026-12-19T19:01:00.000Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/l5wiasj8yc5m"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-19T19:01:00.000Z",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -127383,6 +127877,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-156311",
+      "aliases": [],
+      "title": "",
+      "description": "ProFTPD 1.3.10rc5 before 1.3.10rc7 contains an integer underflow in the mod_sftp OpenSSH certificate parser that allows unauthenticated remote attackers to crash SFTP session processes. Attackers can send a publickey SSH_MSG_USERAUTH_REQUEST naming an existing user with a crafted ssh-ed25519-cert-v01@openssh.com blob, wrapping cert_datalen and triggering a heap out-of-bounds read and segmentation fault before signature checks.",
+      "published": "2026-12-21T09:50:53.797",
+      "updated": "2026-12-21T18:20:15.060",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/certs.c#L374-L393",
+        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/msg.c#L347-L360",
+        "https://github.com/proftpd/proftpd/commit/4c1c1e028842d42452eb9f2fff30602797f338a8",
+        "https://github.com/proftpd/proftpd/commit/4c2d8280c087636ed653b5badc93d5bdd54b4b0a",
+        "https://github.com/proftpd/proftpd/pull/2573",
+        "https://github.com/proftpd/proftpd/releases/tag/v1.3.10rc7",
+        "https://www.vulncheck.com/advisories/proftpd-1.3-10rc5-before-1.3-10rc7-mod-sftp-out-of-bounds-read-via-certificate-underflow"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00657,
+      "epss_percentile": 0.531,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-20T16:37:50.974885+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 39.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-151055",
       "aliases": [],
       "title": "",
@@ -127793,56 +128338,6 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 19.8
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-156311",
-      "aliases": [],
-      "title": "",
-      "description": "ProFTPD 1.3.10rc5 before 1.3.10rc7 contains an integer underflow in the mod_sftp OpenSSH certificate parser that allows unauthenticated remote attackers to crash SFTP session processes. Attackers can send a publickey SSH_MSG_USERAUTH_REQUEST naming an existing user with a crafted ssh-ed25519-cert-v01@openssh.com blob, wrapping cert_datalen and triggering a heap out-of-bounds read and segmentation fault before signature checks.",
-      "published": "2026-12-21T09:50:53.797",
-      "updated": "2026-12-21T09:50:54.017",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/certs.c#L374-L393",
-        "https://github.com/proftpd/proftpd/blob/v1.3.10rc6/contrib/mod_sftp/msg.c#L347-L360",
-        "https://github.com/proftpd/proftpd/commit/4c1c1e028842d42452eb9f2fff30602797f338a8",
-        "https://github.com/proftpd/proftpd/commit/4c2d8280c087636ed653b5badc93d5bdd54b4b0a",
-        "https://github.com/proftpd/proftpd/pull/2573",
-        "https://github.com/proftpd/proftpd/releases/tag/v1.3.10rc7",
-        "https://www.vulncheck.com/advisories/proftpd-1.3-10rc5-before-1.3-10rc7-mod-sftp-out-of-bounds-read-via-certificate-underflow"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-20T16:37:50.974885+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 39.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 13.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -130184,6 +130679,109 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-17T20:07:34.100858+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-124092",
+      "aliases": [],
+      "title": "",
+      "description": "Buffer over-read in Windows PCI Bus Driver allows an unauthorized attacker to disclose information with a physical attack.",
+      "published": "2026-12-08T18:20:05.367",
+      "updated": "2026-12-21T18:16:13.167",
+      "cvss": 4.6,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_11_26h1"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124092"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00449,
+      "epss_percentile": 0.40582,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 39.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 9.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-128150",
+      "aliases": [],
+      "title": "",
+      "description": "Untrusted pointer dereference in Windows Storage Spaces Controller allows an unauthorized attacker to disclose information with a physical attack.",
+      "published": "2026-12-08T18:20:56.930",
+      "updated": "2026-12-21T18:07:51.400",
+      "cvss": 4.6,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128150"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0048,
+      "epss_percentile": 0.4299,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-21T18:37:33.294850+00:00",
       "matched": [
         "windows"
       ],
@@ -155845,7 +156443,7 @@
       "title": "atari800 7.0.0 before 7.3.0 Heap Buffer Overflow via Download_And_Extract",
       "description": "atari800 7.0.0 before 7.3.0, when built with libcurl download support, contains a heap buffer overflow in Download_And_Extract() in src/download.c via mismatched zip size fields. Attackers serving a crafted stored zip entry whose compressed size exceeds its uncompressed size can overwrite heap memory, crashing atari800 and potentially executing code.",
       "published": "2026-12-21T17:30:54.839Z",
-      "updated": "2026-12-21T17:30:54.839Z",
+      "updated": "2026-12-21T18:20:22.773",
       "cvss": 8.7,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "severity": "high",
@@ -155869,7 +156467,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -185001,7 +185600,7 @@
       "title": "Yiisoft db-pgsql 2.0.0 before 2.1.0 SQL Injection via MultiRangeValueBuilder",
       "description": "Yiisoft db-pgsql 2.0.0 before 2.1.0 contains an SQL injection vulnerability in MultiRangeValueBuilder::build() that concatenates multirange array elements into a quoted SQL literal without escaping or parameter binding. Authenticated users controlling array values passed to PostgreSQL multirange columns via insert(), insertBatch(), update() or upsert() can close the literal and append SQL to change their role or copy password hashes.",
       "published": "2026-12-21T17:30:42.066Z",
-      "updated": "2026-12-21T17:30:42.066Z",
+      "updated": "2026-12-21T18:20:24.887",
       "cvss": 8.6,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
       "severity": "high",
@@ -185026,7 +185625,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -202935,23 +203535,21 @@
     {
       "id": "CVE-2026-156786",
       "aliases": [],
-      "title": "Octelium before 0.43.0 IP-Based Policy Bypass via X-Octelium-Client-Address Header",
+      "title": "",
       "description": "Octelium before 0.43.0 contains an IP-based policy bypass vulnerability that allows authenticated users to spoof their client IP address by supplying the X-Octelium-Client-Address header. Connected users sending requests over WireGuard tunnels can set this header to an allowed address, which the Vigil preauth middleware exposes as ctx.request.ip, bypassing IP-based Policy rules on HTTP, MCP, LLM, gRPC and Kubernetes Services.",
-      "published": "2026-12-21T17:30:31.326Z",
-      "updated": "2026-12-21T17:30:31.326Z",
+      "published": "2026-12-21T18:20:27.170",
+      "updated": "2026-12-21T18:20:27.170",
       "cvss": 5.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "octelium octelium"
-      ],
+      "vendor_products": [],
       "references": [
+        "https://github.com/octelium/octelium/blob/v0.42.0/cluster/common/vutils/vutils.go#L356-L358",
+        "https://github.com/octelium/octelium/blob/v0.42.0/cluster/vigil/vigil/modes/httpg/middlewares/preauth/preauth.go#L226-L340",
         "https://github.com/octelium/octelium/commit/f95b771559fa814d40eee61f27f77f4bc3fb0b21",
         "https://github.com/octelium/octelium/releases/tag/v0.43.0",
-        "https://github.com/octelium/octelium/blob/v0.42.0/cluster/vigil/vigil/modes/httpg/middlewares/preauth/preauth.go#L226-L340",
-        "https://github.com/octelium/octelium/blob/v0.42.0/cluster/common/vutils/vutils.go#L356-L358",
         "https://www.vulncheck.com/advisories/octelium-before-0.43.0-ip-based-policy-bypass-via-x-octelium-client-address-header"
       ],
       "exploit_ref": false,
@@ -202963,7 +203561,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
