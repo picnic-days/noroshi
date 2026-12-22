@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:37:31.452873+00:00",
+  "generated_at": "2026-12-22T13:07:36.015532+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -884,7 +884,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】\npymilvus(Milvus の Python SDK)の PyPI 版 3.0.6 に、認証情報を盗むマルウェアが混入していました。`import pymilvus` を実行すると動きます。公開は 2026-12-22 です。StepSecurity と SafeDep は、送信処理のバグでデータが外部に送られない可能性があると報告しています。ただし Mend は、3.0.6 は悪意あるものとして扱うべきだとしています。PyPI からは削除済みです。\n\n【原因の部品】\n- pymilvus は Milvus の公式 Python SDK です。\n- 公式のリリース手順を経由して混入したと報告されています。\n- 組み込み製品への影響は未確認です。\n\n【影響範囲】\n- 悪意あり: PyPI の 3.0.6(wheel と sdist)と、TestPyPI の 3.1.0rc122。\n- 3.0.5 は問題なしと報告されています。\n- 盗まれる対象は、環境変数、PID 1 の環境変数、~/.aws、~/.git-credentials、~/.vault-token、SSH/git トークン、シェル履歴、AI エージェントの認証ファイル(Gemini、Claude、Codex、OpenAI)です。\n- 送信先は 131.162.125.176:8080 です。\n\n【対応策】\n1. 最優先でやること\n- lockfile、requirements、CI のビルド履歴、コンテナイメージで pymilvus==3.0.6 を探してください。`pip show pymilvus` や `pip download` のキャッシュも確認してください。\n- 3.0.6 を入れた環境で import が実行されていたら、その環境の秘密情報をすべて再発行してください。対象はクラウドキー、Git/Vault のトークン、SSH 鍵、CI のシークレット、LLM の API キーです。\n- 該当環境のイメージとビルドは破棄して作り直してください。\n- 3.0.5 に固定してください。\n- 外部への 131.162.125.176 宛て通信のログを確認してください。\n2. すぐ更新できない場合の回避策\n- 3.0.6 を使わないようバージョンを固定してください(`pymilvus==3.0.5`)。\n- 上記 IP への通信をブロックしてください。\n- 3.0.6 を import する処理を止めてください。\n\n【各告知の関係】\n- GHSA / OpenSSF(MAL-2026-22228): 悪性パッケージの登録です。\n- StepSecurity、SafeDep、Mend: 第三者によるセキュリティ分析です。\n- 開発元(Milvus)の公式アドバイザリ: 今回は取得できず未確認です。\n- 国内の注意喚起: 未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-3qrm-jmpj-x547(取得失敗のため、案件データのみ参照)\nhttps://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer\nhttps://www.mend.io/blog/pymilvus-3-0-6-compromise/"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-105519",
@@ -163401,58 +163401,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-157208",
-      "aliases": [],
-      "title": "Imagemagick: imagemagick: incomplete fix for cve-2026-116149 — residual stack buffer overflow via crafted bzip2 compressed images",
-      "description": "A flaw was found in ImageMagick. This issue is an incomplete fix for CVE-2026-116149. A prior remediation for a stack-based buffer overflow in the handling of bzip2 compressed images did not include the prerequisite error-recording logic required for the status guard to take effect. As a result, crafted bzip2-compressed images can still overwrite stack memory during decoding, leading to memory corruption or a Denial of Service (DoS).",
-      "published": "2026-12-22T11:50:56.559Z",
-      "updated": "2026-12-22T12:19:23.410",
-      "cvss": 7.8,
-      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [
-        "rhel_els:6",
-        "rhel_els:7"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Red Hat Red Hat Enterprise Linux 6",
-        "ImageMagick",
-        "Red Hat Red Hat Enterprise Linux 7"
-      ],
-      "references": [
-        "https://access.redhat.com/security/cve/CVE-2026-157208",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2604747"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-22T12:07:35.111762+00:00",
-      "matched": [
-        "imagemagick"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 35.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 15.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141596",
       "aliases": [],
       "title": "",
@@ -192175,6 +192123,50 @@
         "cvss": 10.6,
         "unauth_network": 5,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-157208",
+      "aliases": [],
+      "title": "",
+      "description": "A flaw was found in ImageMagick. This issue is an incomplete fix for CVE-2026-116149. A prior remediation for a stack-based buffer overflow in the handling of bzip2 compressed images did not include the prerequisite error-recording logic required for the status guard to take effect. As a result, crafted bzip2-compressed images can still overwrite stack memory during decoding, leading to memory corruption or a Denial of Service (DoS).",
+      "published": "2026-12-22T12:19:23.253",
+      "updated": "2026-12-22T12:19:23.410",
+      "cvss": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-157208",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2604747"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:07:35.111762+00:00",
+      "matched": [
+        "imagemagick"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.6
       },
       "ai_analysis": ""
     },
