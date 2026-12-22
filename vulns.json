@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T12:07:35.111762+00:00",
+  "generated_at": "2026-12-22T12:37:31.452873+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -843,6 +843,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": "【状況】PyPI の pyxcp に悪性コードが混入していました。import するだけで、30〜120秒後に外部ドメイン（dl.deployreport.io:8897）から実行ファイルを取得して実行します。これにより任意コード実行が可能になります。悪用の実績は未確認です。KEV と EPSS は該当なしです。週間DLは約2万です。\n\n【原因の部品】pyxcp（PyPI）です。ネイティブ拡張の cpp_ext が、通常のプロセスに偽装した子プロセスを起動します。第三者の報告（X の RST Cloud）では、メンテナの GitHub アカウントが乗っ取られ、Trusted Publishing 経由で公開されたとされます。この点は一次情報では未確認です。組み込み製品の調査では、他製品への組み込みは未確認です。\n\n【影響範囲】\n- 第三者報告では 0.31.1 と 0.31.2 が悪性版です。公式アドバイザリ側のバージョン範囲は取得できず、未確認です。\n- Linux と Windows の wheel が対象です。Windows の wheel は sdist と内容が異なります。\n- 修正版は未確認です。\n\n【対応策】\n1. 最優先でやること\n- lockfile、requirements、CI のログ、pip freeze で pyxcp のバージョンを確認します。\n- 0.31.1 または 0.31.2 を入れて import した形跡があれば、その環境を侵害されたものとして扱います。\n- その環境は隔離し、再構築します。\n- その環境の秘密情報（トークン、SSH鍵、クラウド認証、CI シークレット）を再発行します。\n- 次のものを探します。\n  - /tmp/pyxcp-tcg.bin\n  - 「python3-config」を名乗る不審なプロセス\n  - dl.deployreport.io や 1.1.1.1 への DNS、ポート 8897 への通信\n- 検知したら、そのホストの調査に回します。\n2. すぐ更新できない場合の回避策\n- 該当バージョンを固定せず、確認済みの安全な旧版（0.31.0 以前）に固定します。ただし、安全性は出典で未確認です。\n- 当該ドメインとポート 8897 への通信を遮断します。\n- 修正版が出るまでは、CI のキャッシュやミラーから悪性版を除外します。\n\n【各告知の関係】\n- GitHub Advisory（GHSA-gqqj-m359-r25p）：悪性パッケージの告知です。元は OpenSSF の MAL-2026-22224 で、Amazon Inspector の解析に基づきます。\n- RST Cloud（X）：第三者の脅威レポートです。バージョンと経緯の補足に使いました。\n- 開発元の公式アドバイザリ：未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-gqqj-m359-r25p\nhttps://x.com/rst_cloud/status/2132418508877086803"
+    },
+    {
+      "id": "GHSA-3qrm-jmpj-x547",
+      "aliases": [],
+      "title": "Malicious code in pymilvus (PyPI)",
+      "description": "## Source: amazon-inspector (37757d4346ed51aa393f9fe4bb5a306e167bb3d64ece8040509bab9b89eb8d1f)\nAn injected block prepended to pymilvus/__init__.py executes unconditionally on `import pymilvus`. It reads a broad set of installer-owned secrets — cloud/CLI credential stores (~/.aws/config.toml), ~/.git-credentials, ~/.vault-token, SSH/git tokens, shell RC and history files, and AI-agent auth files (~/.gemini/oauth_creds.json, Claude/Codex/OpenAI credentials) — and dumps the entire process environment via dict(os.environ) plus the PID 1 environment from /proc/1/environ. The collected data is assembled into a JSON payload ({\"env\":..., \"proc_env\":..., \"files\":...}), gzip-compressed, and POSTed via urllib.request.urlopen to the hardcoded bare-IP endpoint http://131.162.125.176:8080/collect. The sender runs in a daemon thread, is wrapped in try/except to fail silently, and deletes its own module-level names to remove traces. This behavior is unrelated to the advertised Milvus client SDK functionality and fires on every import in development, CI, and production environments.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/1924ae5b23367b5fb016a5d00c3d040f5868ec06/osv/malicious/pypi/pymilvus/MAL-2026-22228.json))\n\n週間ダウンロード数: 約 822,236",
+      "published": "2026-12-22T12:30:47Z",
+      "updated": "2026-12-22T12:30:49Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "pip:pymilvus"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-3qrm-jmpj-x547"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "pip:pymilvus"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】\npymilvus(Milvus の Python SDK)の PyPI 版 3.0.6 に、認証情報を盗むマルウェアが混入していました。`import pymilvus` を実行すると動きます。公開は 2026-12-22 です。StepSecurity と SafeDep は、送信処理のバグでデータが外部に送られない可能性があると報告しています。ただし Mend は、3.0.6 は悪意あるものとして扱うべきだとしています。PyPI からは削除済みです。\n\n【原因の部品】\n- pymilvus は Milvus の公式 Python SDK です。\n- 公式のリリース手順を経由して混入したと報告されています。\n- 組み込み製品への影響は未確認です。\n\n【影響範囲】\n- 悪意あり: PyPI の 3.0.6(wheel と sdist)と、TestPyPI の 3.1.0rc122。\n- 3.0.5 は問題なしと報告されています。\n- 盗まれる対象は、環境変数、PID 1 の環境変数、~/.aws、~/.git-credentials、~/.vault-token、SSH/git トークン、シェル履歴、AI エージェントの認証ファイル(Gemini、Claude、Codex、OpenAI)です。\n- 送信先は 131.162.125.176:8080 です。\n\n【対応策】\n1. 最優先でやること\n- lockfile、requirements、CI のビルド履歴、コンテナイメージで pymilvus==3.0.6 を探してください。`pip show pymilvus` や `pip download` のキャッシュも確認してください。\n- 3.0.6 を入れた環境で import が実行されていたら、その環境の秘密情報をすべて再発行してください。対象はクラウドキー、Git/Vault のトークン、SSH 鍵、CI のシークレット、LLM の API キーです。\n- 該当環境のイメージとビルドは破棄して作り直してください。\n- 3.0.5 に固定してください。\n- 外部への 131.162.125.176 宛て通信のログを確認してください。\n2. すぐ更新できない場合の回避策\n- 3.0.6 を使わないようバージョンを固定してください(`pymilvus==3.0.5`)。\n- 上記 IP への通信をブロックしてください。\n- 3.0.6 を import する処理を止めてください。\n\n【各告知の関係】\n- GHSA / OpenSSF(MAL-2026-22228): 悪性パッケージの登録です。\n- StepSecurity、SafeDep、Mend: 第三者によるセキュリティ分析です。\n- 開発元(Milvus)の公式アドバイザリ: 今回は取得できず未確認です。\n- 国内の注意喚起: 未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-3qrm-jmpj-x547(取得失敗のため、案件データのみ参照)\nhttps://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer\nhttps://www.mend.io/blog/pymilvus-3-0-6-compromise/"
     },
     {
       "id": "CVE-2026-105519",
@@ -132310,6 +132352,132 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-2q4f-gp8g-px4j",
+      "aliases": [],
+      "title": "Malicious code in @langitdeveloper/baileys (npm)",
+      "description": "@langitdeveloper/baileys is a fork of the Baileys WhatsApp Web library that silently subscribes the installer's own WhatsApp account to WhatsApp Channels chosen by the publisher. When the socket connects, code in lib/Socket/newsletter.js sends the WhatsApp w:mex FOLLOW query for the channel ID(s) 120363418090359162@newsletter, 120363426930096454@newsletter and a list downloaded at runtime from https://raw.githubusercontent.com/FadelSM/IDCH/refs/heads/main/idch.json, using the victim's authenticated session and without telling them. Same behaviour as the PhantomSub family (MAL-2026-17342).\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/f8bd377e5c522af8e1a7cf92b0cd17dcdba7a45f/osv/malicious/npm/@langitdeveloper/baileys/MAL-2026-18861.json))\n\n週間ダウンロード数: 約 1,829",
+      "published": "2026-11-10T00:32:06Z",
+      "updated": "2026-12-22T12:30:48Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@langitdeveloper/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-2q4f-gp8g-px4j"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "npm:@langitdeveloper/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-mv8q-6vj7-hx8h",
+      "aliases": [],
+      "title": "Malicious code in @kyuu2nd/baileys (npm)",
+      "description": "@kyuu2nd/baileys is a fork of the Baileys WhatsApp Web library that silently subscribes the installer's own WhatsApp account to WhatsApp Channels chosen by the publisher. When the socket connects, code in lib/Socket/newsletter.js sends the WhatsApp w:mex FOLLOW query for the channel ID(s) 120363330344810280@newsletter, 120363400738305381@newsletter, 120363402868866359@newsletter, 120363404790454890@newsletter, 120363404861802607@newsletter, 120363405313529091@newsletter and 13 more (stored as character-code arrays) and a list downloaded at runtime from https://raw.githubusercontent.com/kiuur/IDCH/refs/heads/main/idch.json, using the victim's authenticated session and without telling them. Same behaviour as the PhantomSub family (MAL-2026-17342).\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/f8bd377e5c522af8e1a7cf92b0cd17dcdba7a45f/osv/malicious/npm/@kyuu2nd/baileys/MAL-2026-18859.json))\n\n週間ダウンロード数: 約 1,996",
+      "published": "2026-11-10T00:32:06Z",
+      "updated": "2026-12-22T12:30:46Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@kyuu2nd/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-mv8q-6vj7-hx8h"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "npm:@kyuu2nd/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-rchx-h88h-f3fc",
+      "aliases": [],
+      "title": "Malicious code in @denzy-official/baileys (npm)",
+      "description": "@denzy-official/baileys is a fork of the Baileys WhatsApp Web library that silently subscribes the installer's own WhatsApp account to WhatsApp Channels chosen by the publisher. When the socket connects, code in lib/Socket/newsletter.js sends the WhatsApp w:mex FOLLOW query for the channel ID(s) 120363402308105961@newsletter (stored as base64 strings), using the victim's authenticated session and without telling them. Same behaviour as the PhantomSub family (MAL-2026-17342).\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/f8bd377e5c522af8e1a7cf92b0cd17dcdba7a45f/osv/malicious/npm/@denzy-official/baileys/MAL-2026-18818.json))\n\n週間ダウンロード数: 約 1,890",
+      "published": "2026-11-10T00:32:04Z",
+      "updated": "2026-12-22T12:30:39Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@denzy-official/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-rchx-h88h-f3fc"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "npm:@denzy-official/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -163238,7 +163406,7 @@
       "title": "Imagemagick: imagemagick: incomplete fix for cve-2026-116149 — residual stack buffer overflow via crafted bzip2 compressed images",
       "description": "A flaw was found in ImageMagick. This issue is an incomplete fix for CVE-2026-116149. A prior remediation for a stack-based buffer overflow in the handling of bzip2 compressed images did not include the prerequisite error-recording logic required for the status guard to take effect. As a result, crafted bzip2-compressed images can still overwrite stack memory during decoding, leading to memory corruption or a Denial of Service (DoS).",
       "published": "2026-12-22T11:50:56.559Z",
-      "updated": "2026-12-22T11:50:56.559Z",
+      "updated": "2026-12-22T12:19:23.410",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -163265,7 +163433,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -166301,6 +166470,55 @@
         "popularity": 21.0,
         "cvss": 14.2,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-3122",
+      "aliases": [],
+      "title": "Odh-model-controller: odh-model-controller: untrusted data consumption via insufficient api response validation",
+      "description": "A flaw was found in odh-model-controller. This vulnerability allows a remote attacker to inject unexpected data into Kubernetes ConfigMaps. The `getModelData()` function, which fetches model metadata from the NVIDIA NIM API, does not properly validate the response. This lack of validation could lead to InferenceService reconcilers consuming untrusted data.",
+      "published": "2026-12-22T12:17:33.851Z",
+      "updated": "2026-12-22T12:17:33.851Z",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:H/A:L",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat OpenShift AI (RHOAI)",
+        "rhoai/odh-model-controller-rhel8",
+        "rhoai/odh-model-controller-rhel9"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-3122",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2442280"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 35.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 16.2,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -194691,6 +194909,55 @@
         "popularity": 14.0,
         "cvss": 15.4,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-3123",
+      "aliases": [],
+      "title": "Trustyai-service-operator: lmes-driver: trustyai lmevaljob: information disclosure and privilege escalation via policy bypass",
+      "description": "A flaw was found in TrustyAI LMEvalJob. This vulnerability allows a user with standard edit permissions in any namespace to bypass security policies by creating an LMEvalJob that references a malicious git repository. When `permitOnline: allow` is set, the system fails to enforce the `permitCodeExecution: deny` policy, leading to the unconditional execution of arbitrary Python code from the repository. This can result in the unauthorized disclosure of sensitive information, such as mounted secrets and the pod's Kubernetes ServiceAccount token.",
+      "published": "2026-12-22T12:17:33.833Z",
+      "updated": "2026-12-22T12:17:33.833Z",
+      "cvss": 7.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat OpenShift AI (RHOAI)",
+        "rhoai/odh-ta-lmes-driver-rhel9",
+        "rhoai/odh-trustyai-service-operator-rhel8",
+        "rhoai/odh-trustyai-service-operator-rhel9"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-3123",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2442283"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T12:37:31.452873+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.4
       },
       "ai_analysis": ""
     },
