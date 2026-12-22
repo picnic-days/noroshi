@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:07:32.573316+00:00",
+  "generated_at": "2026-12-22T22:37:31.919618+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -926,7 +926,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】npmの悪性パッケージ「@okkishops/social-cli」(GHSA-gh2p-fpp8-m23j)が登録されています。GitHub Advisoryは、このパッケージが入った、または動いたPCは完全に侵害されたものとして扱うよう求めています。悪用の有無やマルウェアの具体的な挙動は未確認です。アドバイザリ本文を取得できず、検索でも個別の情報は得られませんでした。週間DLは約146,150件です。\n\n【原因の部品】@okkishops/social-cli(npm)。脆弱性ではなくパッケージ自体が悪性です。組み込み製品や修正版はありません(未確認)。\n\n【影響範囲】該当バージョンは未確認なので、バージョンを問わず全て対象と見なしてください。直接依存だけでなく、他パッケージ経由の推移的依存も確認してください。\n\n【対応策】\n1. 最優先でやること\n- リポジトリの package.json、package-lock.json、yarn.lock、pnpm-lock.yaml を「@okkishops/social-cli」で検索します。\n- CI/CDのビルド履歴や、開発者PCのnode_modules(`npm ls @okkishops/social-cli`)も確認します。\n- 該当があれば、そのPCやCIランナーを隔離します。\n- 別の安全な端末から、そこにあった秘密情報を全て再発行します。対象はnpmトークン、GitHubトークン、SSH鍵、クラウド鍵、.env、CIのシークレットです。\n- パッケージを削除しても完全には除去できない可能性があります。PCやランナーは再構築を推奨します。\n- 不審なログイン、公開操作、外部への通信がなかったか調べます。\n2. すぐ更新できない場合の回避策\n- 修正版はないため更新では解決しません。\n- lockfileから除去し、キャッシュ(`npm cache clean --force`)も消します。\n- 当面は、CIや社内レジストリでこのパッケージの取得をブロックします。\n\n【各告知の関係】\n- GitHub Advisory(GHSA)のみです。元の部品の開発元、製品ベンダー、国内機関による告知は未確認です。\n\n【出典】\nhttps://github.com/advisories/GHSA-gh2p-fpp8-m23j"
+      "ai_analysis": ""
     },
     {
       "id": "GHSA-hv2q-j845-gpgf",
@@ -968,7 +968,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】\nnpm パッケージ @okkishops/social-cli-linux-x64 が悪性パッケージ(マルウェア)として GitHub Advisory(GHSA-hv2q-j845-gpgf)に登録されています。インストールまたは実行した PC は完全に侵害された前提で扱う必要があります。悪用の有無、混入の経緯、攻撃者の挙動は未確認です。アドバイザリ本文の再取得はアクセス制限で失敗しました。下の内容は、渡された案件情報だけに基づきます。\n\n【原因の部品】\n- 該当は @okkishops/social-cli-linux-x64 そのものです。正規ライブラリの脆弱性ではありません。\n- 組み込み製品や修正版はありません。\n- 名前からは Linux x64 向けの CLI 用バイナリパッケージとみられます(推測)。\n- 週間ダウンロード数は約 14.6 万と報じられています。\n\n【影響範囲】\n- 影響バージョンは未確認です。全バージョンを疑ってください。\n- 対象は、このパッケージを直接または間接依存として入れた Linux x64 の開発機、CI、サーバです。\n- 親パッケージ(social-cli など)の optional dependency として入る可能性があります(未確認)。\n\n【対応策】\n1. 最優先でやること\n- 次のファイルや履歴を検索します。\n  - package-lock.json、yarn.lock、pnpm-lock.yaml\n  - CI のビルドログ\n  - コンテナイメージ\n  - `npm ls @okkishops/social-cli-linux-x64`\n- 該当があれば、その端末をネットワークから隔離します。\n- 別の安全な PC から、次の秘密情報をすべて再発行します。\n  - npm、GitHub、クラウドの各トークン\n  - SSH 鍵\n  - CI の secrets\n  - .env の内容\n- 端末は削除だけで済ませず、再構築します。\n- 不審な通信やログインがないか、ログを確認します。\n2. すぐ更新できない場合の回避策\n- 依存から外してバージョンを固定します。\n- 社内レジストリでこのパッケージをブロックします。\n- CI では `--ignore-scripts` を使います。\n\n【各告知の関係】\n- GitHub Advisory Database(GHSA)の悪性パッケージ告知が唯一の確認済み告知です。\n- 開発元の修正や、組み込み製品ベンダー、公的機関による告知は確認できていません(未確認)。\n\n【出典】\nhttps://github.com/advisories/GHSA-hv2q-j845-gpgf"
+      "ai_analysis": ""
     },
     {
       "id": "GHSA-ppch-gc7x-w6j8",
@@ -1010,7 +1010,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】\nnpm パッケージ @okki-aireach/aireach-cli がマルウェアと判定されています(GitHub Advisory GHSA-ppch-gc7x-w6j8)。アドバイザリによると、このパッケージが入っている端末は完全に侵害された可能性があります。週間ダウンロード数は約12万です。CISA KEV への掲載はなく、悪用状況の詳細は未確認です。GitHub の本文は取得できず(アクセス制限)、検索でも詳細は見つかりませんでした。そのため、悪意ある挙動、該当バージョン、修正版は未確認です。\n\n【原因の部品】\nnpm の @okki-aireach/aireach-cli です。開発元の正規アドバイザリは確認できていません。これを組み込んだ製品は未確認です。\n\n【影響範囲】\n該当バージョンは未確認なので、どのバージョンでも疑ってください。インストールや実行をした開発者端末、CI/CD、サーバが対象です。\n\n【対応策】\n1. 最優先でやること\n- lockfile(package-lock.json、yarn.lock、pnpm-lock.yaml)、CI のログや履歴、社内レジストリで、このパッケージ名を検索します。\n- 使っていた場合は、その端末や CI ランナーをネットワークから隔離します。\n- 別の端末から、その端末にあった秘密情報をすべて再発行します。対象は npm トークン、GitHub トークン、SSH 鍵、クラウドの認証情報、API キー、.env の内容です。\n- パッケージを削除するだけでは不十分です。端末の再構築を推奨します。\n- 不審な通信や、その期間のリポジトリへの push、公開されたパッケージがないか確認します。\n2. すぐ更新できない場合の回避策\n- 修正版は存在しません。使用を中止してください。\n- 依存の追加を止めるため、社内レジストリでこのパッケージをブロックします。\n\n【各告知の関係】\n- GitHub Advisory(マルウェア告知)の1件のみです。\n- 元部品の開発元による修正告知、組み込み製品の告知、公的機関の注意喚起は確認できていません。\n\n【出典】\nhttps://github.com/advisories/GHSA-ppch-gc7x-w6j8"
+      "ai_analysis": ""
     },
     {
       "id": "GHSA-7v93-79f3-rvcj",
@@ -1052,7 +1052,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】\nnpmパッケージ @okki-aireach/aireach-cli-linux-x64 が悪性(マルウェア)と判定されました(GitHub Advisory GHSA-7v93-79f3-rvcj)。週間DLは約12.2万です。悪用の有無やCVSSは未確認です。アドバイザリ本文の取得に失敗し、追加検索でも詳細は見つかりませんでした。そのため、マルウェアの挙動、混入したバージョン、公開時期はすべて未確認です。\n\n【原因の部品】\n悪性パッケージ本体です。脆弱性のある正規ライブラリではありません。組み込み製品は未確認です。名前からは、aireach-cli のLinux x64向けバイナリ配布パッケージと推測されます。ただし確認はできていません。\n\n【影響範囲】\n- 該当パッケージ:npm の @okki-aireach/aireach-cli-linux-x64\n- バージョン:未確認。全バージョンを疑ってください。\n- 対象:インストールまたは実行したLinux環境(開発PC、CI、コンテナ)\n\n【対応策】\n1. 最優先でやること\n- package-lock.json、yarn.lock、pnpm-lock.yaml、CI履歴、コンテナイメージを「@okki-aireach」で検索します。親パッケージ(aireach-cli)の依存経由も確認してください。\n- 該当した場合は、その端末を完全に侵害されたものとして扱い、ネットワークから隔離します。\n- 別の端末から、その環境にあった秘密情報をすべて再発行します。対象は npmトークン、GitHubトークン、SSH鍵、クラウド認証情報、CIのシークレット、.env の内容です。\n- パッケージを削除するだけでは不十分です。端末の再構築、またはイメージの作り直しを推奨します。\n- 感染期間中のログ(不審な外部通信、認証情報の不正利用)を確認します。\n2. 回避策\n- 該当しなかった場合も、依存関係の固定と、CIでの新規パッケージのレビューを行います。\n- 当該パッケージのブロックや、社内レジストリからの排除を行います。\n\n【各告知の関係】\n- GitHub Advisory(GHSA-7v93-79f3-rvcj):マルウェア警告の単独告知です。\n- 元の部品の修正、組み込み製品の更新、国内注意喚起:確認できませんでした(未確認)。\n\n【出典】\nhttps://github.com/advisories/GHSA-7v93-79f3-rvcj"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-105519",
@@ -191234,6 +191234,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-158279",
+      "aliases": [],
+      "title": "Laravel Firewall before 2.3.1 and 3.0.1 IP Allow List Bypass via CF-Connecting-IP Header",
+      "description": "Laravel Firewall before 2.3.1 and 3.0.0 before 3.0.1 contains an IP spoofing vulnerability in the ip() helper in src/Traits/Helper.php that trusts the CF-Connecting-IP header without verifying the request originated from Cloudflare. Unauthenticated attackers can send a forged CF-Connecting-IP header to match a whitelisted address, skip all firewall middleware, evade IP blocks, or trigger automatic blocking of other IP addresses.",
+      "published": "2026-12-22T22:15:37.416Z",
+      "updated": "2026-12-22T22:15:37.416Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "akaunting laravel-firewall"
+      ],
+      "references": [
+        "https://github.com/akaunting/laravel-firewall/commit/3dae4a414a436d3ffc2afabeeb0f6d46b60dc856",
+        "https://github.com/akaunting/laravel-firewall/commit/91d610e26dded61e500aa3dd5ea5355bcaebf1e3",
+        "https://github.com/akaunting/laravel-firewall/releases/tag/3.0.1",
+        "https://github.com/akaunting/laravel-firewall/releases/tag/2.3.1",
+        "https://github.com/akaunting/laravel-firewall/blob/3.0.0/src/Traits/Helper.php#L109-L118",
+        "https://www.vulncheck.com/advisories/laravel-firewall-before-2.3.1-and-3.0.1-ip-allow-list-bypass-via-cf-connecting-ip-header"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T22:37:31.919618+00:00",
+      "matched": [
+        "laravel"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 32.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-77624",
       "aliases": [],
       "title": "",
@@ -193928,6 +193979,56 @@
         "popularity": 21.0,
         "cvss": 10.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-158277",
+      "aliases": [],
+      "title": "Laravel Boost before 2.11.2 Improper Certificate Validation via MakesHttpRequests::client()",
+      "description": "Laravel Boost before 2.11.2 contains an improper certificate validation vulnerability in MakesHttpRequests::client() that disables TLS verification when the environment is local or testing. Attackers positioned to intercept developer traffic can impersonate the hosted Boost API to read requests and tamper with documentation search results returned to AI agents.",
+      "published": "2026-12-22T22:15:39.621Z",
+      "updated": "2026-12-22T22:15:39.621Z",
+      "cvss": 6.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "laravel boost"
+      ],
+      "references": [
+        "https://github.com/laravel/boost/pull/1118",
+        "https://github.com/laravel/boost/commit/1caa4f209ed16a0d0cee120813db9f9af078c522",
+        "https://github.com/laravel/boost/releases/tag/v2.11.2",
+        "https://github.com/laravel/boost/blob/v2.11.1/src/Concerns/MakesHttpRequests.php#L19-L22",
+        "https://www.vulncheck.com/advisories/laravel-boost-before-2.11.2-improper-certificate-validation-via-makeshttprequests-client"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T22:37:31.919618+00:00",
+      "matched": [
+        "laravel"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 12.6,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
