@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:37:29.348536+00:00",
+  "generated_at": "2026-12-22T01:07:32.878247+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -104310,6 +104310,62 @@
         "popularity": 30,
         "cvss": 12.6,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-149638",
+      "aliases": [
+        "GHSA-g2p2-75pc-2pm6"
+      ],
+      "title": "Vaadin Flow does not enforce configured upload limits on non-multipart requests",
+      "description": "### Summary\n\nThe request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an `UploadHandler` or on the legacy `StreamReceiver`, were only enforced for `multipart/form-data` requests. An upload sent as the raw request body was not checked against them.\n\n### Impact\n\nOnly applications that configure upload limits are affected. A user who can reach a view containing an upload can send a body of any size, which exhausts memory or disk, and several concurrent requests are enough to make the server unavailable. If the upload view is reachable without logging in, no authentication is needed. Since Vaadin 25.0 the Upload component sends raw request bodies by default; on earlier versions the attack takes a crafted request.\n\n### Not affected\n\nApplications that configure no upload limits. Vaadin 7 and 8, 11 to 13, 14.0 to 14.9.6, 15 to 21, 22.0 and for Platform only : 23.0 to 23.3.7 while for Flow Server range : 23.0 to 23.3.4.\n\n### Patches\n\nFixed in Vaadin 25.3.10, 24.10.16, 24.9.28, 24.7.22, 24.4.31, 23.6.22 and 14.14.12, which ship `flow-server` 25.3.11, 24.10.20, 24.9.34, 24.7.23, 24.4.24, 23.6.19 and 2.13.11, and in the 25.4.0-rc5 prerelease. The fixes for the 14, 23 and 24 lines need Vaadin extended maintenance. Lines that are out of maintenance received no fix: move to the newest release of the same major if available or for Vaadin 10 and 22 - use next available patched versions in v14.x or v23.x.\n\n### Workarounds\n\nLimit the request body size for the upload URLs at the reverse proxy, for example with client_max_body_size in nginx, or with a servlet filter that rejects or caps large request bodies. Servlet container and Spring multipart limits usually do not apply to raw request bodies: Tomcat maxPostSize and Jetty's form limits cover only form-encoded bodies, and spring.servlet.multipart.* covers only multipart requests. Forcing the Upload component to send multipart requests is not enough on its own, because a crafted request can still send a raw body directly.",
+      "published": "2026-12-22T00:58:44Z",
+      "updated": "2026-12-22T00:59:03Z",
+      "cvss": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "maven:com.vaadin:vaadin",
+        "maven:com.vaadin:vaadin-core",
+        "maven:com.vaadin:flow-server"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-g2p2-75pc-2pm6",
+        "https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6",
+        "https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84",
+        "https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682",
+        "https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e",
+        "https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01203,
+      "epss_percentile": 0.69888,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T01:07:32.878247+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 42.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 16.4,
+        "unauth_network": 5,
+        "epss": 0.2
       },
       "ai_analysis": ""
     },
