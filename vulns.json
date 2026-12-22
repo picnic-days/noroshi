@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:07:32.373682+00:00",
+  "generated_at": "2026-12-22T00:37:29.348536+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -183177,6 +183177,60 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-145808",
+      "aliases": [
+        "GHSA-p9cj-vqc4-6qf6"
+      ],
+      "title": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+      "description": "Hugging Face Transformers before 5.25.0 fails to enforce the force_model pin in the serve command's /load_model and /v1/audio/transcriptions handlers, allowing unauthenticated clients to load arbitrary models. Attackers can load arbitrary local directories or Hub repositories that are never unloaded, exhausting host or GPU memory and, with trust_remote_code enabled, executing chosen repository code.",
+      "published": "2026-12-06T21:30:27Z",
+      "updated": "2026-12-22T00:20:59Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "pip:transformers"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145808",
+        "https://github.com/huggingface/transformers/pull/50927",
+        "https://github.com/huggingface/transformers/commit/f6b7cbef762d0b5997a2dcab0a6ea33f28f68753",
+        "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/server.py#L126-L137",
+        "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/transcription.py#L113-L115"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00548,
+      "epss_percentile": 0.47437,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-06T21:30:18.809754+00:00",
+      "matched": [
+        "transformers"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 32.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 17.4,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-59429",
       "aliases": [],
       "title": "Spring Framework Denial of Service via PathPattern",
@@ -193874,56 +193928,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-145808",
-      "aliases": [],
-      "title": "",
-      "description": "Hugging Face Transformers before 5.25.0 fails to enforce the force_model pin in the serve command's /load_model and /v1/audio/transcriptions handlers, allowing unauthenticated clients to load arbitrary models. Attackers can load arbitrary local directories or Hub repositories that are never unloaded, exhausting host or GPU memory and, with trust_remote_code enabled, executing chosen repository code.",
-      "published": "2026-12-06T19:16:56.627",
-      "updated": "2026-12-10T04:17:22.103",
-      "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/server.py#L126-L137",
-        "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/transcription.py#L113-L115",
-        "https://github.com/huggingface/transformers/commit/f6b7cbef762d0b5997a2dcab0a6ea33f28f68753",
-        "https://github.com/huggingface/transformers/pull/50927",
-        "https://github.com/huggingface/transformers/releases/tag/v5.25.0",
-        "https://www.vulncheck.com/advisories/hugging-face-transformers-before-5.25.0-model-pin-bypass-via-load-model"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00548,
-      "epss_percentile": 0.47486,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-06T21:30:18.809754+00:00",
-      "matched": [
-        "transformers"
-      ],
-      "match_type": "keyword",
-      "tier": 3,
-      "score": 29.5,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 7.0,
-        "cvss": 17.4,
-        "unauth_network": 5,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-147585",
       "aliases": [],
       "title": "",
@@ -200010,22 +200014,20 @@
     {
       "id": "CVE-2026-102679",
       "aliases": [],
-      "title": "Kite: Proxy Path Traversal to RBAC Bypass",
+      "title": "",
       "description": "Kite is a Kubernetes dashboard. In versions from 0.6.9 through 0.14.0, Kite checks access to the pod or service named in a Kubernetes proxy request before normalizing the upstream path. An authenticated user with read permission on a pod or service can escape the authorized proxy path and read other Kubernetes API resources accessible to Kite's service account. Version 0.14.1 fixes the issue.",
-      "published": "2026-12-21T23:12:02.896Z",
-      "updated": "2026-12-21T23:12:02.896Z",
+      "published": "2026-12-22T00:20:12.897",
+      "updated": "2026-12-22T00:20:13.067",
       "cvss": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "kite-org kite"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://github.com/kite-org/kite/security/advisories/GHSA-c534-2w9c-x7fm",
         "https://github.com/kite-org/kite/commit/08116eed557f8d6982cc83af0b02991e0f3577d5",
-        "https://github.com/kite-org/kite/releases/tag/v0.14.1"
+        "https://github.com/kite-org/kite/releases/tag/v0.14.1",
+        "https://github.com/kite-org/kite/security/advisories/GHSA-c534-2w9c-x7fm"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -200036,7 +200038,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
