@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T10:07:29.922788+00:00",
+  "generated_at": "2026-12-22T10:37:30.001505+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -115417,6 +115417,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-146105",
+      "aliases": [],
+      "title": "",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-auth: validate DH value length when reusing a group\n\nWhen a DH-HMAC-CHAP challenge names the DH group that's already in use,\nnvme_auth_process_dhchap_challenge() skips the DH value length checks.\nA challenge with an empty DH value for a non-NULL group, or with a DH\nvalue for the NULL group, then returns 0, even though the same\nchallenge for a new group is rejected.\n\nRun the same two checks before reusing the group.\n\nFound with Quality Playbook\n(https://github.com/andrewstellman/quality-playbook).",
+      "published": "2026-12-16T16:19:26.230",
+      "updated": "2026-12-22T10:18:01.813",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://git.kernel.org/stable/c/5899eb7484d48ce02401c750418c416a22427df8",
+        "https://git.kernel.org/stable/c/5cce12122887aec39b5b9d289cd058c8c5ca2d16",
+        "https://git.kernel.org/stable/c/a3c796c69bbbeb372201c0250381074fce9945f0",
+        "https://git.kernel.org/stable/c/ab6827c4dd8ebd0324efb5ceb79a313bff6182a8",
+        "https://git.kernel.org/stable/c/baf72ca662dd699a9c30a7ea1410f7565f54dfcb",
+        "https://git.kernel.org/stable/c/e889b2858a5194d0887a1262badd76d999c52ef6",
+        "http://seclists.org/fulldisclosure/2026/Dec/58"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00712,
+      "epss_percentile": 0.55343,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-16T16:37:23.275918+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-112974",
       "aliases": [],
       "title": "",
@@ -117591,56 +117642,6 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 11.0,
-        "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-146105",
-      "aliases": [],
-      "title": "",
-      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-auth: validate DH value length when reusing a group\n\nWhen a DH-HMAC-CHAP challenge names the DH group that's already in use,\nnvme_auth_process_dhchap_challenge() skips the DH value length checks.\nA challenge with an empty DH value for a non-NULL group, or with a DH\nvalue for the NULL group, then returns 0, even though the same\nchallenge for a new group is rejected.\n\nRun the same two checks before reusing the group.\n\nFound with Quality Playbook\n(https://github.com/andrewstellman/quality-playbook).",
-      "published": "2026-12-16T16:19:26.230",
-      "updated": "2026-12-17T15:23:38.357",
-      "cvss": 7.5,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://git.kernel.org/stable/c/5899eb7484d48ce02401c750418c416a22427df8",
-        "https://git.kernel.org/stable/c/5cce12122887aec39b5b9d289cd058c8c5ca2d16",
-        "https://git.kernel.org/stable/c/a3c796c69bbbeb372201c0250381074fce9945f0",
-        "https://git.kernel.org/stable/c/ab6827c4dd8ebd0324efb5ceb79a313bff6182a8",
-        "https://git.kernel.org/stable/c/baf72ca662dd699a9c30a7ea1410f7565f54dfcb",
-        "https://git.kernel.org/stable/c/e889b2858a5194d0887a1262badd76d999c52ef6"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00206,
-      "epss_percentile": 0.1099,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-16T16:37:23.275918+00:00",
-      "matched": [
-        "linux-kernel"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 41.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 15.0,
-        "unauth_network": 5,
         "epss": 0.0
       },
       "ai_analysis": ""
