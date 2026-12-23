@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:07:31.930572+00:00",
+  "generated_at": "2026-12-23T10:37:39.227032+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -153259,7 +153259,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer\n\n__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses\nconn->chan_l which is guarded by conn->lock. The lock fails to be held\nwhen calling from l2cap_sock.c.\n\nFix by using l2cap_chan_conn_lock(), and taking the locks in required\norder l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with\nsk->sk_state precheck.  Move the L2CAP defer handling to\nl2cap_sock_defer().\n\nThe code should also take l2cap_chan_lock() for sibling channels, but\nthat needs separate fix due to lock nesting.",
       "published": "2026-11-30T14:18:15.883",
-      "updated": "2026-12-06T01:17:10.933",
+      "updated": "2026-12-23T10:18:30.087",
       "cvss": 8.0,
       "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -153268,7 +153268,8 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/32d86e048d8efedb7aa6cbbd3c36c3c435401c92",
-        "https://git.kernel.org/stable/c/878dd63b28288fb36acc187e27b7d4f86ffdaac7"
+        "https://git.kernel.org/stable/c/878dd63b28288fb36acc187e27b7d4f86ffdaac7",
+        "https://git.kernel.org/stable/c/920983ddbb607445e1b5730229f1ab66d9ec7c83"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -153276,7 +153277,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00575,
-      "epss_percentile": 0.48893,
+      "epss_percentile": 0.48959,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -161447,7 +161448,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()\n\nl2cap_sock_shutdown() has the race condition\n\n    [Task 1]                      [Task 2]\n    l2cap_sock_shutdown           l2cap_sock_connect\n      l2cap_chan_lock               l2cap_chan_connect\n      conn = ... /* == NULL*/\n      l2cap_chan_unlock ------------> l2cap_chan_lock\n      if (conn) /* false */\n                                      __l2cap_chan_add(conn, chan)\n      l2cap_chan_lock <-------------- l2cap_chan_unlock\n      l2cap_chan_close /* chan->conn->lock not held! */\n\nconn->lock protects conn->chan_l and is not properly held here.\n\nUse the l2cap_chan_close_unlocked() helper that ensures conn->lock is\nheld for l2cap_chan_close().",
       "published": "2026-11-30T14:18:16.300",
-      "updated": "2026-12-06T01:17:11.173",
+      "updated": "2026-12-23T10:18:30.503",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -161456,7 +161457,8 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/6dbe2ac00eb330be99898cd390be883221d6d156",
-        "https://git.kernel.org/stable/c/79ff49a72c06abdf76872dccc687e2a83c4f407f"
+        "https://git.kernel.org/stable/c/79ff49a72c06abdf76872dccc687e2a83c4f407f",
+        "https://git.kernel.org/stable/c/d087cfe0c3896c092dc88d95b6512f368dac8888"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -161464,7 +161466,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00309,
-      "epss_percentile": 0.25532,
+      "epss_percentile": 0.25139,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -166647,7 +166649,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: fastrpc: avoid duplicate DMA mappings in fastrpc_create_maps()\n\nDMA handles passed as invoke arguments (scalars beyond nbufs) may refer\nto the same dma_buf fd as an input/output buffer argument. Taking an\nextra reference for such DMA handle maps leads to duplicate mappings and\nan unbalanced reference count, since DMA handle maps are released\nseparately when the DSP returns the fd through the fdlist.\n\nFix this by not taking an extra reference for DMA handle arguments\n(take_ref = false) and tagging them with FASTRPC_MAP_DMA_HANDLE. As\nthese maps are borrowed references, fastrpc_get_args() re-validates the\nmap via fastrpc_map_lookup() before dereferencing it, so it is not used\nafter being freed. fastrpc_put_args() only releases maps flagged as\nFASTRPC_MAP_DMA_HANDLE and clears the flag to guarantee the map is freed\nexactly once.",
       "published": "2026-12-22T14:19:37.073",
-      "updated": "2026-12-23T06:18:12.657",
+      "updated": "2026-12-23T10:18:31.000",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -166656,6 +166658,7 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/2c63a72be4d33b806288947c514d41516626a7c3",
+        "https://git.kernel.org/stable/c/74f6b5d3dfdfe1924a892827b8e7413428c9de5d",
         "https://git.kernel.org/stable/c/f116b7202308edfe857ce95e9de5f806fbb6448e"
       ],
       "exploit_ref": false,
@@ -195925,7 +195928,7 @@
       "title": "",
       "description": "Missing Authentication for Critical Function vulnerability in Apache APISIX Ingress Controller.\n\n\n\nAny workload that can reach the webhook over the cluster network can use this to run arbitrary code in the APISIX gateway and obtain Secrets from any namespace, without Kubernetes permissions or the Admin API key.\n\n\n\nOnly deployments with the admission webhook enabled, which is the Helm chart default, are affected. The gateway must be APISIX 3.15.0 or later in standalone mode, or 3.17.0 or later with etcd.\n\nThis issue affects Apache APISIX Ingress Controller: from 2.1.0 through 2.2.0.\n\n\n\nUsers are recommended to upgrade to version 2.3.0, which fixes the issue. Users who cannot upgrade immediately should disable the webhook or restrict network access to it with a NetworkPolicy.",
       "published": "2026-12-23T09:18:09.530",
-      "updated": "2026-12-23T09:18:09.530",
+      "updated": "2026-12-23T10:18:32.367",
       "cvss": 8.6,
       "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -195933,7 +195936,8 @@
       "packages": [],
       "vendor_products": [],
       "references": [
-        "https://lists.apache.org/thread/pf8zvjdsr9g66t6qyk59jgkhhy6pfsg1"
+        "https://lists.apache.org/thread/pf8zvjdsr9g66t6qyk59jgkhhy6pfsg1",
+        "http://www.openwall.com/lists/oss-security/2026/12/23/4"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -277209,7 +277213,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: 6lowpan: use l2cap_chan_close_unlocked()\n\n6lowpan.c is using l2cap_chan_close() without taking chan->conn->lock,\nso it may modify conn->chan_l without holding the guarding lock.\n\nFix the locking by using the l2cap_chan_close_unlocked() helper that\nacquires the necessary locks.",
       "published": "2026-11-30T14:18:16.140",
-      "updated": "2026-11-30T14:18:16.140",
+      "updated": "2026-12-23T10:18:30.337",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -277218,6 +277222,7 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/a69dd52612ea6c763f76553e355ee03b981b4ed4",
+        "https://git.kernel.org/stable/c/b194e8d182d11fbcd5a28e8a59929f39b95fabf8",
         "https://git.kernel.org/stable/c/b47753eebca84904173dc4e6b6aa45c87d7a7cf3"
       ],
       "exploit_ref": false,
@@ -277225,8 +277230,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00198,
+      "epss_percentile": 0.09582,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -277242,7 +277247,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -334868,7 +334874,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtiofs: fix lost wakeup on a full virtqueue\n\nvirtio_fs_enqueue_req() drops fsvq->lock when virtqueue_add_sgs() fails\nwith -ENOSPC, and the caller requeues the request in a second critical\nsection.  Completion processing can run in between: it reaps a\ncompletion, finds queued_reqs empty, and does not schedule dispatch.  If\nthe queue then goes idle, the request can remain on queued_reqs and keep\nin_flight above zero.  A subsequent virtio_fs_drain_queue() can wait\nindefinitely.\n\nOn -ENOSPC, add the request to queued_reqs before releasing fsvq->lock,\nas send_forget_request() does.  This prevents\nvirtio_fs_requests_done_work() from checking queued_reqs between the\nfailed submission and the insertion.  Both callers can then return\nimmediately on -ENOSPC.\n\nFree req->argbuf before adding the request to queued_reqs.  Once\nfsvq->lock is released, the dispatch worker may already have taken the\nrequest, so the -ENOSPC return path must skip any further access to req.\n\nCount the request in in_flight on its first submission.  A retry keeps\nthe existing count.",
       "published": "2026-12-22T14:19:38.940",
-      "updated": "2026-12-22T14:19:38.940",
+      "updated": "2026-12-23T10:18:31.173",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334876,6 +334882,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/3a49909fa7f106c7a566213f5c1066802b31c143",
         "https://git.kernel.org/stable/c/5c4758685b3909e43142a82eaa899222e9839025",
         "https://git.kernel.org/stable/c/fc4ad17583311d0d2ff2941790724813a83e75c6"
       ],
@@ -335979,7 +335986,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nInput: stinger - zero-initialise driver state in stinger_connect()\n\nstinger_connect() allocates struct stinger with kmalloc_obj() without\ninitialising the signed packet index stinger->idx.\n\nWhen serial bytes arrive in stinger_interrupt(), negative values of\nstinger->idx pass the stinger->idx < STINGER_MAX_LENGTH check and cause\nstinger->data[stinger->idx++] to write before the start of stinger->data\non the heap, corrupting stinger->dev or adjacent slab memory.  Initial\nvalues of 4 or greater never match the stinger->idx == 4 reset check and\npermanently wedge packet assembly.\n\nAllocate struct stinger with kzalloc_obj() so stinger->idx and the\npacket buffer start zeroed.",
       "published": "2026-12-22T14:19:43.223",
-      "updated": "2026-12-22T14:19:43.223",
+      "updated": "2026-12-23T10:18:31.280",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -335988,7 +335995,8 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/0111b9d11a99b30ec6981d2aa3d9854e6d55aa63",
-        "https://git.kernel.org/stable/c/5c49f10c44a50c6dca6ba28ca1141e85525ea1f9"
+        "https://git.kernel.org/stable/c/5c49f10c44a50c6dca6ba28ca1141e85525ea1f9",
+        "https://git.kernel.org/stable/c/faa40472acb973e67bd0924a7c02fbc133ce73b9"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -336474,7 +336482,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nEDAC/versalnet: Fix use-after-free in remove_one_mc()\n\ndevice_unregister() drops the last reference on the device and invokes\nversal_edac_release() which calls kfree(dev). The subsequent call to\nedac_mc_del_mc(mci->pdev) then dereferences the freed pointer.\n\nSave the device pointer, call edac_mc_del_mc() and edac_mc_free() first, then\ndevice_unregister() last so the device is freed only after all users are done\nwith it.\n\n  [ bp: Massage commit message. ]",
       "published": "2026-12-22T14:19:44.500",
-      "updated": "2026-12-22T14:19:44.500",
+      "updated": "2026-12-23T10:18:31.377",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -336482,6 +336490,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/8c413977dee389c0f3948fd37539f45a8400a5b8",
         "https://git.kernel.org/stable/c/a95cfe28d0d96b68826498aab90e494b9f6bd22c",
         "https://git.kernel.org/stable/c/f7f545eaa1967128c7c9a8063eab3b65edeacd35"
       ],
@@ -336517,7 +336526,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nEDAC/versalnet: Fix device_register() error handling in init_one_mc()\n\nWhen device_register() fails, it must be followed by put_device() rather than\nkfree(), because device_register() calls device_initialize() which sets up the\ndevice refcount. The matching release function versal_edac_release() handles\nthe actual kfree().\n\nTo simplify error handling and avoid complex unwinding, split device_register()\ninto device_initialize() and device_add().  Initialize the device early so\nput_device() can be used in all error paths.",
       "published": "2026-12-22T14:19:44.607",
-      "updated": "2026-12-22T14:19:44.607",
+      "updated": "2026-12-23T10:18:31.477",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -336525,6 +336534,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/0218a31612b7415fde64c2eb39eb13e0fec463e4",
         "https://git.kernel.org/stable/c/89f7f4ab8fd2837e9689309bb9d4611ab040b33f",
         "https://git.kernel.org/stable/c/d34d54bb9bbe57c648f68819dd520995618eb196"
       ],
@@ -348474,7 +348484,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: Fix XSK pool corruption when switching channels\n\nWhen the device supports tis_tir_td_order, mlx5e_safe_switch_params()\ncloses the old channels only after the new ones are activated.  With an\nAF_XDP socket bound, the old and the new channel hold an XSK RQ on the\nsame pool.\n\nThe old RQ returns its buffers to the pool while the new RQ is already\nallocating from it. Since the pool is lockless and expects a single user\nat a time, it gets out of sync.\n\nClose the old XSK queues before activating the new channels, the rest of\nthe old channels can still be closed later.\n\nThe crash was hit by our regression tests, with a random sequence of\nbinding xdpsock to every queue and later changing the ring size.\n\nThis resolves the following call trace:\n  BUG: kernel NULL pointer dereference, address: 0000000000000068\n  RIP: 0010:mlx5e_free_rx_mpwqe+0x113/0x250 [mlx5_core]\n  Call Trace:\n   mlx5e_dealloc_rx_mpwqe+0x38/0xb0 [mlx5_core]\n   mlx5e_free_rx_descs+0x126/0x170 [mlx5_core]\n   mlx5e_close_rq+0x81/0xb0 [mlx5_core]\n   mlx5e_close_channels+0x4b/0xa0 [mlx5_core]\n   mlx5e_safe_switch_params+0x34d/0x3e0 [mlx5_core]\n   mlx5e_xdp_set+0x287/0x3a0 [mlx5_core]\n   dev_xdp_install+0x269/0x400",
       "published": "2026-12-22T14:20:56.177",
-      "updated": "2026-12-22T14:20:56.177",
+      "updated": "2026-12-23T10:18:33.710",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -348482,6 +348492,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/39e148f52d6e26759562bd87bbc413e885b1638b",
         "https://git.kernel.org/stable/c/4f5d376d78f9677e928da63f514182a740b54662",
         "https://git.kernel.org/stable/c/ff1ee9cc8993b1e5cf6459108dba1576fee221d0"
       ],
@@ -353075,7 +353086,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: Don't queue skb to listener's backlog.\n\nWhen SYN processing races with shutdown() for a listener\ntransitioning to TCP_CLOSE followed by listen(), skb could be\nput into the backlog and processed later.\n\nSince the cited commit, tcp_add_backlog() calls tcp_cleanup_skb()\nand strips skb_dst(skb) to avoid costly refcounting.\n\nHowever, icsk->icsk_af_ops->conn_request() requires skb_dst()\nfor broadcast/multicast checks, triggering NULL ptr deref below. [0]\n\nLet's drop skb for (ex-)listener in tcp_add_backlog().\n\nNote that the listener is not designed to use backlog (e.g.\nrcu_dereference() in tcp_v[46]_cookie_check()) so we cannot\ndrop skb in ->conn_request() by checking !skb_dst(skb).\n\nWe can remove RCU/BH protection around ->conn_request() later\nin net-next, which was added by commit 449809a66c1d (\"tcp/dccp:\nblock BH for SYN processing\") and commit 1ad98e9d1bdf (\"tcp/dccp:\nfix lockdep issue when SYN is backlogged\").\n\n[0]:\nOops: general protection fault, probably for non-canonical address 0xdffffc000000001b: 0000 [#1] SMP KASAN NOPTI\nKASAN: null-ptr-deref in range [0x00000000000000d8-0x00000000000000df]\nCPU: 24 UID: 0 PID: 972 Comm: a Not tainted 7.4.0-rc5-00307-ge9d78fc6741a #11 PREEMPT(lazy)\nHardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014\nRIP: 0010:tcp_v6_conn_request (./include/net/ip6_route.h:276)\nCode: 89 f8 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 ff e8 a3 bf b5 fd 4d 8b 3f 49 83 e7 fe 49 81 c7 d8 00 00 00 4c 89 f8 48 c1 e8 03 <42> 0f b6 04 20 84 c0 0f 85 ea 01 00 00 41 83 3f 00 78 4f 4c 8d b3\nRSP: 0018:ffff88811320fcc0 EFLAGS: 00010206\nRAX: 000000000000001b RBX: ffff8881145e1f80 RCX: dffffc0000000000\nRDX: ffff8881105e2b64 RSI: ffff888110528368 RDI: ffff8881145e1f80\nRBP: ffff8881145e1f92 R08: ffff8881145e2057 R09: 0000000000000000\nR10: ffff8881145e2048 R11: ffffffff83ddfdd0 R12: dffffc0000000000\nR13: ffff8881105e2a40 R14: ffff888110528368 R15: 00000000000000d8\nFS:  00007f7edb9c16c0(0000) GS:ffff888193398000(0000) knlGS:0000000000000000\nCS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\nCR2: 00007f7edb9c0f78 CR3: 000000010be3a002 CR4: 0000000000370ef0\nCall Trace:\n <TASK>\n tcp_rcv_state_process (net/ipv4/tcp_input.c:7292)\n tcp_v6_do_rcv (net/ipv6/tcp_ipv6.c:1656)\n __release_sock (./include/net/sock.h:1195)\n release_sock (net/core/sock.c:3946)\n inet_listen (net/ipv4/af_inet.c:251)\n __x64_sys_listen (net/socket.c:2001)\n do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)\n entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)\nRIP: 0033:0x7f7edcac05eb\nCode: 14 25 28 00 00 00 75 0c 48 81 c4 a0 00 00 00 5b 41 5c 5d c3 e8 56 b2 00 00 66 0f 1f 44 00 00 f3 0f 1e fa b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d dd 77 0f 00 f7 d8 64 89 01 48\nRSP: 002b:00007f7edb9c0de8 EFLAGS: 00000246 ORIG_RAX: 0000000000000032\nRAX: ffffffffffffffda RBX: 00007f7edb9c1ce4 RCX: 00007f7edcac05eb\nRDX: 000000000000002a RSI: 0000000000000080 RDI: 0000000000000006\nRBP: 00007f7edb9c0e50 R08: 0000000000000000 R09: 0000000000000000\nR10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000021\nR13: 00007ffcacd6f3a0 R14: 0000000000000000 R15: 00007ffcacd6f4a7\n </TASK>\nModules linked in:",
       "published": "2026-12-22T14:21:09.460",
-      "updated": "2026-12-22T14:21:09.460",
+      "updated": "2026-12-23T10:18:33.823",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -353083,6 +353094,7 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/426f009939bfc5e580ea28d96b5b07022ccaee8e",
         "https://git.kernel.org/stable/c/5fa1d7b4f5290e2587b16436203b42f263ff5272",
         "https://git.kernel.org/stable/c/87bfe3ef61b532d418c864da5cf8a17a4f18a273"
       ],
@@ -356440,7 +356452,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: don't expose DMA addresses as iova of our MRs\n\nib_map_mr_sg() uses the DMA address of the first page as iova of the\nMR and smbdirect sends that iova to the peer as offset of the buffer\ndescriptor, so the peer learns our DMA addresses, without an IOMMU\nthese are the physical addresses of the buffers.\n\nThe peer just uses the offset as base address of its RDMA READs and\nWRITEs, so the value is up to us, the hardware only needs the offset\nwithin the first page in the low bits of the iova. So keep these bits,\nleave the rest of the low 24 bits zero (more for a page size above\n16 MiB), so that the addresses the peer uses show the position within\nthe MR in traces, and put random bits above them up to bit 55, which\nalso makes it harder to reuse an old offset with a token whose key\nwrapped around.\n\nThe top byte is always 0, so iova + length stays far below 2^64 even\nfor a length of U32_MAX. This also avoids a problem with irdma: with\nan IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of\na device ends exactly at 2^64. If that is the buffer of an MR,\niova + length is 0 and irdma rejects the RDMA READ of the peer with\nIRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is\nat 2^64 - 1, so the connection is torn down.",
       "published": "2026-12-22T14:19:32.137",
-      "updated": "2026-12-22T14:19:32.137",
+      "updated": "2026-12-23T10:18:30.700",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -356449,6 +356461,7 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/2a8178cdd6469728064e0cc21de017a828a8c596",
+        "https://git.kernel.org/stable/c/b79a38f8d1148fbc5c5361fa4a8e60ac8bb67f53",
         "https://git.kernel.org/stable/c/bb1a167d17eba1a77efe02e128424500bd956081"
       ],
       "exploit_ref": false,
@@ -356526,7 +356539,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: use separate cqes for MR registration and invalidation\n\nsmbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR\nwith mr->cqe.done = smbdirect_connection_mr_io_register_done, and\nsmbdirect_connection_deregister_mr_io() reused the same mr->cqe for\nIB_WR_LOCAL_INV, overwriting cqe.done with\nsmbdirect_connection_mr_io_local_inv_done.\n\nIf the deregistration happens before the REG_MR completion was\npolled, that completion already ran local_inv_done(): it set the mr\nto SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,\nso the mr went back to SMBDIRECT_MR_READY (and ready.count++) while\nthe LOCAL_INV was still outstanding. Its real completion later set the\nalready reused mr to SMBDIRECT_MR_INVALIDATED again, leaving\nready.count counting mrs that are no longer READY, which can make\nsmbdirect_connection_get_mr_io() spin forever.\n\nRename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the\nLOCAL_INV.",
       "published": "2026-12-22T14:19:32.440",
-      "updated": "2026-12-22T14:19:32.440",
+      "updated": "2026-12-23T10:18:30.803",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -356535,6 +356548,7 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/108fabae9ab2430f29bc0510b158c92506f6331f",
+        "https://git.kernel.org/stable/c/21018ee9420f8fcbf94afaeaeec7c5e9734424f3",
         "https://git.kernel.org/stable/c/9f4b6c8c6562445e32be87a4f877f8c64bb41130"
       ],
       "exploit_ref": false,
@@ -356569,7 +356583,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: give back the send credit if waiting for a recv credit fails\n\nIf smbdirect_connection_send_single_iter() got the last send credit\nand has no recv credits to grant, it waits for the refill work or for\nthe peer to grant new credits. If that wait failed, it jumped to\ncredit_failed, which only gives back the local credit, so the send\ncredit it already took was lost.\n\nAs it was the last send credit, sc->send_io.credits.count stays at 0,\nso every following send waits until the connection is torn down,\ne.g. by the keepalive timeout.\n\nJump to alloc_failed instead, which also gives back the send credit.\n\nThe error paths of smbdirect_connection_send_single_iter() also don't\nwake up the credit waiters and don't give back granted receive\ncredits, that is fixed by \"smb: smbdirect: wake up the credit waiters\nafter a failed send\" and \"smb: smbdirect: give back granted receive\ncredits if a send fails\".",
       "published": "2026-12-22T14:19:32.657",
-      "updated": "2026-12-22T14:19:32.657",
+      "updated": "2026-12-23T10:18:30.900",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -356578,7 +356592,8 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/56ce95bf71a9b58abc9b028044e72fa2ce3121e7",
-        "https://git.kernel.org/stable/c/c432ba0c7cfc60f36d26cb1740158b309b73ce0a"
+        "https://git.kernel.org/stable/c/c432ba0c7cfc60f36d26cb1740158b309b73ce0a",
+        "https://git.kernel.org/stable/c/f8d67c4c9156b74b27fb5c1e0baca284bac8e6f0"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -357607,6 +357622,54 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-23T06:07:32.255937+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-157697",
+      "aliases": [],
+      "title": "ovl: check ownership before changing system.* xattrs",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: check ownership before changing system.* xattrs\n\nA missing permission check for system.* xattrs can let a task copy up\nfiles that it doesn't own, and change xattrs that the upper fs reserves\nfor the owner.\n\noverlayfs works on the layers with the mounter's creds, so it has to\ncheck the caller on the overlay inode first. But xattr_permission()\nleaves system.* names to the filesystem, and only the POSIX ACLs get a\ncheck, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:\n\n    vfs_setxattr()\n      xattr_permission()                  0 for system.*\n      ovl_other_xattr_set()\n        ovl_xattr_set()\n          ovl_copy_up()                   as the mounter\n          ovl_do_setxattr()               as the mounter\n            f2fs_xattr_advise_set()\n              inode_owner_or_capable()    tests the mounter\n\nThe copy up stays even if the upper fs doesn't support the name.\n\nThe fix used here is to require the owner or CAP_FOWNER on the overlay\ninode first, as ovl_set_acl() does.\n\nOther tasks can no longer set or remove these xattrs on a fuse or NTFS\nupper fs. Where their calls failed with EOPNOTSUPP, ENODATA or\nEOVERFLOW, they now fail with EPERM.",
+      "published": "2026-12-23T10:00:04.924Z",
+      "updated": "2026-12-23T10:18:33.950",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Linux Linux"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4",
+        "https://git.kernel.org/stable/c/bfe325fdcd6bbff9db3358425306025ed1685b8d",
+        "https://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c",
+        "https://www.pruva.dev/api/v1/reproductions/REPRO-2026-00452/artifacts/bundle/repro/reproduction_steps.sh"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-23T10:37:39.227032+00:00",
       "matched": [
         "linux-kernel"
       ],
