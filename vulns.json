@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:37:39.227032+00:00",
+  "generated_at": "2026-12-23T11:07:47.472969+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -357637,22 +357637,20 @@
     {
       "id": "CVE-2026-157697",
       "aliases": [],
-      "title": "ovl: check ownership before changing system.* xattrs",
+      "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: check ownership before changing system.* xattrs\n\nA missing permission check for system.* xattrs can let a task copy up\nfiles that it doesn't own, and change xattrs that the upper fs reserves\nfor the owner.\n\noverlayfs works on the layers with the mounter's creds, so it has to\ncheck the caller on the overlay inode first. But xattr_permission()\nleaves system.* names to the filesystem, and only the POSIX ACLs get a\ncheck, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:\n\n    vfs_setxattr()\n      xattr_permission()                  0 for system.*\n      ovl_other_xattr_set()\n        ovl_xattr_set()\n          ovl_copy_up()                   as the mounter\n          ovl_do_setxattr()               as the mounter\n            f2fs_xattr_advise_set()\n              inode_owner_or_capable()    tests the mounter\n\nThe copy up stays even if the upper fs doesn't support the name.\n\nThe fix used here is to require the owner or CAP_FOWNER on the overlay\ninode first, as ovl_set_acl() does.\n\nOther tasks can no longer set or remove these xattrs on a fuse or NTFS\nupper fs. Where their calls failed with EOPNOTSUPP, ENODATA or\nEOVERFLOW, they now fail with EPERM.",
-      "published": "2026-12-23T10:00:04.924Z",
+      "published": "2026-12-23T10:18:33.950",
       "updated": "2026-12-23T10:18:33.950",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Linux Linux"
-      ],
+      "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c",
         "https://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4",
         "https://git.kernel.org/stable/c/bfe325fdcd6bbff9db3358425306025ed1685b8d",
-        "https://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c",
         "https://www.pruva.dev/api/v1/reproductions/REPRO-2026-00452/artifacts/bundle/repro/reproduction_steps.sh"
       ],
       "exploit_ref": false,
@@ -357664,7 +357662,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
