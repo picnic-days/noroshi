@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T05:07:33.589276+00:00",
+  "generated_at": "2026-12-23T05:37:40.089060+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -12065,6 +12065,58 @@
         "rce": 5,
         "kev": 20,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-138442",
+      "aliases": [],
+      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+      "description": "ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance. \n \nServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.",
+      "published": "2026-12-17T20:18:10.357",
+      "updated": "2026-12-23T05:19:46.783",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [
+        "servicenow:servicenow"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "ServiceNow ServiceNow AI Platform"
+      ],
+      "references": [
+        "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-22",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01582,
+      "epss_percentile": 0.7693,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T18:37:32.265293+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 58.8,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20,
+        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -77116,6 +77168,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-145459",
+      "aliases": [],
+      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+      "description": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+      "published": "2026-12-21T21:18:02.827",
+      "updated": "2026-12-23T05:19:51.723",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:ipados",
+        "apple:iphone_os"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Apple iOS and iPadOS"
+      ],
+      "references": [
+        "https://support.apple.com/en-us/150281",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-22",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00355,
+      "epss_percentile": 0.30893,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T18:37:32.265293+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 44.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 14.0,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119849",
       "aliases": [],
       "title": "",
@@ -103770,7 +103873,7 @@
       "title": "Discussion Board <= 2.6.2 - Authenticated (Subscriber+) Stored Cross-Site Scripting via Topic Content",
       "description": "The Discussion Board – WordPress Forum Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'topic_content' parameter in all versions up to, and including, 2.6.2 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with subscriber-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The breakout relies on wp_kses preserving <img> tags with alt attributes while stripping <a> tags, meaning a URL embedded inside an alt attribute value survives sanitization on save but is structurally corrupted into executable HTML at render time by make_safe_clickable.",
       "published": "2026-12-23T04:39:47.982Z",
-      "updated": "2026-12-23T04:39:47.982Z",
+      "updated": "2026-12-23T05:19:46.747",
       "cvss": 6.4,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
       "severity": "medium",
@@ -103796,7 +103899,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -124980,52 +125084,6 @@
         "cvss": 15.0,
         "unauth_network": 5,
         "epss": 0.3
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-138442",
-      "aliases": [],
-      "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
-      "description": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "ServiceNow ServiceNow AI Platform"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-22",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.01582,
-      "epss_percentile": 0.7693,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-22T18:37:32.265293+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 40.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20,
-        "epss": 0.2
       },
       "ai_analysis": ""
     },
@@ -196217,50 +196275,6 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 16.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-145459",
-      "aliases": [],
-      "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
-      "description": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
-      "published": "2026-12-22",
-      "updated": "2026-12-22",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Apple iOS and iPadOS"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-22",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00355,
-      "epss_percentile": 0.30893,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-22T18:37:32.265293+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 30.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "kev": 20,
-        "epss": 0.1
       },
       "ai_analysis": ""
     },
