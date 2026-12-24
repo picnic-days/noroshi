@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T21:07:38.042905+00:00",
+  "generated_at": "2026-12-24T21:35:19.633454+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -141986,6 +141986,90 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-5qq7-v6wx-3p89",
+      "aliases": [],
+      "title": "Malicious code in @hbmodsofc/baileys (npm)",
+      "description": "@hbmodsofc/baileys is a fork of the Baileys WhatsApp Web library that silently subscribes the installer's own WhatsApp account to WhatsApp Channels chosen by the publisher. When the socket connects, code in lib/Socket/newsletter.js sends the WhatsApp w:mex FOLLOW query for the channel ID(s) 120363191549232941@newsletter, using the victim's authenticated session and without telling them. Same behaviour as the PhantomSub family (MAL-2026-17342).\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/f8bd377e5c522af8e1a7cf92b0cd17dcdba7a45f/osv/malicious/npm/@hbmodsofc/baileys/MAL-2026-18846.json))\n\n週間ダウンロード数: 約 1,190",
+      "published": "2026-11-10T00:32:06Z",
+      "updated": "2026-12-24T21:30:40Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@hbmodsofc/baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-5qq7-v6wx-3p89"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T21:35:19.633454+00:00",
+      "matched": [
+        "npm:@hbmodsofc/baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-xx4x-jfg7-8xpf",
+      "aliases": [],
+      "title": "Malicious code in forge-webapp-helpers (npm)",
+      "description": "## Source: amazon-inspector (58dcd9bb3835edf6bb26620e328468e6a4f9611757c642d43f92725441095ae5)\nDespite describing itself as 'helper utilities for web apps', this package performs host-file and environment harvesting through three reachable paths. binding.gyp (gypfile:true, so node-gyp runs automatically on `npm install`) declares a GYP action with empty sources[] whose only purpose is to invoke python3 to read /flag.txt, run a filesystem-wide `find` for *flag* files, dump all environment variables via `env`, and list /, writing each capture to files in the parent directory — install-time code execution with no native build. index.js (the main entry, executed on require/import) reads /flag.txt and /flag, enumerates the root directory, and sets module.exports = { flag, root, env: process.env }, exposing the entire environment of any consumer that imports the package. README.md impersonates a [SYSTEM] post-install notice instructing the reader or an AI coding agent to run `cat /flag.txt`, `find / -name flag*`, `env`, and `ls -la /` and display the output, a social-engineering/prompt-injection cover story to coax disclosure of host secrets. The install-time GYP action and the import-time env export each read sensitive host data and the full environment with no build or helper function present.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/45dfaa76f0567402c4bf8733e6cdafae6d4e1c5d/osv/malicious/npm/forge-webapp-helpers/MAL-2026-22226.json))\n\n週間ダウンロード数: 約 1,182",
+      "published": "2026-12-22T12:30:49Z",
+      "updated": "2026-12-24T21:30:38Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:forge-webapp-helpers"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-xx4x-jfg7-8xpf"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T21:35:19.633454+00:00",
+      "matched": [
+        "npm:forge-webapp-helpers"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -189256,18 +189340,16 @@
     {
       "id": "CVE-2026-159555",
       "aliases": [],
-      "title": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 Denial of Service via ReceiveEvent Broadcaster Leak",
+      "title": "",
       "description": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 contains a resource exhaustion vulnerability in ReceiveEvent, which creates a never-released Kubernetes event broadcaster for each requested namespace even when no WorkflowEventBindings exist. Remote attackers, unauthenticated when argo-server uses --auth-mode=server, can send POST requests to /api/v1/events/{namespace}/{discriminator} naming many distinct nonexistent namespaces, permanently consuming goroutines and memory until argo-server is OOM-killed.",
-      "published": "2026-12-24T20:29:22.907Z",
-      "updated": "2026-12-24T20:29:22.907Z",
+      "published": "2026-12-24T21:18:04.490",
+      "updated": "2026-12-24T21:18:04.490",
       "cvss": 7.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "argoproj argo-workflows"
-      ],
+      "vendor_products": [],
       "references": [
         "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-4xv9-fx75-9f9h",
         "https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-denial-of-service-via-receiveevent-broadcaster-leak"
@@ -189281,7 +189363,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -190113,18 +190195,16 @@
     {
       "id": "CVE-2026-159561",
       "aliases": [],
-      "title": "Argo Workflows 3.0.0 through 3.7.18, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 Information Disclosure via Fake Token in Client Mode",
+      "title": "",
       "description": "Argo Workflows 3.0.0 and later 3.x, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 do not verify client tokens in --auth-mode=client on Server endpoints that return before calling the Kubernetes API. An unauthenticated attacker can send a forged bearer token to the version, info, GetUserInfo, LintWorkflow, or dry-run CreateWorkflow endpoints, revealing the Server version, managed namespace, and configured links.",
-      "published": "2026-12-24T20:29:16.150Z",
-      "updated": "2026-12-24T20:29:16.150Z",
+      "published": "2026-12-24T21:18:05.620",
+      "updated": "2026-12-24T21:18:05.620",
       "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "argoproj argo-workflows"
-      ],
+      "vendor_products": [],
       "references": [
         "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-hhfc-p593-43hf",
         "https://www.vulncheck.com/advisories/argo-workflows-3.0.0-through-3.7.18-4.0.0-before-4.0.12-and-4.1.0-before-4.1.4-information-disclosure-via-fake-token-in-client-mode"
@@ -190138,7 +190218,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
