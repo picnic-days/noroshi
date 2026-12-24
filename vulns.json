@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:30:33.501535+00:00",
+  "generated_at": "2026-12-24T16:37:27.246486+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -186317,109 +186317,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-159502",
-      "aliases": [],
-      "title": "SQLite before 3.55.0 Stack Exhaustion via Nested View Subqueries in selectExpander()",
-      "description": "SQLite before 3.55.0 contains a stack exhaustion vulnerability in selectExpander() because FROM-clause subqueries within view definitions bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit. Attackers can supply a crafted database file containing chained views with deeply nested FROM subqueries to crash applications querying the outermost view.",
-      "published": "2026-12-24T15:46:35.327Z",
-      "updated": "2026-12-24T16:19:05.060",
-      "cvss": 6.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/4be583383b",
-        "https://sqlite.org/src/info/1ee4f33ae8abb95",
-        "https://github.com/sqlite/sqlite/commit/bb144c77ba6af174b41eff9bce8c804f9dda9aa3",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/select.c#L6132-L6142",
-        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-stack-exhaustion-via-nested-view-subqueries-in-selectexpander"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T16:07:35.661761+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 33.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 13.6
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159504",
-      "aliases": [],
-      "title": "SQLite before 3.55.0 Out-of-Bounds Read via FTS5 fts5PoslistBlob()",
-      "description": "SQLite before 3.55.0 built with FTS5 contains an out-of-bounds read vulnerability that allows attackers able to execute SQL to read past position-list bounds by triggering a truncated blob in fts5PoslistBlob(). Attackers can lower PRAGMA hard_heap_limit, configure an FTS5 rank function, and run a MATCH query with ORDER BY rank and snippet() to crash the host process.",
-      "published": "2026-12-24T15:46:33.047Z",
-      "updated": "2026-12-24T16:19:05.490",
-      "cvss": 6.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/af308aeff6",
-        "https://sqlite.org/src/info/89be7c6f64daacf6b",
-        "https://github.com/sqlite/sqlite/commit/8f1b2bcb9a13fd602ace80a8f256c7ce74b40dd5",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L2993-L3044",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L3074-L3080",
-        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-out-of-bounds-read-via-fts5-fts5poslistblob"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T16:07:35.661761+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 33.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 13.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-128881",
       "aliases": [],
       "title": "",
@@ -190941,58 +190838,6 @@
         "cvss": 12.6,
         "unauth_network": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159503",
-      "aliases": [],
-      "title": "SQLite 3.13.0 before 3.55.0 Heap Buffer Over-Read via sqlite3changeset_finalize()",
-      "description": "SQLite 3.13.0 before 3.55.0 built with the session extension contains a heap buffer over-read in sqlite3changeset_finalize() caused by a stale column count after allocation failure. Attackers can supply a changeset whose second table header declares more columns than the first to crash the process or free invalid pointers under memory pressure.",
-      "published": "2026-12-24T15:46:34.178Z",
-      "updated": "2026-12-24T16:19:05.277",
-      "cvss": 5.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/368e249e56",
-        "https://sqlite.org/src/info/3852d2d597",
-        "https://github.com/sqlite/sqlite/commit/5e030c441d3597354f053180532a46970a401b77",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L3777-L3812",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L4155-L4168",
-        "https://www.vulncheck.com/advisories/sqlite-3.13.0-before-3.55.0-heap-buffer-over-read-via-sqlite3changeset-finalize"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T16:07:35.661761+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 31.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 11.6
       },
       "ai_analysis": ""
     },
@@ -203593,6 +203438,103 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159502",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite before 3.55.0 contains a stack exhaustion vulnerability in selectExpander() because FROM-clause subqueries within view definitions bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit. Attackers can supply a crafted database file containing chained views with deeply nested FROM subqueries to crash applications querying the outermost view.",
+      "published": "2026-12-24T16:19:04.897",
+      "updated": "2026-12-24T16:19:05.060",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/select.c#L6132-L6142",
+        "https://github.com/sqlite/sqlite/commit/bb144c77ba6af174b41eff9bce8c804f9dda9aa3",
+        "https://sqlite.org/bugs/forumpost/4be583383b",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/1ee4f33ae8abb95",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-stack-exhaustion-via-nested-view-subqueries-in-selectexpander"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T16:07:35.661761+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159504",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite before 3.55.0 built with FTS5 contains an out-of-bounds read vulnerability that allows attackers able to execute SQL to read past position-list bounds by triggering a truncated blob in fts5PoslistBlob(). Attackers can lower PRAGMA hard_heap_limit, configure an FTS5 rank function, and run a MATCH query with ORDER BY rank and snippet() to crash the host process.",
+      "published": "2026-12-24T16:19:05.313",
+      "updated": "2026-12-24T16:19:05.490",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L2993-L3044",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_main.c#L3074-L3080",
+        "https://github.com/sqlite/sqlite/commit/8f1b2bcb9a13fd602ace80a8f256c7ce74b40dd5",
+        "https://sqlite.org/bugs/forumpost/af308aeff6",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/89be7c6f64daacf6b",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-out-of-bounds-read-via-fts5-fts5poslistblob"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T16:07:35.661761+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-159454",
       "aliases": [],
       "title": "",
@@ -207541,6 +207483,55 @@
         "popularity": 21.0,
         "cvss": 4.6,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159503",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite 3.13.0 before 3.55.0 built with the session extension contains a heap buffer over-read in sqlite3changeset_finalize() caused by a stale column count after allocation failure. Attackers can supply a changeset whose second table header declares more columns than the first to crash the process or free invalid pointers under memory pressure.",
+      "published": "2026-12-24T16:19:05.097",
+      "updated": "2026-12-24T16:19:05.277",
+      "cvss": 5.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L3777-L3812",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/session/sqlite3session.c#L4155-L4168",
+        "https://github.com/sqlite/sqlite/commit/5e030c441d3597354f053180532a46970a401b77",
+        "https://sqlite.org/bugs/forumpost/368e249e56",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/3852d2d597",
+        "https://www.vulncheck.com/advisories/sqlite-3.13.0-before-3.55.0-heap-buffer-over-read-via-sqlite3changeset-finalize"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T16:07:35.661761+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 25.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 11.6
       },
       "ai_analysis": ""
     },
