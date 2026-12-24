@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T19:07:31.737257+00:00",
+  "generated_at": "2026-12-24T19:37:50.095065+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -155988,56 +155988,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-159452",
-      "aliases": [],
-      "title": "SQLite before 3.55.0 Heap Buffer Overflow via FTS5 fts5PoslistFilterCallback()",
-      "description": "SQLite before 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability in fts5PoslistFilterCallback() that allows attackers to corrupt heap memory via position lists containing incomplete varints. Attackers can supply a crafted database with a malformed FTS5 index or write FTS5 shadow tables, then issue a column-filtered MATCH query to corrupt memory and potentially execute code.",
-      "published": "2026-12-24T14:11:00.226Z",
-      "updated": "2026-12-24T14:19:43.093",
-      "cvss": 8.5,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/84217bfa3f",
-        "https://github.com/sqlite/sqlite/commit/fce5d43893053024c604670a0d84c45a373bff37",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/5f41e81ce3ad3ce5997c0242049aac333e7e4b9a/ext/fts5/fts5_index.c#L3615-L3646",
-        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-overflow-via-fts5-fts5poslistfiltercallback"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 37.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 17.0
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-142391",
       "aliases": [],
       "title": "",
@@ -185950,58 +185900,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-159458",
-      "aliases": [],
-      "title": "SQLite before 3.55.0 Heap Buffer Overflow via FTS5 sqlite3Fts5HashWrite()",
-      "description": "SQLite before 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability in sqlite3Fts5HashWrite() in ext/fts5/fts5_hash.c that allows a one-byte write past the entry allocation. Attackers able to execute SQL can create a contentless FTS5 table with 16385 columns via writable_schema and insert rows to corrupt heap memory or crash the process.",
-      "published": "2026-12-24T14:10:53.299Z",
-      "updated": "2026-12-24T14:19:44.323",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/234ea7597b",
-        "https://sqlite.org/src/info/2cebcaf181cb702a",
-        "https://github.com/sqlite/sqlite/commit/18fddd4ce309d04f749e8578740808088fe683a4",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_hash.c#L315-L338",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_hash.c#L347-L378",
-        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-overflow-via-fts5-sqlite3fts5hashwrite"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 33.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 13.8
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-135726",
       "aliases": [],
       "title": "",
@@ -188106,59 +188004,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-159449",
-      "aliases": [],
-      "title": "SQLite 3.40.0 before 3.55.0 Integer Overflow via kvvfs kvvfsDecode() Run Length",
-      "description": "SQLite 3.40.0 before 3.55.0 contains an integer overflow vulnerability in kvvfsDecode() in the key-value VFS (src/os_kv.c) that allows attackers to bypass length checks with overlong zero-run encodings. Attackers can supply a crafted kvvfs database page or hot journal record whose base-26 run of 'a' digits overflows, passing a negative length to memset() and crashing the process on open or attach.",
-      "published": "2026-12-24T14:11:03.734Z",
-      "updated": "2026-12-24T14:19:42.507",
-      "cvss": 6.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/f61ba1c299",
-        "https://sqlite.org/src/info/79c21d651dfa",
-        "https://github.com/sqlite/sqlite/commit/033e67e14cbfcbd811394c78751bb6d92295ae75",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L462-L496",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L509-L541",
-        "https://sqlite.org/bugs/forumpost/fcd560d046",
-        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-integer-overflow-via-kvvfs-kvvfsdecode-run-length"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 33.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 13.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-159451",
       "aliases": [],
       "title": "SQLite 3.31.0 before 3.55.0 Stack Exhaustion via Nested Generated Columns",
@@ -189891,6 +189736,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159161",
+      "aliases": [],
+      "title": "",
+      "description": "Luzifer OTS 1.10.0 before 1.24.2 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust Redis CPU by triggering full keyspace scans. Attackers can repeatedly send requests to POST /api/create, each spawning an updateStoredSecretsCount() goroutine that issues thousands of SCAN commands, denying service to legitimate users.",
+      "published": "2026-12-24T00:19:22.760",
+      "updated": "2026-12-24T19:18:22.640",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/Luzifer/ots/blob/v1.24.1/api.go#L140-L144",
+        "https://github.com/Luzifer/ots/blob/v1.24.1/pkg/storage/redis/redis.go#L50-L68",
+        "https://github.com/Luzifer/ots/commit/01918011aea5239205e230a4731ba9f3663166dd",
+        "https://github.com/Luzifer/ots/releases/tag/v1.24.2",
+        "https://github.com/Luzifer/ots/security/advisories/GHSA-25r2-xrf8-6j93",
+        "https://www.vulncheck.com/advisories/luzifer-ots-1.10.0-before-1.24.2-resource-consumption-via-redis-keyspace-scan"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00593,
+      "epss_percentile": 0.50027,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T00:07:55.560897+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 32.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156530",
       "aliases": [],
       "title": "",
@@ -190120,55 +190015,6 @@
         "cvss": 13.8,
         "unauth_network": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159161",
-      "aliases": [],
-      "title": "",
-      "description": "Luzifer OTS 1.10.0 before 1.24.2 contains an uncontrolled resource consumption vulnerability that allows unauthenticated attackers to exhaust Redis CPU by triggering full keyspace scans. Attackers can repeatedly send requests to POST /api/create, each spawning an updateStoredSecretsCount() goroutine that issues thousands of SCAN commands, denying service to legitimate users.",
-      "published": "2026-12-24T00:19:22.760",
-      "updated": "2026-12-24T00:19:22.760",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/Luzifer/ots/blob/v1.24.1/api.go#L140-L144",
-        "https://github.com/Luzifer/ots/blob/v1.24.1/pkg/storage/redis/redis.go#L50-L68",
-        "https://github.com/Luzifer/ots/commit/01918011aea5239205e230a4731ba9f3663166dd",
-        "https://github.com/Luzifer/ots/releases/tag/v1.24.2",
-        "https://github.com/Luzifer/ots/security/advisories/GHSA-25r2-xrf8-6j93",
-        "https://www.vulncheck.com/advisories/luzifer-ots-1.10.0-before-1.24.2-resource-consumption-via-redis-keyspace-scan"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T00:07:55.560897+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 32.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 13.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -195142,6 +194988,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159452",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite before 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability in fts5PoslistFilterCallback() that allows attackers to corrupt heap memory via position lists containing incomplete varints. Attackers can supply a crafted database with a malformed FTS5 index or write FTS5 shadow tables, then issue a column-filtered MATCH query to corrupt memory and potentially execute code.",
+      "published": "2026-12-24T14:19:42.937",
+      "updated": "2026-12-24T19:18:30.073",
+      "cvss": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/5f41e81ce3ad3ce5997c0242049aac333e7e4b9a/ext/fts5/fts5_index.c#L3615-L3646",
+        "https://github.com/sqlite/sqlite/commit/fce5d43893053024c604670a0d84c45a373bff37",
+        "https://sqlite.org/bugs/forumpost/84217bfa3f",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-overflow-via-fts5-fts5poslistfiltercallback"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156414",
       "aliases": [],
       "title": "",
@@ -198553,6 +198446,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159167",
+      "aliases": [],
+      "title": "",
+      "description": "Laravel Telescope before 5.27.0 contains a stored cross-site scripting vulnerability in MailHtmlController::show() that serves recorded email bodies as text/html without CSP or iframe sandboxing. Unauthenticated attackers can inject JavaScript into sent emails, such as via contact forms, to read Telescope data and call its API when authorized users preview the mail.",
+      "published": "2026-12-24T00:19:23.883",
+      "updated": "2026-12-24T19:18:22.980",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/laravel/telescope/blob/v5.26.0/resources/js/screens/mail/preview.vue#L91-L95",
+        "https://github.com/laravel/telescope/blob/v5.26.0/src/Http/Controllers/MailHtmlController.php#L17-L20",
+        "https://github.com/laravel/telescope/commit/60ce9759dc9b0b8e5cb0c9280a78fb283bfaaf8e",
+        "https://github.com/laravel/telescope/releases/tag/v5.27.0",
+        "https://github.com/laravel/telescope/security/advisories/GHSA-cqc6-hp58-jgfx",
+        "https://www.vulncheck.com/advisories/laravel-telescope-before-5.27.0-stored-xss-via-mail-preview"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0038,
+      "epss_percentile": 0.33849,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T00:07:55.560897+00:00",
+      "matched": [
+        "laravel"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.7,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 10.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-111193",
       "aliases": [],
       "title": "",
@@ -200766,156 +200709,6 @@
         "popularity": 14.0,
         "cvss": 10.6,
         "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159167",
-      "aliases": [],
-      "title": "",
-      "description": "Laravel Telescope before 5.27.0 contains a stored cross-site scripting vulnerability in MailHtmlController::show() that serves recorded email bodies as text/html without CSP or iframe sandboxing. Unauthenticated attackers can inject JavaScript into sent emails, such as via contact forms, to read Telescope data and call its API when authorized users preview the mail.",
-      "published": "2026-12-24T00:19:23.883",
-      "updated": "2026-12-24T00:19:23.883",
-      "cvss": 5.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/laravel/telescope/blob/v5.26.0/resources/js/screens/mail/preview.vue#L91-L95",
-        "https://github.com/laravel/telescope/blob/v5.26.0/src/Http/Controllers/MailHtmlController.php#L17-L20",
-        "https://github.com/laravel/telescope/commit/60ce9759dc9b0b8e5cb0c9280a78fb283bfaaf8e",
-        "https://github.com/laravel/telescope/releases/tag/v5.27.0",
-        "https://github.com/laravel/telescope/security/advisories/GHSA-cqc6-hp58-jgfx",
-        "https://www.vulncheck.com/advisories/laravel-telescope-before-5.27.0-stored-xss-via-mail-preview"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T00:07:55.560897+00:00",
-      "matched": [
-        "laravel"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 29.6,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 10.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159446",
-      "aliases": [],
-      "title": "SQLite 3.46.0 before 3.55.0 Heap Buffer Over-Read via intckSaveKey()",
-      "description": "SQLite 3.46.0 before 3.55.0 contains a heap buffer over-read vulnerability in intckSaveKey() of the incremental integrity-check extension used by sqlite3_intck and .intck. Attackers can supply a database with a WITHOUT ROWID table having a composite primary key and secondary index to read past the sort-direction string and crash the process.",
-      "published": "2026-12-24T14:11:07.025Z",
-      "updated": "2026-12-24T14:19:41.883",
-      "cvss": 4.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/87a0a690d2",
-        "https://sqlite.org/src/info/43a423685aca2a0f",
-        "https://github.com/sqlite/sqlite/commit/247022b1469191382774cd024ba38d92768c7af6",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/intck/sqlite3intck.c#L182-L207",
-        "https://www.vulncheck.com/advisories/sqlite-3.46.0-before-3.55.0-heap-buffer-over-read-via-intcksavekey"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 29.6,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 9.6
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159455",
-      "aliases": [],
-      "title": "SQLite before 3.55.0 Use-After-Free via zipfile Extension zipfileUpdate()",
-      "description": "SQLite before 3.55.0 contains a use-after-free vulnerability in the zipfile virtual table extension that allows attackers to read freed heap memory by renaming archive entries with UPDATE OR REPLACE. Attackers who can execute SQL on a connection with a zipfile table can issue such an UPDATE while a SELECT cursor is open, causing zipfileNext() to access freed memory and crash the host process.",
-      "published": "2026-12-24T14:10:56.885Z",
-      "updated": "2026-12-24T14:19:43.683",
-      "cvss": 4.8,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/4fd61bc29f",
-        "https://github.com/sqlite/sqlite/commit/0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/3c3247da8d134e14fb760583cfba217b0e183e46/ext/misc/zipfile.c#L1828-L1839",
-        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-use-after-free-via-zipfile-extension-zipfileupdate"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 29.6,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 9.6
       },
       "ai_analysis": ""
     },
@@ -204270,6 +204063,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159458",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite before 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability in sqlite3Fts5HashWrite() in ext/fts5/fts5_hash.c that allows a one-byte write past the entry allocation. Attackers able to execute SQL can create a contentless FTS5 table with 16385 columns via writable_schema and insert rows to corrupt heap memory or crash the process.",
+      "published": "2026-12-24T14:19:44.123",
+      "updated": "2026-12-24T19:18:30.440",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_hash.c#L315-L338",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/fts5/fts5_hash.c#L347-L378",
+        "https://github.com/sqlite/sqlite/commit/18fddd4ce309d04f749e8578740808088fe683a4",
+        "https://sqlite.org/bugs/forumpost/234ea7597b",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/2cebcaf181cb702a",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-heap-buffer-overflow-via-fts5-sqlite3fts5hashwrite"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.8,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-159459",
       "aliases": [],
       "title": "",
@@ -205430,12 +205272,62 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159449",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite 3.40.0 before 3.55.0 contains an integer overflow vulnerability in kvvfsDecode() in the key-value VFS (src/os_kv.c) that allows attackers to bypass length checks with overlong zero-run encodings. Attackers can supply a crafted kvvfs database page or hot journal record whose base-26 run of 'a' digits overflows, passing a negative length to memset() and crashing the process on open or attach.",
+      "published": "2026-12-24T14:19:42.330",
+      "updated": "2026-12-24T19:18:29.907",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L462-L496",
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L509-L541",
+        "https://github.com/sqlite/sqlite/commit/033e67e14cbfcbd811394c78751bb6d92295ae75",
+        "https://sqlite.org/bugs/forumpost/f61ba1c299",
+        "https://sqlite.org/bugs/forumpost/fcd560d046",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/79c21d651dfa",
+        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-integer-overflow-via-kvvfs-kvvfsdecode-run-length"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-159502",
       "aliases": [],
       "title": "",
       "description": "SQLite before 3.55.0 contains a stack exhaustion vulnerability in selectExpander() because FROM-clause subqueries within view definitions bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit. Attackers can supply a crafted database file containing chained views with deeply nested FROM subqueries to crash applications querying the outermost view.",
       "published": "2026-12-24T16:19:04.897",
-      "updated": "2026-12-24T16:19:05.060",
+      "updated": "2026-12-24T19:18:30.593",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -213344,7 +213236,7 @@
       "title": "",
       "description": "MediaCMS 1.7 before 9.9.4 contains a stored cross-site scripting vulnerability because comments and media descriptions are sanitized only with Django strip_tags(), which leaves unclosed tags intact. Authenticated attackers can submit unclosed tags with event handlers that render via dangerouslySetInnerHTML, executing JavaScript in sessions of users viewing the media page, including administrators.",
       "published": "2026-12-24T00:19:23.303",
-      "updated": "2026-12-24T00:19:23.473",
+      "updated": "2026-12-24T19:18:22.810",
       "cvss": 5.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -213364,8 +213256,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00314,
+      "epss_percentile": 0.25875,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -213382,7 +213274,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 10.2
+        "cvss": 10.2,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -214622,6 +214515,101 @@
         "cvss": 4.6,
         "unauth_network": 5,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159446",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite 3.46.0 before 3.55.0 contains a heap buffer over-read vulnerability in intckSaveKey() of the incremental integrity-check extension used by sqlite3_intck and .intck. Attackers can supply a database with a WITHOUT ROWID table having a composite primary key and secondary index to read past the sort-direction string and crash the process.",
+      "published": "2026-12-24T14:19:41.723",
+      "updated": "2026-12-24T19:18:29.720",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/ext/intck/sqlite3intck.c#L182-L207",
+        "https://github.com/sqlite/sqlite/commit/247022b1469191382774cd024ba38d92768c7af6",
+        "https://sqlite.org/bugs/forumpost/87a0a690d2",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/43a423685aca2a0f",
+        "https://www.vulncheck.com/advisories/sqlite-3.46.0-before-3.55.0-heap-buffer-over-read-via-intcksavekey"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 23.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 9.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159455",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite before 3.55.0 contains a use-after-free vulnerability in the zipfile virtual table extension that allows attackers to read freed heap memory by renaming archive entries with UPDATE OR REPLACE. Attackers who can execute SQL on a connection with a zipfile table can issue such an UPDATE while a SELECT cursor is open, causing zipfileNext() to access freed memory and crash the host process.",
+      "published": "2026-12-24T14:19:43.530",
+      "updated": "2026-12-24T19:18:30.240",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/3c3247da8d134e14fb760583cfba217b0e183e46/ext/misc/zipfile.c#L1828-L1839",
+        "https://github.com/sqlite/sqlite/commit/0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
+        "https://sqlite.org/bugs/forumpost/4fd61bc29f",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://www.vulncheck.com/advisories/sqlite-before-3.55.0-use-after-free-via-zipfile-extension-zipfileupdate"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 23.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 9.6
       },
       "ai_analysis": ""
     },
