@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T20:07:31.432642+00:00",
+  "generated_at": "2026-12-24T20:37:33.134580+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -51537,6 +51537,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-102738",
+      "aliases": [],
+      "title": "",
+      "description": "NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.",
+      "published": "2026-12-22T21:18:02.463",
+      "updated": "2026-12-24T20:19:24.073",
+      "cvss": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/ZoeyVid/NPMplus/commit/a52d1eb278f34fc37dee89c3d17eac929b45ffde",
+        "https://github.com/ZoeyVid/NPMplus/releases/tag/2026-07-23-r1",
+        "https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00728,
+      "epss_percentile": 0.56101,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-22T21:07:34.615210+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 46.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 20.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-123126",
       "aliases": [],
       "title": "Export WordPress Pages to Static HTML & PDF <= 6.0.8.1 - Authenticated (Subscriber+) Arbitrary File Upload via URL in Comment Links",
@@ -51583,52 +51630,6 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 16
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-102738",
-      "aliases": [],
-      "title": "",
-      "description": "NPMplus is a fork of Nginx Proxy Manager with expanded features. In versions 2025-12-29-b1 up to but not including 2026-07-23-r1, inconsistent trailing slashes in the nginx alias for the local avatar cache allow an unauthenticated remote attacker to read files outside the cache but within its parent directory tree. These files can include JWT signing keys, the user database, and DNS provider credentials, if present. Version 2026-07-23-r1 fixes the issue.",
-      "published": "2026-12-22T21:18:02.463",
-      "updated": "2026-12-22T21:58:10.757",
-      "cvss": 10.0,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/ZoeyVid/NPMplus/commit/a52d1eb278f34fc37dee89c3d17eac929b45ffde",
-        "https://github.com/ZoeyVid/NPMplus/releases/tag/2026-07-23-r1",
-        "https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-22T21:07:34.615210+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 46.0,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 20.0,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -189253,6 +189254,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159555",
+      "aliases": [],
+      "title": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 Denial of Service via ReceiveEvent Broadcaster Leak",
+      "description": "Argo Workflows 4.0.0 before 4.0.17 and 4.1.0 before 4.1.8 contains a resource exhaustion vulnerability in ReceiveEvent, which creates a never-released Kubernetes event broadcaster for each requested namespace even when no WorkflowEventBindings exist. Remote attackers, unauthenticated when argo-server uses --auth-mode=server, can send POST requests to /api/v1/events/{namespace}/{discriminator} naming many distinct nonexistent namespaces, permanently consuming goroutines and memory until argo-server is OOM-killed.",
+      "published": "2026-12-24T20:29:22.907Z",
+      "updated": "2026-12-24T20:29:22.907Z",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "argoproj argo-workflows"
+      ],
+      "references": [
+        "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-4xv9-fx75-9f9h",
+        "https://www.vulncheck.com/advisories/argo-workflows-4.0.0-before-4.0.17-and-4.1.0-before-4.1.8-denial-of-service-via-receiveevent-broadcaster-leak"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T20:37:33.134580+00:00",
+      "matched": [
+        "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 33.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 14.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-133981",
       "aliases": [],
       "title": "",
@@ -190050,6 +190098,53 @@
       "first_seen": "2026-12-24T08:37:27.282998+00:00",
       "matched": [
         "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 32.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159561",
+      "aliases": [],
+      "title": "Argo Workflows 3.0.0 through 3.7.18, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 Information Disclosure via Fake Token in Client Mode",
+      "description": "Argo Workflows 3.0.0 and later 3.x, 4.0.0 before 4.0.12, and 4.1.0 before 4.1.4 do not verify client tokens in --auth-mode=client on Server endpoints that return before calling the Kubernetes API. An unauthenticated attacker can send a forged bearer token to the version, info, GetUserInfo, LintWorkflow, or dry-run CreateWorkflow endpoints, revealing the Server version, managed namespace, and configured links.",
+      "published": "2026-12-24T20:29:16.150Z",
+      "updated": "2026-12-24T20:29:16.150Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "argoproj argo-workflows"
+      ],
+      "references": [
+        "https://github.com/argoproj/argo-workflows/security/advisories/GHSA-hhfc-p593-43hf",
+        "https://www.vulncheck.com/advisories/argo-workflows-3.0.0-through-3.7.18-4.0.0-before-4.0.12-and-4.1.0-before-4.1.4-information-disclosure-via-fake-token-in-client-mode"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T20:37:33.134580+00:00",
+      "matched": [
+        "kubernetes"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -203603,7 +203698,7 @@
       "title": "",
       "description": "Flowable through 8.0.0 contains a missing authorization vulnerability in the management table data REST endpoint that only checks whether the requested table exists in the database rather than whether it belongs to Flowable. Authenticated attackers holding the access-rest-api privilege can read the contents of any table the datasource connection can select, including other applications' tables and database catalog tables such as pg_shadow on PostgreSQL.",
       "published": "2026-12-22T20:19:34.910",
-      "updated": "2026-12-22T21:57:21.360",
+      "updated": "2026-12-24T20:19:31.443",
       "cvss": 7.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -203620,8 +203715,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00402,
+      "epss_percentile": 0.36284,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -203634,11 +203729,12 @@
       ],
       "match_type": "keyword",
       "tier": 2,
-      "score": 28.2,
+      "score": 28.3,
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 14.2
+        "cvss": 14.2,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
