@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:07:33.238755+00:00",
+  "generated_at": "2026-12-24T12:37:48.938976+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -204468,6 +204468,54 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-12T03:23:20.094269+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 26.8,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 11.8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-jcv2-h4xr-p9rv",
+      "aliases": [],
+      "title": "Remote DoS + silent integrity failure in the V2 runner's UVA input path under GPU Confidential Computing",
+      "description": "## Summary\n\nWhen Model Runner V2 runs with NVIDIA GPU Confidential Computing enabled, it can read stale inputs and silently return incorrect inference results.\n\nWith asynchronous scheduling enabled, stale inputs can also cause the inference engine to exit. In the reported configuration, a single valid request from an unprivileged remote client stopped the engine. Service remained unavailable until the engine was restarted.\n\n## Details\n\nOn the reporter's system, the CUDA runtime reported the pointer type for page-locked host memory as `Managed` instead of `Host`. `torch.Tensor.is_pinned()` returned `False` even though the mapping remained coherent.\n\nModel Runner V2 expects the GPU to see the latest host buffer contents at every step. When the check returned `False`, vLLM made a one-time copy of the buffer. The GPU continued to read that copy after the host updated the original buffer.\n\n## Affected versions\n\nThe affected range for this configuration is `>= 0.23.0, < 0.34.0`.\n\nThe reporter confirmed the issue in vLLM 0.23.0, 0.24.0, and 0.25.0 with Model Runner V2 on an NVIDIA H100 confidential GPU in an Intel TDX guest. The issue occurred in both CUDA graph and eager execution. Version 0.23.0 is the earliest confirmed affected release. Earlier releases with the same code path have not been verified.\n\nThe reporter did not observe a confidentiality breach, cross-tenant access, cross-request leakage, or arbitrary code execution in the tested configuration.\n\n## Patches\n\nUpgrade to vLLM 0.34.0 or later. When NVIDIA GPU Confidential Computing is detected, Model Runner V2 uses explicit host-to-device copies for the affected input buffers.\n\nCheck the startup logs to confirm that vLLM detected Confidential Computing. If automatic detection fails on a system running in confidential mode, set `VLLM_CONFIDENTIAL_COMPUTE=1` before starting vLLM.\n\n## Workaround\n\nOn vLLM 0.23.0 and 0.24.0, the reporter verified that using Model Runner V1 avoided the issue in the tested configuration. Disabling async scheduling alone leaves the incorrect-output issue.\n\n## Coordination\n\nThe report records separate coordination with NVIDIA PSIRT on CUDA pointer classification.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/59981.",
+      "published": "2026-12-24T11:20:15Z",
+      "updated": "2026-12-24T11:20:15Z",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-jcv2-h4xr-p9rv"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T12:37:48.938976+00:00",
       "matched": [
         "vllm"
       ],
