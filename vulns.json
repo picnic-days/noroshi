@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:07:31.464555+00:00",
+  "generated_at": "2026-12-24T10:07:28.243362+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -68768,7 +68768,7 @@
       "title": "WordPress HT Builder – WordPress Theme Builder for Elementor plugin < 1.3.6 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in HTMega HT Builder – WordPress Theme Builder for Elementor ht-builder allows Code Injection.This issue affects HT Builder – WordPress Theme Builder for Elementor: from n/a before 1.3.6.",
       "published": "2026-12-24T08:48:32.327Z",
-      "updated": "2026-12-24T08:48:32.327Z",
+      "updated": "2026-12-24T09:18:09.193",
       "cvss": 5.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
       "severity": "medium",
@@ -68790,7 +68790,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -68815,7 +68816,7 @@
       "title": "WordPress Portfolio – WordPress Portfolio Plugin plugin < 4.0.1 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Mamunur Rashid Portfolio – WordPress Portfolio Plugin tlp-portfolio allows Code Injection.This issue affects Portfolio – WordPress Portfolio Plugin: from n/a before 4.0.1.",
       "published": "2026-12-24T08:49:22.519Z",
-      "updated": "2026-12-24T08:49:22.519Z",
+      "updated": "2026-12-24T09:18:10.917",
       "cvss": 5.3,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
       "severity": "medium",
@@ -68837,7 +68838,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -103606,7 +103608,7 @@
       "title": "WordPress Portfolio – WordPress Portfolio Plugin plugin < 4.0.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mamunur Rashid Portfolio – WordPress Portfolio Plugin tlp-portfolio allows Stored XSS.This issue affects Portfolio – WordPress Portfolio Plugin: from n/a before 4.0.1.",
       "published": "2026-12-24T08:44:49.069Z",
-      "updated": "2026-12-24T08:44:49.069Z",
+      "updated": "2026-12-24T09:18:10.723",
       "cvss": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
       "severity": "medium",
@@ -103628,7 +103630,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -139898,6 +139901,46 @@
       "category": "outage",
       "resolved_at": "2026-12-24T02:36:33.449Z",
       "first_seen": "2026-12-24T02:37:36.171962+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "OUT-cloudflare-dhbos9v47xo3",
+      "aliases": [],
+      "title": "Cloudflare: Increased HTTP 522 Errors in Frankfurt, Germany",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-12-24T09:28:05.979Z",
+      "updated": "2026-12-24T10:04:55.274Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/dhbos9v47xo3"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-24T10:04:55.274Z",
+      "first_seen": "2026-12-24T10:07:28.243362+00:00",
       "matched": [
         "cloudflare"
       ],
@@ -187080,20 +187123,16 @@
     {
       "id": "CVE-2026-159268",
       "aliases": [],
-      "title": "Lookyloo Unauthenticated Denial of Service via Unbounded Index Scan and Synchronous Tree Rebuild in Investigator Endpoints",
+      "title": "",
       "description": "Lookyloo is a web application for monitoring and analyzing web captures. In versions prior to 1.43.3, the investigator endpoints, including POST /tables/<table_name>/<value> (post_table), are accessible without authentication. When an unauthenticated user submits a request with a non-empty search[value] parameter to endpoints such as /tables/hostnameTable/<value>, the application performs an unbounded Redis index scan (zscan_iter without count or limit) to retrieve all capture UUIDs associated with the queried value. It then synchronously rebuilds the har2tree tree for each capture whose pickle is not yet cached, blocking the gunicorn sync worker for the duration of each rebuild.\n\nThe vulnerability is compounded by three factors: (1) the index scan has no pagination or limit, returning all UUIDs for the queried hostname, domain, TLD, IP, or URL; (2) tree rebuilds are performed synchronously in the request-handling worker via asyncio.run(_create_pickle()), with cost proportional to the number of uncached captures; (3) the Flask-Caching guard keys on request.path, so varying the <value> parameter always produces a cache miss. An unauthenticated attacker can identify high-capture-count hostnames through public pages and send concurrent requests to saturate the worker pool, causing denial of service. The impact is availability-only; no confidentiality or integrity loss occurs.",
-      "published": "2026-12-24T08:03:13.434Z",
-      "updated": "2026-12-24T08:03:13.434Z",
+      "published": "2026-12-24T09:18:10.960",
+      "updated": "2026-12-24T09:18:10.960",
       "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
-      "cpes": [
-        "lookyloo:lookyloo"
-      ],
+      "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "Lookyloo lookyloo"
-      ],
+      "vendor_products": [],
       "references": [
         "https://github.com/Lookyloo/lookyloo/commit/db20f3526b84e435761fa6b92b255101a95b27d9"
       ],
@@ -187106,7 +187145,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
