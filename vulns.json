@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T16:37:29.941795+00:00",
+  "generated_at": "2026-12-25T17:07:33.748193+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -193457,6 +193457,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-h27m-wg45-v2gf",
+      "aliases": [],
+      "title": "Late P2P terminal messages can complete a new generation after kv_request_id reuse",
+      "description": "### Summary\n\nP2P KV-offload load-completion bookkeeping did not consistently preserve ownership of outstanding terminal replies across request-ID reuse. A delayed terminal message for an earlier load could be associated with a later load on the same peer session, causing premature completion or failure.\n\nThis advisory covers both the earlier timeout/state-pruning case and the related case where transfer completion crosses cancellation while an abort acknowledgement remains outstanding.\n\n### Root cause and deployment scope\n\nEarlier P2P clients identified loads by request ID alone; later implementations also used a request-local round number. Cleanup could discard the old load's identity while terminal replies remained outstanding. A request-local round number did not by itself provide lifetime separation across reuse of the request ID.\n\nRelevant code is in `vllm/v1/kv_offload/tiering/p2p/session/client.py` and the P2P manager's handling of `kv_transfer_params`. The affected conditions require identifier reuse and delayed terminal messages on the same peer session. A trusted orchestrator that enforces unique transaction identifiers can prevent that precondition.\n\n### Affected versions\n\nAffected package versions are `>=0.25.0, <0.36.0`. Version `0.36.0` is the first fixed release for both lifecycle cases covered by this advisory.\n\nThe lower bound comes from source and release history: PR #42285 introduced the P2P client, which is present in v0.25.0 and absent from v0.24.0. The expanded lifecycle scope and version boundaries were reviewed using source history, existing diffs, and maintainer/reporter discussion.\n\n### Resolution\n\nVersion 0.34.0 changed abort-acknowledgement timeout handling to disconnect the affected peer session through https://github.com/vllm-project/vllm/pull/64256. This addressed the timeout/state-pruning case.\n\nA separate lifecycle case remained when transfer completion crossed cancellation: the completed load could be removed while its abort acknowledgement was still outstanding. Version 0.36.0 preserves that pending acknowledgement independently of the live load, retains its original deadline, and validates acknowledgement ownership. Delayed acknowledgements therefore do not complete or fail a later load that reused the request ID.\n\n### Impact\n\nPremature completion can allow incomplete or invalid KV state to be treated as ready, corrupting model responses. A stale abort acknowledgement can fail a later load and interrupt affected requests.\n\n### Attribution\n\nReported by `RollingYoyoball`.\n\n### Mitigation\n\nUpgrade to 0.36.0. Use a trusted orchestrator that allocates unique transaction identifiers and restrict P2P peer communications to the intended trusted deployment network.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/56471.",
+      "published": "2026-12-25T16:08:07Z",
+      "updated": "2026-12-25T16:08:07Z",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:L",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-h27m-wg45-v2gf"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-25T17:07:33.748193+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 28.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 13.0,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-153086",
       "aliases": [],
       "title": "",
@@ -348089,6 +348137,52 @@
       "score": 10.0,
       "level": "low",
       "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-2rf8-f35p-g6xh",
+      "aliases": [],
+      "title": "[Scale-out] Unvalidated multimodal kwargs crash EngineCore, including a model-independent `self` argument-binding DoS",
+      "description": "### Summary\n\nThe Python scale-out generate endpoint accepted decoded multimodal features without fully validating them against the active model's input contract before engine admission. Invalid field names, missing required fields, or incompatible tensor layouts could reach shared model execution and terminate EngineCore, interrupting other requests on the instance.\n\nThe report includes a model-independent argument-binding failure caused by forwarding a reserved model-receiver field to a bound method. It also documents missing-field and invalid-layout failures in the native Qwen2.5-VL image path.\n\n### Details\n\nThe affected input path reconstructs caller-supplied multimodal kwargs in `MsgpackDecoder._decode_mm_item()` and `mm_kwargs_from_features()`. Transport-level parallel-list and placeholder checks did not establish the model's required fields or tensor schema. The reconstructed values were subsequently expanded into `embed_multimodal()` during encoder execution, where invalid inputs could cause an engine-fatal exception.\n\nRelevant components include:\n\n- `vllm/v1/serial_utils.py`\n- `vllm/entrypoints/scale_out/token_in_token_out/mm_features.py`\n- `vllm/entrypoints/scale_out/token_in_token_out/protocol.py`\n- `vllm/entrypoints/scale_out/token_in_token_out/serving.py`\n- `vllm/v1/worker/gpu/mm/encoder_runner.py`\n\n### Affected versions and deployments\n\nAffected package versions are `>=0.20.0, <0.36.0`. Version `0.36.0` contains the fix.\n\nThe serialized multimodal generate input path was introduced in 0.20.0. In 0.20.0 through 0.29.x it was registered on generate-capable deployments; from 0.30.0 the relevant scale-out flag or dedicated deployment mode is required. The report's runtime-confirmed environment was the Python frontend with Qwen2.5-VL on 0.32.0; the broader version range is supported by source history.\n\n### Resolution and scope\n\nVersion 0.36.0 validates decoded multimodal features before engine submission in the Python scale-out frontend and handles validation failures as request-scoped errors. Native Qwen2-VL and Qwen2.5-VL image processors validate required tensors, field layouts, image geometry, and placeholder consistency. Both Python and Rust frontends reject reserved model-receiver fields.\n\nFull image-schema validation described here is specific to those native Python model paths. The fix does not establish universal tensor-schema validation for every multimodal model. Rust image-geometry validation is outside this fix's coverage. The merged PR records static and targeted validation; real-model GPU validation remained pending in its recorded test results.\n\n### Impact\n\nAn invalid multimodal request can terminate the shared engine in an affected deployment, interrupt unrelated requests, and make the model unavailable until the engine is restarted. The reported impact is availability loss.\n\n### Mitigation\n\nUpgrade to 0.36.0. Restrict scale-out inference interfaces to the intended trusted rendering services and validate decoded multimodal input at the admission boundary.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/66237.",
+      "published": "2026-12-25T16:08:22Z",
+      "updated": "2026-12-25T16:08:22Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-2rf8-f35p-g6xh"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-25T17:07:33.748193+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 10,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10
+      },
       "ai_analysis": ""
     }
   ]
