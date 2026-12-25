@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T02:37:32.875026+00:00",
+  "generated_at": "2026-12-25T03:07:35.329122+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -158255,6 +158255,57 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 15.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159630",
+      "aliases": [],
+      "title": "@libp2p/kad-dht before 16.4.16 Denial of Service via Unbounded DHT RPC Message Fields",
+      "description": "@libp2p/kad-dht before 16.4.16 contains an allocation of resources without limits vulnerability that allows unauthenticated remote peers to exhaust memory by sending unbounded repeated protobuf fields. Attackers can send 4 MiB /ipfs/kad/1.0.0 messages packed with empty closer entries over several DHT streams to block the event loop and crash DHT server nodes.",
+      "published": "2026-12-25T02:51:47.611Z",
+      "updated": "2026-12-25T02:51:47.611Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "libp2p @libp2p/kad-dht"
+      ],
+      "references": [
+        "https://github.com/libp2p/js-libp2p/pull/3800",
+        "https://github.com/libp2p/js-libp2p/commit/26ec841513a9bde716c08dd36996d5ffb4e81f7d",
+        "https://github.com/libp2p/js-libp2p/releases/tag/kad-dht-v16.4.16",
+        "https://github.com/libp2p/js-libp2p/blob/kad-dht-v16.4.15/packages/kad-dht/src/rpc/index.ts#L105-L135",
+        "https://github.com/libp2p/js-libp2p/blob/kad-dht-v16.4.15/packages/kad-dht/src/message/dht.ts#L455-L485",
+        "https://www.vulncheck.com/advisories/libp2p-kad-dht-before-16.4.16-denial-of-service-via-unbounded-dht-rpc-message-fields"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-25T03:07:35.329122+00:00",
+      "matched": [
+        "protobuf"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 36.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.4,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
