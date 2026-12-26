@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:07:36.027476+00:00",
+  "generated_at": "2026-12-26T02:37:33.280101+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -70507,6 +70507,61 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160086",
+      "aliases": [],
+      "title": "authentik before 2026.5.9 and 2026.8.7 Authentication Bypass via Nginx Forward-Auth Path Normalization",
+      "description": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost's nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications.",
+      "published": "2026-12-26T02:04:45.842Z",
+      "updated": "2026-12-26T02:18:54.343",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "goauthentik authentik"
+      ],
+      "references": [
+        "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p",
+        "https://github.com/goauthentik/authentik/commit/a751bc2b91ba6fcdba1f957d91c9e3aed43495a0",
+        "https://github.com/goauthentik/authentik/commit/2286e7d90e49a17a50e0bb4251de2f7694e21d1e",
+        "https://github.com/goauthentik/authentik/commit/70c73dd2e6b89e16b9ca6b539593b3ea5a5419e3",
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7",
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.5.9",
+        "https://github.com/goauthentik/authentik/blob/version/2026.8.6/src/outpost/proxy/application/handlers/forward.rs#L186-L190",
+        "https://github.com/goauthentik/authentik/blob/version/2026.5.8/internal/outpost/proxyv2/application/mode_forward.go#L147-L151",
+        "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-26T02:37:33.280101+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 44.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 18.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-136412",
       "aliases": [],
       "title": "",
@@ -140721,6 +140776,57 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 17.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-160082",
+      "aliases": [],
+      "title": "jackc pgx 5.0.0 before 5.14.0 Improper Certificate Host Validation via sslmode=verify-ca",
+      "description": "jackc pgx 5.0.0 before 5.14.0 contains an improper certificate host validation vulnerability in configTLS() in pgconn/config.go when sslmode=verify-ca is used without a root certificate. Network attackers holding any publicly trusted certificate can impersonate the PostgreSQL server to capture client passwords and read or alter query traffic.",
+      "published": "2026-12-26T02:04:50.153Z",
+      "updated": "2026-12-26T02:18:53.427",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "jackc pgx"
+      ],
+      "references": [
+        "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
+        "https://github.com/jackc/pgx/commit/a36ab5c8e14b78c4b63a4c43a560de7733415504",
+        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L1001-L1035",
+        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L954-L982",
+        "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-26T02:37:33.280101+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
