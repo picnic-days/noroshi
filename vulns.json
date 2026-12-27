@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:07:30.735322+00:00",
+  "generated_at": "2026-12-27T19:07:32.128952+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -332857,6 +332857,52 @@
       "first_seen": "2026-12-23T21:07:35.577377+00:00",
       "matched": [
         "elasticsearch"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 14.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146869",
+      "aliases": [],
+      "title": "Apache Airflow Celery provider: CeleryExecutor: scheduler decodes worker-writable result-backend data",
+      "description": "With CeleryExecutor, the scheduler decoded whole Celery result-backend entries written by workers instead of reading only the task state. A task running on a Celery worker, such as a Dag author's code, could overwrite its own result entry so that the scheduler ran attacker-controlled code. With a database result backend the scheduler unpickled the data. With a Redis or file result backend, Celery's exception rebuilding made the scheduler import installed modules, and in some deployments run the Dag file's code. This exposed the scheduler's JWT signing key and metadata database credentials in deployments that keep these away from workers. Users are advised to upgrade apache-airflow-providers-celery to 4.1.0 or later.",
+      "published": "2026-12-27T18:36:59.325Z",
+      "updated": "2026-12-27T18:36:59.325Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Apache Software Foundation Apache Airflow Celery provider",
+        "apache-airflow-providers-celery"
+      ],
+      "references": [
+        "https://github.com/apache/airflow/pull/78087",
+        "https://lists.apache.org/thread/f3qo3yrsvks4lw5oh4cb0mlhnlpw4orb"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-27T19:07:32.128952+00:00",
+      "matched": [
+        "redis"
       ],
       "match_type": "keyword",
       "tier": 2,
