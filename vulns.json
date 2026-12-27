@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:07:32.128952+00:00",
+  "generated_at": "2026-12-27T19:37:27.846985+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -332873,7 +332873,7 @@
       "title": "Apache Airflow Celery provider: CeleryExecutor: scheduler decodes worker-writable result-backend data",
       "description": "With CeleryExecutor, the scheduler decoded whole Celery result-backend entries written by workers instead of reading only the task state. A task running on a Celery worker, such as a Dag author's code, could overwrite its own result entry so that the scheduler ran attacker-controlled code. With a database result backend the scheduler unpickled the data. With a Redis or file result backend, Celery's exception rebuilding made the scheduler import installed modules, and in some deployments run the Dag file's code. This exposed the scheduler's JWT signing key and metadata database credentials in deployments that keep these away from workers. Users are advised to upgrade apache-airflow-providers-celery to 4.1.0 or later.",
       "published": "2026-12-27T18:36:59.325Z",
-      "updated": "2026-12-27T18:36:59.325Z",
+      "updated": "2026-12-27T19:18:09.967",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -332896,7 +332896,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
