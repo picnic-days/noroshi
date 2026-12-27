@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:37:25.933751+00:00",
+  "generated_at": "2026-12-27T14:07:32.942677+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -181308,6 +181308,58 @@
       "first_seen": "2026-12-22T12:37:31.452873+00:00",
       "matched": [
         "kubernetes"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-160573",
+      "aliases": [],
+      "title": "Solon before 3.10.4 Unsafe Deserialization via Redis-Backed Javabin Cache and Sessions",
+      "description": "Solon before 3.10.4 contains a deserialization of untrusted data vulnerability in the javabin serializer used by solon-cache-jedis and solon-sessionstate-jedis, which calls ObjectInputStreamEx.readObject() without an ObjectInputFilter or class allowlist. Attackers able to write cache or session values in the backing Redis instance can store serialized Java objects that achieve code execution when deserialized via a classpath gadget chain.",
+      "published": "2026-12-27T13:42:20.923Z",
+      "updated": "2026-12-27T13:42:20.923Z",
+      "cvss": 7.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "opensolon solon",
+        "opensolon solon-sessionstate-jedis"
+      ],
+      "references": [
+        "https://github.com/opensolon/solon/security/advisories/GHSA-9mrw-g5r5-3m32",
+        "https://github.com/opensolon/solon/issues/421",
+        "https://github.com/opensolon/solon/commit/ad76886436d36206f200e972daa6b6137a80c4e9",
+        "https://github.com/opensolon/solon/releases/tag/v3.10.4",
+        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/JavabinSerializer.java#L85-L95",
+        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/ObjectInputStreamEx.java#L46-L50",
+        "https://www.vulncheck.com/advisories/solon-before-3.10.4-unsafe-deserialization-via-redis-backed-javabin-cache-and-sessions"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-27T14:07:32.942677+00:00",
+      "matched": [
+        "redis"
       ],
       "match_type": "keyword",
       "tier": 2,
