@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T15:07:34.712660+00:00",
+  "generated_at": "2026-12-28T15:37:34.559494+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -68178,6 +68178,59 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160086",
+      "aliases": [],
+      "title": "",
+      "description": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost's nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications.",
+      "published": "2026-12-26T02:18:54.173",
+      "updated": "2026-12-28T15:18:30.110",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/goauthentik/authentik/blob/version/2026.5.8/internal/outpost/proxyv2/application/mode_forward.go#L147-L151",
+        "https://github.com/goauthentik/authentik/blob/version/2026.8.6/src/outpost/proxy/application/handlers/forward.rs#L186-L190",
+        "https://github.com/goauthentik/authentik/commit/2286e7d90e49a17a50e0bb4251de2f7694e21d1e",
+        "https://github.com/goauthentik/authentik/commit/70c73dd2e6b89e16b9ca6b539593b3ea5a5419e3",
+        "https://github.com/goauthentik/authentik/commit/a751bc2b91ba6fcdba1f957d91c9e3aed43495a0",
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.5.9",
+        "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7",
+        "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p",
+        "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01243,
+      "epss_percentile": 0.70933,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-26T02:37:33.280101+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 44.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-126253",
       "aliases": [],
       "title": "",
@@ -69350,61 +69403,6 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 19.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-160086",
-      "aliases": [],
-      "title": "authentik before 2026.5.9 and 2026.8.7 Authentication Bypass via Nginx Forward-Auth Path Normalization",
-      "description": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass vulnerability in the proxy outpost's nginx forward-auth handler that lets requests skip session checks. Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications.",
-      "published": "2026-12-26T02:04:45.842Z",
-      "updated": "2026-12-26T02:18:54.343",
-      "cvss": 9.3,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "goauthentik authentik"
-      ],
-      "references": [
-        "https://github.com/goauthentik/authentik/security/advisories/GHSA-55mc-jpww-xm3p",
-        "https://github.com/goauthentik/authentik/commit/a751bc2b91ba6fcdba1f957d91c9e3aed43495a0",
-        "https://github.com/goauthentik/authentik/commit/2286e7d90e49a17a50e0bb4251de2f7694e21d1e",
-        "https://github.com/goauthentik/authentik/commit/70c73dd2e6b89e16b9ca6b539593b3ea5a5419e3",
-        "https://github.com/goauthentik/authentik/releases/tag/version/2026.8.7",
-        "https://github.com/goauthentik/authentik/releases/tag/version/2026.5.9",
-        "https://github.com/goauthentik/authentik/blob/version/2026.8.6/src/outpost/proxy/application/handlers/forward.rs#L186-L190",
-        "https://github.com/goauthentik/authentik/blob/version/2026.5.8/internal/outpost/proxyv2/application/mode_forward.go#L147-L151",
-        "https://www.vulncheck.com/advisories/authentik-before-2026.5.9-and-2026.8.7-authentication-bypass-via-nginx-forward-auth-path-normalization"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-26T02:37:33.280101+00:00",
-      "matched": [
-        "nginx"
-      ],
-      "match_type": "keyword",
-      "tier": 1,
-      "score": 44.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 21.0,
-        "cvss": 18.6,
         "unauth_network": 5
       },
       "ai_analysis": ""
@@ -126255,6 +126253,46 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-cloudflare-4m4ump8uy66q",
+      "aliases": [],
+      "title": "Cloudflare: AI Search Billing",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-12-28T15:27:09.890Z",
+      "updated": "2026-12-28T15:35:37.116Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/4m4ump8uy66q"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-28T15:35:37.116Z",
+      "first_seen": "2026-12-28T15:37:34.559494+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -173017,6 +173055,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160039",
+      "aliases": [],
+      "title": "",
+      "description": "The HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL executes jobs under an unintended identity because, for example, a RESET ROLE within a job can cause superuser execution of SQL.",
+      "published": "2026-12-25T18:18:59.153",
+      "updated": "2026-12-28T15:18:29.543",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/HexaCluster/pg_dbms_job/commit/8a408ae723935934a6039db3fb339f9af89cbbcf",
+        "https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.2"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00708,
+      "epss_percentile": 0.55139,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-25T18:07:32.039884+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156130",
       "aliases": [],
       "title": "",
@@ -173844,50 +173927,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-160039",
-      "aliases": [],
-      "title": "",
-      "description": "The HexaCluster pg_dbms_job extension 2.x before 2.2 for PostgreSQL executes jobs under an unintended identity because, for example, a RESET ROLE within a job can cause superuser execution of SQL.",
-      "published": "2026-12-25T18:18:59.153",
-      "updated": "2026-12-25T18:18:59.153",
-      "cvss": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/HexaCluster/pg_dbms_job/commit/8a408ae723935934a6039db3fb339f9af89cbbcf",
-        "https://github.com/HexaCluster/pg_dbms_job/releases/tag/v2.2"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-25T18:07:32.039884+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 31.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 17.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-123909",
       "aliases": [],
       "title": "",
@@ -174106,6 +174145,55 @@
       "first_seen": "2026-12-05T00:12:51.780017+00:00",
       "matched": [
         "django"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.5,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.4,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-159141",
+      "aliases": [],
+      "title": "",
+      "description": "FileGator 8.0.0-rc1 before 8.1.3 contains an authentication bypass vulnerability in Provider.fetch() that caches SQL user lookups under lowercased usernames without verifying the requested name. On case-sensitive databases like PostgreSQL, attackers can poison the cache with case-variant usernames to lock out accounts or hijack sessions through linked SSO sign-ins.",
+      "published": "2026-12-24T00:19:18.157",
+      "updated": "2026-12-28T15:18:24.110",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/filegator/filegator/blob/v8.1.2/internal/auth/sql/sql.go#L383-L426",
+        "https://github.com/filegator/filegator/commit/8ed41a803255fcf3edb7385850de1696d4649ddf",
+        "https://github.com/filegator/filegator/releases/tag/v8.1.3",
+        "https://github.com/filegator/filegator/security/advisories/GHSA-xjx4-99g9-phcf",
+        "https://www.vulncheck.com/advisories/filegator-8.0.0-rc1-before-8.1.3-authentication-bypass-via-case-insensitive-user-cache",
+        "https://github.com/filegator/filegator/security/advisories/GHSA-xjx4-99g9-phcf"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00433,
+      "epss_percentile": 0.38937,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T00:07:55.560897+00:00",
+      "matched": [
+        "postgresql"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -175145,53 +175233,6 @@
       "first_seen": "2026-12-18T13:37:29.141995+00:00",
       "matched": [
         "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 31.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 17.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-159141",
-      "aliases": [],
-      "title": "",
-      "description": "FileGator 8.0.0-rc1 before 8.1.3 contains an authentication bypass vulnerability in Provider.fetch() that caches SQL user lookups under lowercased usernames without verifying the requested name. On case-sensitive databases like PostgreSQL, attackers can poison the cache with case-variant usernames to lock out accounts or hijack sessions through linked SSO sign-ins.",
-      "published": "2026-12-24T00:19:18.157",
-      "updated": "2026-12-24T00:19:18.330",
-      "cvss": 8.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/filegator/filegator/blob/v8.1.2/internal/auth/sql/sql.go#L383-L426",
-        "https://github.com/filegator/filegator/commit/8ed41a803255fcf3edb7385850de1696d4649ddf",
-        "https://github.com/filegator/filegator/releases/tag/v8.1.3",
-        "https://github.com/filegator/filegator/security/advisories/GHSA-xjx4-99g9-phcf",
-        "https://www.vulncheck.com/advisories/filegator-8.0.0-rc1-before-8.1.3-authentication-bypass-via-case-insensitive-user-cache"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T00:07:55.560897+00:00",
-      "matched": [
-        "postgresql"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -182832,7 +182873,7 @@
       "title": "",
       "description": "libarchive is a C library that can read and write streaming archives in a variety of formats. A problem exists in versions up to and including 3.8.9 pattern matching logic (archive_match) where it performs byte-for-byte string comparison without Unicode normalization. On filesystems like APFS (macOS) that are normalization-insensitive (NFC and NFD resolve to the same inode), an attacker can bypass exclusion patterns (--exclude) by using an equivalent but different Unicode form (e.g., NFD instead of NFC). This allows overwriting protected files or writing into protected directories that the user intended to exclude. Pull request 3359 contains a fix.",
       "published": "2026-12-22T20:19:33.940",
-      "updated": "2026-12-22T21:57:21.360",
+      "updated": "2026-12-28T15:18:38.383",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -182849,8 +182890,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00252,
+      "epss_percentile": 0.17063,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -182867,7 +182908,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 13.8
+        "cvss": 13.8,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -193583,6 +193625,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-154788",
+      "aliases": [],
+      "title": "",
+      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in 0.7.0 and prior to version 0.13.5, the group listing omits the membership check when filtering for groups whose sharing setting is No one. A signed-in non-member can read those groups' permissions, configuration, owner IDs and member counts but cannot read member lists or modify the groups. The advisory covers PostgreSQL throughout the affected range and additionally SQLite in 0.7.0 through 0.7.2. This issue is fixed in 0.13.5.",
+      "published": "2026-12-24T01:18:05.603",
+      "updated": "2026-12-28T15:18:13.950",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/open-webui/open-webui/commit/d3e87f8b1",
+        "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
+        "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98",
+        "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00369,
+      "epss_percentile": 0.32249,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T00:37:29.343371+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 22.7,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 8.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-69139",
       "aliases": [],
       "title": "",
@@ -193769,51 +193858,6 @@
         "popularity": 14.0,
         "cvss": 8.6,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-154788",
-      "aliases": [],
-      "title": "",
-      "description": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in 0.7.0 and prior to version 0.13.5, the group listing omits the membership check when filtering for groups whose sharing setting is No one. A signed-in non-member can read those groups' permissions, configuration, owner IDs and member counts but cannot read member lists or modify the groups. The advisory covers PostgreSQL throughout the affected range and additionally SQLite in 0.7.0 through 0.7.2. This issue is fixed in 0.13.5.",
-      "published": "2026-12-24T01:18:05.603",
-      "updated": "2026-12-24T01:18:05.603",
-      "cvss": 4.3,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/open-webui/open-webui/commit/d3e87f8b1",
-        "https://github.com/open-webui/open-webui/releases/tag/v0.13.5",
-        "https://github.com/open-webui/open-webui/security/advisories/GHSA-ph3r-m5hq-vj98"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T00:37:29.343371+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 22.6,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 8.6
       },
       "ai_analysis": ""
     },
