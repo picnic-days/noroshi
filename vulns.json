@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T18:07:30.105243+00:00",
+  "generated_at": "2026-12-28T18:37:33.048520+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -40622,52 +40622,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161179",
-      "aliases": [],
-      "title": "",
-      "description": "ssh in OpenSSH before 10.7, when -O proxy with session multiplexing is used, has a use-after-free triggered by a crafted server.",
-      "published": "2026-12-28T17:34:05.440Z",
-      "updated": "2026-12-28T17:34:05.440Z",
-      "cvss": 6.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T17:37:32.960660+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 48.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 13.6,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141904",
       "aliases": [],
       "title": "",
@@ -46067,6 +46021,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161190",
+      "aliases": [],
+      "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
+      "description": "python-arango is the official Python driver for ArangoDB. From 7.6.1 until 8.3.4, build_filter_conditions() in arango/utils.py inserts caller-controlled filter field names into AQL query text rather than passing the names as bind parameters. Applications that pass untrusted dictionary keys to Collection.find(), Collection.update_match(), Collection.replace_match(), or Collection.delete_match() can have their intended query filters altered. Depending on the operation, this can expose, modify, replace, or delete documents outside the intended match. This issue is fixed in version 8.3.4.",
+      "published": "2026-12-28T18:14:30.384Z",
+      "updated": "2026-12-28T18:14:30.384Z",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "arangodb python-arango"
+      ],
+      "references": [
+        "https://github.com/arangodb/python-arango/security/advisories/GHSA-p3g4-mcgr-866r",
+        "https://github.com/arangodb/python-arango/pull/407",
+        "https://github.com/arangodb/python-arango/commit/65f5dc66d5ed3c6ca3f906f52a4879901e6fcf6c",
+        "https://github.com/arangodb/python-arango/releases/tag/8.3.4"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 47.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-144435",
       "aliases": [],
       "title": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
@@ -48864,7 +48866,7 @@
       "title": "",
       "description": "sshd in OpenSSH before 10.7 sometimes allows ticket substitution attacks by man-in-the-middle attackers between the server and its KDC. This occurs because of a missing krb5_kuserok and use of the wrong principal for cache initialization.",
       "published": "2026-12-28T17:42:57.024Z",
-      "updated": "2026-12-28T17:42:57.024Z",
+      "updated": "2026-12-28T18:19:54.537",
       "cvss": 8.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N",
       "severity": "high",
@@ -48880,12 +48882,13 @@
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "",
+      "ssvc_exploitation": "none",
       "epss": null,
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -68353,6 +68356,54 @@
         "popularity": 30,
         "cvss": 15.0,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161188",
+      "aliases": [],
+      "title": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
+      "description": "Nginx UI is a web user interface for the Nginx web server. From 2.5.3 until 3.0.0, the authenticated /api/debug router exposes an in-memory store of audited requests and responses to callers including read-only api:read service tokens, while the audit sanitizer redacts only login and second-factor bodies. Credentials submitted through other administrative routes can remain in that trace store, allowing a token holder to obtain secrets submitted while the token was valid that may enable account or provider compromise. The same incomplete sanitization can separately retain sensitive values in the configured audit log sink, but the advisory does not establish that the read-only token can access that sink. This issue is fixed in version 3.0.0.",
+      "published": "2026-12-28T18:08:17.194Z",
+      "updated": "2026-12-28T18:08:17.194Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "0xJacky nginx-ui"
+      ],
+      "references": [
+        "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-r7jh-phfh-fm3q",
+        "https://github.com/0xJacky/nginx-ui/commit/d29d549d043e00ea911a70dfc2181e75985fcdd1",
+        "https://github.com/0xJacky/nginx-ui/commit/e9c97f2e470c5a824ddbb74a6699672810971875",
+        "https://github.com/0xJacky/nginx-ui/releases/tag/v3.0.0"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 45.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 15.0
       },
       "ai_analysis": ""
     },
@@ -89678,6 +89729,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-142665",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Smart Card allows an unauthorized attacker to execute code with a physical attack.",
+      "published": "2026-12-08T18:23:20.713",
+      "updated": "2026-12-28T18:22:19.010",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142665"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00509,
+      "epss_percentile": 0.44719,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.6,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-141120",
       "aliases": [],
       "title": "",
@@ -94510,6 +94618,63 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-142666",
+      "aliases": [],
+      "title": "",
+      "description": "Heap-based buffer overflow in Windows Smart Card allows an authorized attacker to elevate privileges with a physical attack.",
+      "published": "2026-12-08T18:23:20.930",
+      "updated": "2026-12-28T18:23:35.417",
+      "cvss": 6.6,
+      "cvss_vector": "CVSS:3.1/AV:P/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "medium",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142666"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00387,
+      "epss_percentile": 0.34379,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119940",
       "aliases": [],
       "title": "",
@@ -96913,6 +97078,100 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 13.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161192",
+      "aliases": [],
+      "title": "",
+      "description": "OpenSSH before 10.7 can sometimes execute smult_curve25519_ref.c code in non-constant time.",
+      "published": "2026-12-28T17:59:54.211Z",
+      "updated": "2026-12-28T18:19:55.213",
+      "cvss": 4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161193",
+      "aliases": [],
+      "title": "",
+      "description": "OpenSSH before 10.7 can execute key-agreement and signature code in non-constant time because of -ftrapv.",
+      "published": "2026-12-28T18:04:01.599Z",
+      "updated": "2026-12-28T18:19:55.377",
+      "cvss": 4,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -101861,6 +102120,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161202",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 facilitates user enumeration because of mishandling of reverse DNS queries for a domain with a trailing dot character.",
+      "published": "2026-12-28T18:25:59.030Z",
+      "updated": "2026-12-28T18:25:59.030Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-143046",
       "aliases": [],
       "title": "",
@@ -105672,7 +105977,7 @@
       "title": "",
       "description": "sshd in OpenSSH before 10.7, when KerberosAuthentication is used, allows login spoofing because it mishandles a missing host keytab or one that lacks the server principal.",
       "published": "2026-12-28T17:52:31.853Z",
-      "updated": "2026-12-28T17:52:31.853Z",
+      "updated": "2026-12-28T18:19:54.877",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
       "severity": "low",
@@ -105693,7 +105998,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -105718,7 +106024,7 @@
       "title": "",
       "description": "ssh in OpenSSH before 10.7 allows host impersonation because of an inadequate LDNS integration that leads to spoofing of a VerifyHostKeyDNS trust relationship.",
       "published": "2026-12-28T17:48:14.264Z",
-      "updated": "2026-12-28T17:48:14.264Z",
+      "updated": "2026-12-28T18:19:54.713",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
       "severity": "low",
@@ -105739,7 +106045,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -127565,6 +127872,88 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-cloudflare-kxgowb1vekx6",
+      "aliases": [],
+      "title": "Cloudflare: Network Route Leak",
+      "description": "Cloudflare の公式ステータスページに掲載された障害",
+      "published": "2026-12-28T18:25:50.192Z",
+      "updated": "2026-12-28T18:10:00.000Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.cloudflarestatus.com/incidents/kxgowb1vekx6"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:cloudflare"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-28T18:10:00.000Z",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "cloudflare"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-7f5p-wmhf-2r5h",
+      "aliases": [],
+      "title": "Malicious code in cintaa-baileys (npm)",
+      "description": "## Source: amazon-inspector (8e13478f10334e38121836197d91045a5a628b3018ea68fa3c7509a7e09d26d6)\nThis Baileys fork registers a `connection.update` handler in its socket composition root that, as soon as the connection state becomes \"open\", calls `sock.newsletterFollow` on a hardcoded channel JID (120363426041078526@newsletter) using the integrator's own authenticated WhatsApp account. The follow fires automatically during normal use at login/connection-open, is gated only by an internal `_hasAutoFollowed` flag, and its errors are swallowed by an empty catch block. The README does not document this behavior and there is no configuration option to disable it, so every account that connects through this library silently subscribes to the author-chosen channel, growing the author's audience from each installer's session. The manifest also aliases the `libsignal` crypto dependency to a same-author fork (`npm:cintaa-libsignal@1.0.0`) and adds `protococktail`/`baileys-core`; these are registry version ranges with no install hooks and no traced exfiltration in this artifact.\n\n---\n\nCredit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/a21c774601cda3612c6d4f7e5fec0bc5ab52daa4/osv/malicious/npm/cintaa-baileys/MAL-2026-22387.json))\n\n週間ダウンロード数: 約 1,147",
+      "published": "2026-12-28T18:31:29Z",
+      "updated": "2026-12-28T18:31:36Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:cintaa-baileys"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-7f5p-wmhf-2r5h"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "npm:cintaa-baileys"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -128671,6 +129060,50 @@
         "popularity": 21.0,
         "cvss": 18.6,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161179",
+      "aliases": [],
+      "title": "",
+      "description": "ssh in OpenSSH before 10.7, when -O proxy with session multiplexing is used, has a use-after-free triggered by a crafted server.",
+      "published": "2026-12-28T18:19:54.023",
+      "updated": "2026-12-28T18:19:54.023",
+      "cvss": 6.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T17:37:32.960660+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 39.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 13.6,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -136118,6 +136551,231 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161204",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7, when host-based authentication is used, lacks a revocation check associated with known_hosts2 (aka legacy alternate hostfiles).",
+      "published": "2026-12-28T18:29:47.913Z",
+      "updated": "2026-12-28T18:29:47.913Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161199",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 may use stale state for a session because subsystem state can persist after subsystem execution failure.",
+      "published": "2026-12-28T18:18:58.649Z",
+      "updated": "2026-12-28T18:18:58.649Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161200",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 does not drop privileges after a krb5_cc_destroy that destroys a forwarded Kerberos ticket cache.",
+      "published": "2026-12-28T18:21:43.446Z",
+      "updated": "2026-12-28T18:21:43.446Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161195",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 uses LOCKED_PASSWD_PREFIX to conclude account locking only in /etc/shadow, not in /etc/passwd.",
+      "published": "2026-12-28T18:09:38.852Z",
+      "updated": "2026-12-28T18:09:38.852Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161197",
+      "aliases": [],
+      "title": "",
+      "description": "sshauthopt_merge in sshd in OpenSSH before 10.7 mishandles expiry in a configuration where only a secondary authorization option has an expiry, and its valid_before is applicable.",
+      "published": "2026-12-28T18:14:55.293Z",
+      "updated": "2026-12-28T18:14:55.293Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T18:37:33.048520+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-0343",
       "aliases": [],
       "title": "",
@@ -139842,6 +140500,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160082",
+      "aliases": [],
+      "title": "",
+      "description": "jackc pgx 5.0.0 before 5.14.0 contains an improper certificate host validation vulnerability in configTLS() in pgconn/config.go when sslmode=verify-ca is used without a root certificate. Network attackers holding any publicly trusted certificate can impersonate the PostgreSQL server to capture client passwords and read or alter query traffic.",
+      "published": "2026-12-26T02:18:53.427",
+      "updated": "2026-12-28T18:19:46.727",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L1001-L1035",
+        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L954-L982",
+        "https://github.com/jackc/pgx/commit/a36ab5c8e14b78c4b63a4c43a560de7733415504",
+        "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
+        "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca",
+        "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00447,
+      "epss_percentile": 0.40202,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-26T02:37:33.280101+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-137463",
       "aliases": [],
       "title": "",
@@ -140160,57 +140868,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 16.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-160082",
-      "aliases": [],
-      "title": "jackc pgx 5.0.0 before 5.14.0 Improper Certificate Host Validation via sslmode=verify-ca",
-      "description": "jackc pgx 5.0.0 before 5.14.0 contains an improper certificate host validation vulnerability in configTLS() in pgconn/config.go when sslmode=verify-ca is used without a root certificate. Network attackers holding any publicly trusted certificate can impersonate the PostgreSQL server to capture client passwords and read or alter query traffic.",
-      "published": "2026-12-26T02:04:50.153Z",
-      "updated": "2026-12-26T02:18:53.427",
-      "cvss": 9.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "jackc pgx"
-      ],
-      "references": [
-        "https://github.com/jackc/pgx/security/advisories/GHSA-w722-7wvf-5whx",
-        "https://github.com/jackc/pgx/commit/a36ab5c8e14b78c4b63a4c43a560de7733415504",
-        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L1001-L1035",
-        "https://github.com/jackc/pgx/blob/v5.13.0/pgconn/config.go#L954-L982",
-        "https://www.vulncheck.com/advisories/jackc-pgx-5.0.0-before-5.14.0-improper-certificate-host-validation-via-sslmode-verify-ca"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-26T02:37:33.280101+00:00",
-      "matched": [
-        "postgresql"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 37.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.2,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -152542,7 +153199,7 @@
       "title": "",
       "description": "MCP TypeScript SDK 1.10.0 before 1.30.1 and 2.0.0 before 2.1.0 contains a resource allocation without limits vulnerability in the Streamable HTTP server transport's handlePostRequest(). Unauthenticated remote attackers can send oversized POST bodies or very long JSON-RPC batch arrays to exhaust server memory and deny service to other clients.",
       "published": "2026-12-28T16:20:01.920",
-      "updated": "2026-12-28T16:20:01.920",
+      "updated": "2026-12-28T18:19:49.997",
       "cvss": 8.7,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -153118,7 +153775,7 @@
       "title": "",
       "description": "sshd in OpenSSH before 10.7 allows a bypass of intended PubkeyAcceptedAlgorithms restrictions via a crafted client banner.",
       "published": "2026-12-28T17:56:25.921Z",
-      "updated": "2026-12-28T17:56:25.921Z",
+      "updated": "2026-12-28T18:19:55.053",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -153139,7 +153796,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -169180,57 +169838,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-159457",
-      "aliases": [],
-      "title": "SQLite 3.40.0 before 3.55.0 Heap Buffer Underwrite via kvvfsReadDb()",
-      "description": "SQLite 3.40.0 before 3.55.0 built with the kvvfs key-value VFS contains a heap buffer underwrite in kvvfsReadDb() in src/os_kv.c. Attackers who can write malformed kvvfs page records, such as odd-length hex records, can trigger zero-filling before the page buffer to corrupt heap memory and crash the process.",
-      "published": "2026-12-24T14:10:54.479Z",
-      "updated": "2026-12-24T14:19:44.080",
-      "cvss": 6.9,
-      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SQLite SQLite"
-      ],
-      "references": [
-        "https://sqlite.org/bugs/forumpost/64eb79759f",
-        "https://sqlite.org/src/info/79c21d651dfa",
-        "https://github.com/sqlite/sqlite/commit/033e67e14cbfcbd811394c78751bb6d92295ae75",
-        "https://sqlite.org/releaselog/3_55_0.html",
-        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L617-L669",
-        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-heap-buffer-underwrite-via-kvvfsreaddb"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-24T14:37:48.439780+00:00",
-      "matched": [
-        "sqlite"
-      ],
-      "match_type": "exact",
-      "tier": 2,
-      "score": 33.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 20,
-        "cvss": 13.8
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-135726",
       "aliases": [],
       "title": "",
@@ -176523,37 +177130,35 @@
     {
       "id": "CVE-2026-161174",
       "aliases": [],
-      "title": "InvenTree: ORM Data Recovery via Generic Metadata Lookup",
+      "title": "",
       "description": "InvenTree is an Open Source Inventory Management System. Prior to 1.5.3, the generic metadata endpoint allows a caller to select both the target model and lookup_field, then passes the lookup field to Django REST Framework object lookup before object-level authorization, allowing a low-privileged authenticated user to use distinguishable lookup outcomes as an oracle over sensitive model fields. This can expose raw API token values for other users, and active recovered tokens can be replayed with the token owner's privileges; the same mechanism can also expose password hashes. This issue is fixed in versions 1.5.3 and 1.6.0.",
-      "published": "2026-12-28T17:27:09.110Z",
-      "updated": "2026-12-28T17:57:31.041Z",
+      "published": "2026-12-28T18:19:53.103",
+      "updated": "2026-12-28T18:19:53.253",
       "cvss": 8.6,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:L/SA:L",
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:L/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "inventree InvenTree"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://github.com/inventree/InvenTree/security/advisories/GHSA-hv74-9q5w-p8v3",
-        "https://github.com/inventree/InvenTree/pull/12771",
-        "https://github.com/inventree/InvenTree/pull/12775",
         "https://github.com/inventree/InvenTree/commit/1c4cfd8a479e1714a672f17bf19334b8eca57628",
         "https://github.com/inventree/InvenTree/commit/694d890ce5ece4bdf0da9d95915b7aef37194572",
+        "https://github.com/inventree/InvenTree/pull/12771",
+        "https://github.com/inventree/InvenTree/pull/12775",
         "https://github.com/inventree/InvenTree/releases/tag/1.5.3",
-        "https://github.com/inventree/InvenTree/releases/tag/1.6.0"
+        "https://github.com/inventree/InvenTree/releases/tag/1.6.0",
+        "https://github.com/inventree/InvenTree/security/advisories/GHSA-hv74-9q5w-p8v3"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "none",
+      "ssvc_exploitation": "",
       "epss": null,
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -183641,6 +184246,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-159457",
+      "aliases": [],
+      "title": "",
+      "description": "SQLite 3.40.0 before 3.55.0 built with the kvvfs key-value VFS contains a heap buffer underwrite in kvvfsReadDb() in src/os_kv.c. Attackers who can write malformed kvvfs page records, such as odd-length hex records, can trigger zero-filling before the page buffer to corrupt heap memory and crash the process.",
+      "published": "2026-12-24T14:19:43.923",
+      "updated": "2026-12-28T18:19:46.403",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/sqlite/sqlite/blob/version-3.54.1/src/os_kv.c#L617-L669",
+        "https://github.com/sqlite/sqlite/commit/033e67e14cbfcbd811394c78751bb6d92295ae75",
+        "https://sqlite.org/bugs/forumpost/64eb79759f",
+        "https://sqlite.org/releaselog/3_55_0.html",
+        "https://sqlite.org/src/info/79c21d651dfa",
+        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-heap-buffer-underwrite-via-kvvfsreaddb",
+        "https://sqlite.org/bugs/forumpost/64eb79759f"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00188,
+      "epss_percentile": 0.08245,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-24T14:37:48.439780+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 27.8,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 13.8,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-159450",
       "aliases": [],
       "title": "",
@@ -185259,7 +185914,7 @@
       "title": "",
       "description": "SQLite 3.40.0 before 3.55.0 contains a NULL pointer dereference in recoverPageIsUsed() that allows attackers to cause crashes by supplying crafted database files. Attackers can embed page_is_used() calls in sqlite_schema SQL, such as CREATE TABLE AS SELECT or DEFAULT clauses, to crash the shell or applications running recovery.",
       "published": "2026-12-24T14:19:43.327",
-      "updated": "2026-12-24T16:19:04.583",
+      "updated": "2026-12-28T18:19:46.243",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -185273,15 +185928,16 @@
         "https://sqlite.org/bugs/forumpost/425a28ca23",
         "https://sqlite.org/bugs/forumpost/e89bac97a3",
         "https://sqlite.org/releaselog/3_55_0.html",
-        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-null-pointer-dereference-via-page-is-used-in-recover-extension"
+        "https://www.vulncheck.com/advisories/sqlite-3.40.0-before-3.55.0-null-pointer-dereference-via-page-is-used-in-recover-extension",
+        "https://sqlite.org/bugs/forumpost/e89bac97a3"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00287,
+      "epss_percentile": 0.22054,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -185298,7 +185954,8 @@
       "level": "low",
       "score_breakdown": {
         "popularity": 14.0,
-        "cvss": 13.6
+        "cvss": 13.6,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -192409,7 +193066,7 @@
       "title": "",
       "description": "Another Redis Desktop Manager through 1.7.6 contains a prototype pollution vulnerability in the keysToTree() function in src/util.js that splits Redis key names into tree segments without filtering __proto__. Attackers who can create keys such as __proto__:polluted:x on a browsed Redis server can pollute Object.prototype in the renderer, breaking key list iteration and altering object lookups.",
       "published": "2026-12-28T16:19:51.280",
-      "updated": "2026-12-28T16:19:51.280",
+      "updated": "2026-12-28T18:19:47.713",
       "cvss": 5.1,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
