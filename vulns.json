@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:07:33.809566+00:00",
+  "generated_at": "2026-12-28T20:37:27.486490+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -1007,7 +1007,7 @@
       "score": 90.0,
       "level": "critical",
       "score_breakdown": {},
-      "ai_analysis": "【状況】\nnpm の悪性パッケージ @id-verne/bb-browser が、GitHub Advisory（GHSA-7p5w-wx8g-cgwv）にマルウェアとして登録されています。週間ダウンロード数は約11,883です。入っていた端末や、このパッケージを動かした端末は、完全に侵害された可能性があります。CISA KEV の掲載はなく、EPSS や悪用状況も未確認です。参照先の取得はレート制限で失敗し、検索でも補足情報は得られませんでした。以下は通知データの内容だけに基づきます。\n\n【原因の部品】\nnpm の @id-verne/bb-browser 自体が悪性です。正規ライブラリの脆弱性ではないので、組み込み製品や修正版はありません。悪意の具体的な挙動、侵害されたバージョン、正規パッケージの乗っ取りかどうかは未確認です。\n\n【影響範囲】\n- 対象は @id-verne/bb-browser をインストールまたは実行した端末や CI です。\n- 該当バージョンの範囲は未確認なので、バージョンを問わず該当とみなしてください。\n\n【対応策】\n1. 最優先でやること\n- lockfile（package-lock.json、yarn.lock、pnpm-lock.yaml）と package.json を、リポジトリ全体と git 履歴も含めて grep してください。\n- CI のビルドログ、キャッシュ、開発者端末の node_modules、グローバルインストールも確認してください。\n- 該当があれば、その端末をネットワークから隔離してください。\n- 秘密情報は別の安全な端末から、すべて再発行してください。対象は SSH 鍵、npm や GitHub のトークン、クラウドの鍵、.env の値、ブラウザに保存したパスワードなどです。\n- パッケージを削除しても安全にはなりません。端末は再構築（再イメージ）してください。\n- 該当期間のアクセスログや不審な通信も確認してください。\n2. すぐ更新できない場合の回避策\n- 安全な修正版はありません。使用を止めて削除してください。\n- 当面は社内レジストリやプロキシで、このパッケージの取得をブロックしてください。\n- CI では、該当パッケージを含むジョブを止めてください。\n\n【各告知の関係】\n- GitHub Advisory（GHSA-7p5w-wx8g-cgwv）だけが確認できた告知です。マルウェア告知であり、元部品の修正や組み込み製品の更新はありません。\n- 関連する告知や国内の注意喚起は、通知データにありません。\n\n【出典】\nhttps://github.com/advisories/GHSA-7p5w-wx8g-cgwv"
+      "ai_analysis": ""
     },
     {
       "id": "CVE-2026-105519",
@@ -19898,6 +19898,59 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-152654",
+      "aliases": [],
+      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+      "published": "2026-12-17T20:18:28.637",
+      "updated": "2026-12-28T20:19:13.477",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "sonicwall:sma8200v",
+        "sonicwall:sma7210_firmware",
+        "sonicwall:sma6210_firmware"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "SonicWall SMA1000 Appliances"
+      ],
+      "references": [
+        "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-28",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01991,
+      "epss_percentile": 0.81857,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 54.9,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.3
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-136858",
       "aliases": [],
       "title": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
@@ -20287,7 +20340,7 @@
       "title": "Six Apart Movable Type Code Injection Vulnerability",
       "description": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
       "published": "2026-12-23T06:18:08.570",
-      "updated": "2026-12-28T20:05:01.920",
+      "updated": "2026-12-28T20:19:10.710",
       "cvss": 9.3,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "critical",
@@ -20302,6 +20355,7 @@
         "https://jvn.jp/en/jp/JVN87281170/",
         "https://movabletype.org/news/2026/12/mt-933-released.html",
         "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139968",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
       ],
       "exploit_ref": false,
@@ -35677,7 +35731,7 @@
       "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
       "description": "Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected.",
       "published": "2026-12-18T17:18:19.860",
-      "updated": "2026-12-28T20:04:46.303",
+      "updated": "2026-12-28T20:19:15.280",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -35691,6 +35745,7 @@
       "references": [
         "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
         "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-155261",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
       ],
       "exploit_ref": false,
@@ -42904,6 +42959,52 @@
         "cvss": 13.0,
         "unauth_network": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161248",
+      "aliases": [],
+      "title": "",
+      "description": "In OpenSSH before 10.7, scp and sftp, when -p is used, can produce world-writable files (mode 0666) if a server response lacks permission data.",
+      "published": "2026-12-28T20:28:33.394Z",
+      "updated": "2026-12-28T20:28:33.394Z",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 48.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 13.0,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -92924,52 +93025,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161234",
-      "aliases": [],
-      "title": "",
-      "description": "xauth in ssh in OpenSSH before 10.7 can sometimes exhibit fail-open behavior because ForwardX11Timeout=0 is mishandled.",
-      "published": "2026-12-28T19:33:44.531Z",
-      "updated": "2026-12-28T19:33:44.531Z",
-      "cvss": 4.2,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T20:07:33.809566+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 43.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 8.4,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-119394",
       "aliases": [],
       "title": "",
@@ -102281,7 +102336,7 @@
       "title": "",
       "description": "scp in OpenSSH before 10.7 on the Cygwin platform mishandles a backslash character in a received filename.",
       "published": "2026-12-28T20:00:03.501Z",
-      "updated": "2026-12-28T20:00:03.501Z",
+      "updated": "2026-12-28T20:19:48.170",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -102302,7 +102357,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -102327,7 +102383,54 @@
       "title": "",
       "description": "OpenSSH before 10.7 can insert unexpected characters, for example newlines, into certain string data such as log entries.",
       "published": "2026-12-28T19:43:34.876Z",
-      "updated": "2026-12-28T19:43:34.876Z",
+      "updated": "2026-12-28T20:19:47.263",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "none",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161244",
+      "aliases": [],
+      "title": "",
+      "description": "In sftp in OpenSSH before 10.7, process_get is passed the server-expanded pathname instead of the client filename.",
+      "published": "2026-12-28T20:10:48.535Z",
+      "updated": "2026-12-28T20:19:48.827",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -102348,11 +102451,12 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
-      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
       "matched": [
         "openssh"
       ],
@@ -104096,6 +104200,52 @@
         "popularity": 30,
         "cvss": 12.0,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161242",
+      "aliases": [],
+      "title": "",
+      "description": "makeargv in sftp in OpenSSH before 10.7, when tab completion is used, has a stack-based buffer overflow.",
+      "published": "2026-12-28T20:03:39.274Z",
+      "updated": "2026-12-28T20:19:48.397",
+      "cvss": 6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 12
       },
       "ai_analysis": ""
     },
@@ -106174,144 +106324,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161231",
-      "aliases": [],
-      "title": "",
-      "description": "AddKeysToAgent in ssh in OpenSSH before 10.7 can overwrite key data for a constrained key that is already in an agent.",
-      "published": "2026-12-28T19:27:03.105Z",
-      "updated": "2026-12-28T19:27:03.105Z",
-      "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 41.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 6.2,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161230",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7 allows forwarding permissions to persist after a failed dynamic remote forward (with -R).",
-      "published": "2026-12-28T19:23:30.377Z",
-      "updated": "2026-12-28T19:23:30.377Z",
-      "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 41.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 6.2,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161218",
-      "aliases": [],
-      "title": "",
-      "description": "sh in OpenSSH before 10.7 proceeds unsafely in certain StrictHostKeyChecking=no scenarios such as -O proxy.",
-      "published": "2026-12-28T19:13:10.744Z",
-      "updated": "2026-12-28T19:13:10.744Z",
-      "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 41.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 6.2,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-161215",
       "aliases": [],
       "title": "",
@@ -106364,7 +106376,7 @@
       "title": "",
       "description": "scp in OpenSSH before 10.7 mishandles recursive filename filtering at the top level.",
       "published": "2026-12-28T19:56:26.581Z",
-      "updated": "2026-12-28T19:56:26.581Z",
+      "updated": "2026-12-28T20:19:47.940",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -106385,7 +106397,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -106410,7 +106423,7 @@
       "title": "",
       "description": "scp in OpenSSH before 10.7, when -O is used, sometimes does not keep protocol control records intact in the case of a newline or long error message.",
       "published": "2026-12-28T19:53:10.652Z",
-      "updated": "2026-12-28T19:53:10.652Z",
+      "updated": "2026-12-28T20:19:47.620",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -106426,12 +106439,13 @@
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "",
+      "ssvc_exploitation": "none",
       "epss": null,
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -106456,7 +106470,54 @@
       "title": "",
       "description": "scp in OpenSSH before 10.7 mishandles ~user expansion and related escaping.",
       "published": "2026-12-28T19:48:35.371Z",
-      "updated": "2026-12-28T19:48:35.371Z",
+      "updated": "2026-12-28T20:19:47.430",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "none",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161245",
+      "aliases": [],
+      "title": "",
+      "description": "In OpenSSH before 10.7, scp and sftp allow the server to specify whether a directory-only path shall be treated as a directory.",
+      "published": "2026-12-28T20:14:22.411Z",
+      "updated": "2026-12-28T20:14:22.411Z",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -106481,7 +106542,54 @@
       ],
       "category": "vuln",
       "resolved_at": "",
-      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161243",
+      "aliases": [],
+      "title": "",
+      "description": "sftp in OpenSSH before 10.7 omits escaping of certain characters such as { and } in the globbing and tab-completion implementations.",
+      "published": "2026-12-28T20:07:46.478Z",
+      "updated": "2026-12-28T20:19:48.593",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
       "matched": [
         "openssh"
       ],
@@ -128511,6 +128619,130 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-zoom-xz2dbg05ksc4",
+      "aliases": [],
+      "title": "Zoom: Service Degradation Affecting Zoom Android clients downloaded through Intune.",
+      "description": "Zoom の公式ステータスページに掲載された障害",
+      "published": "2026-12-28T12:15:39.001-08:00",
+      "updated": "2026-12-28T12:15:39.001-08:00",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://stspg.io/b8fpb3z71xrv"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:zoom"
+      ],
+      "category": "outage",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "zoom"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-r6h2-8jqq-6w24",
+      "aliases": [],
+      "title": "Malware in @whatsva/baileys-interactive-message",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,258",
+      "published": "2026-12-28T20:32:14Z",
+      "updated": "2026-12-28T20:32:23Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@whatsva/baileys-interactive-message"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-r6h2-8jqq-6w24"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "npm:@whatsva/baileys-interactive-message"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-9hj5-4c6h-ghcj",
+      "aliases": [],
+      "title": "Malware in log-input",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 1,460",
+      "published": "2026-12-28T20:19:43Z",
+      "updated": "2026-12-28T20:19:45Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:log-input"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-9hj5-4c6h-ghcj"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "npm:log-input"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -137108,6 +137340,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161247",
+      "aliases": [],
+      "title": "",
+      "description": "In OpenSSH before 10.7, a recursive upload (with scp or sftp) can experience a race condition in which \"stat\" file metadata is mishandled. This occurs because LSETSTAT is not used.",
+      "published": "2026-12-28T20:24:49.049Z",
+      "updated": "2026-12-28T20:24:49.049Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 38.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-0343",
       "aliases": [],
       "title": "",
@@ -140925,6 +141202,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160694",
+      "aliases": [],
+      "title": "",
+      "description": "ITfoxtec.Identity.Saml2 before 4.23.1 verifies the signature of an HTTP-Redirect binding message over a query string rebuilt by its own regex-based parser, but reads the SAML message itself from the web framework's parsed query collection. A remote attacker who holds any HTTP-Redirect SAMLResponse signed by a trusted identity provider, for example a signed LogoutResponse, can place a forged, unsigned SAMLResponse in front of it with a percent-encoded parameter name or a second '?' in the query string. The signature check passes on the genuine message and the forged one is processed, which allows authentication as any user at a service provider whose assertion consumer service accepts GET requests, as in the project's sample application. The ASP.NET Core (MvcCore) and .NET Framework (Mvc) packages are affected.",
+      "published": "2026-12-28T05:19:40.343",
+      "updated": "2026-12-28T20:19:41.773",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/ITfoxtec/ITfoxtec.Identity.Saml2",
+        "https://github.com/ITfoxtec/ITfoxtec.Identity.Saml2/releases/tag/4.23.1",
+        "https://www.nuget.org/packages/ITfoxtec.Identity.Saml2/4.23.1"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00543,
+      "epss_percentile": 0.46905,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T04:37:27.755167+00:00",
+      "matched": [
+        "dotnet"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.3,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-137463",
       "aliases": [],
       "title": "",
@@ -141243,52 +141567,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 16.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-160694",
-      "aliases": [],
-      "title": "",
-      "description": "ITfoxtec.Identity.Saml2 before 4.23.1 verifies the signature of an HTTP-Redirect binding message over a query string rebuilt by its own regex-based parser, but reads the SAML message itself from the web framework's parsed query collection. A remote attacker who holds any HTTP-Redirect SAMLResponse signed by a trusted identity provider, for example a signed LogoutResponse, can place a forged, unsigned SAMLResponse in front of it with a percent-encoded parameter name or a second '?' in the query string. The signature check passes on the genuine message and the forged one is processed, which allows authentication as any user at a service provider whose assertion consumer service accepts GET requests, as in the project's sample application. The ASP.NET Core (MvcCore) and .NET Framework (Mvc) packages are affected.",
-      "published": "2026-12-28T05:19:40.343",
-      "updated": "2026-12-28T05:19:40.343",
-      "cvss": 9.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-      "severity": "critical",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/ITfoxtec/ITfoxtec.Identity.Saml2",
-        "https://github.com/ITfoxtec/ITfoxtec.Identity.Saml2/releases/tag/4.23.1",
-        "https://www.nuget.org/packages/ITfoxtec.Identity.Saml2/4.23.1"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T04:37:27.755167+00:00",
-      "matched": [
-        "dotnet"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 37.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 18.2,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -154150,7 +154428,7 @@
       "title": "",
       "description": "sshd in OpenSSH before 10.7 allows use of unexpected hostname case to evade a CNAME pattern that should have denied a hostname.",
       "published": "2026-12-28T19:38:24.202Z",
-      "updated": "2026-12-28T19:38:24.202Z",
+      "updated": "2026-12-28T20:19:47.093",
       "cvss": 3.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -154166,12 +154444,13 @@
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
-      "ssvc_exploitation": "",
+      "ssvc_exploitation": "none",
       "epss": null,
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -157742,51 +158021,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-152654",
-      "aliases": [],
-      "title": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "description": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
-      "published": "2026-12-28",
-      "updated": "2026-12-28",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "SonicWall SMA1000 Appliances"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-28",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.01991,
-      "epss_percentile": 0.81857,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.3,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.3
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-124275",
       "aliases": [],
       "title": "",
@@ -159016,51 +159250,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 14.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161229",
-      "aliases": [],
-      "title": "",
-      "description": "ssh in OpenSSH before 10.7, in certain ambiguous configurations, can encounter a ControlPath multiplexing collision because of challenges in parsing the ProxyJump data format.",
-      "published": "2026-12-28T19:19:48.106Z",
-      "updated": "2026-12-28T19:19:48.106Z",
-      "cvss": 2.6,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 35.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 5.2
       },
       "ai_analysis": ""
     },
@@ -166874,6 +167063,50 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161234",
+      "aliases": [],
+      "title": "",
+      "description": "xauth in ssh in OpenSSH before 10.7 can sometimes exhibit fail-open behavior because ForwardX11Timeout=0 is mishandled.",
+      "published": "2026-12-28T20:19:46.923",
+      "updated": "2026-12-28T20:19:46.923",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 34.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 8.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-145931",
       "aliases": [],
       "title": "",
@@ -167015,6 +167248,51 @@
         "cvss": 8.4,
         "unauth_network": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161246",
+      "aliases": [],
+      "title": "",
+      "description": "In OpenSSH before 10.7, scp and sftp can use weak directory permissions for a recursive download, upload, or crossload.",
+      "published": "2026-12-28T20:19:19.641Z",
+      "updated": "2026-12-28T20:19:19.641Z",
+      "cvss": 2.2,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:37:27.486490+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 34.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 4.4
       },
       "ai_analysis": ""
     },
@@ -174071,6 +174349,138 @@
         "cvss": 6.2,
         "unauth_network": 5,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161231",
+      "aliases": [],
+      "title": "",
+      "description": "AddKeysToAgent in ssh in OpenSSH before 10.7 can overwrite key data for a constrained key that is already in an agent.",
+      "published": "2026-12-28T20:19:46.763",
+      "updated": "2026-12-28T20:19:46.763",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 32.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161230",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 allows forwarding permissions to persist after a failed dynamic remote forward (with -R).",
+      "published": "2026-12-28T20:19:46.600",
+      "updated": "2026-12-28T20:19:46.600",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 32.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161218",
+      "aliases": [],
+      "title": "",
+      "description": "sh in OpenSSH before 10.7 proceeds unsafely in certain StrictHostKeyChecking=no scenarios such as -O proxy.",
+      "published": "2026-12-28T20:19:46.270",
+      "updated": "2026-12-28T20:19:46.270",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 32.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -184897,6 +185307,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160329",
+      "aliases": [],
+      "title": "",
+      "description": "Django-CRM through 3.1.1 contains a server-side template injection vulnerability in signature_preview() that renders user-written signature text as a Django template with request context. Authenticated managers can save signatures with template tags traversing request.user relations to read group members' password hashes and plaintext SMTP/IMAP passwords, including superusers.",
+      "published": "2026-12-26T18:19:00.053",
+      "updated": "2026-12-28T20:19:29.430",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/DjangoCRM/django-crm",
+        "https://github.com/DjangoCRM/django-crm/blob/v3.1.1/massmail/views/signature_previews.py#L13-L50",
+        "https://github.com/DjangoCRM/django-crm/commit/b25149c9c1792810556fe21cb0f68c72e81261e1",
+        "https://github.com/DjangoCRM/django-crm/pull/595",
+        "https://www.vulncheck.com/advisories/django-crm-through-3.1.1-server-side-template-injection-via-signature-preview"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00539,
+      "epss_percentile": 0.46693,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-26T18:37:28.146522+00:00",
+      "matched": [
+        "django"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.3,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 14.2,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156562",
       "aliases": [],
       "title": "",
@@ -185121,53 +185579,6 @@
       "first_seen": "2026-12-24T01:56:28.872066+00:00",
       "matched": [
         "langchain"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 28.2,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 14.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-160329",
-      "aliases": [],
-      "title": "",
-      "description": "Django-CRM through 3.1.1 contains a server-side template injection vulnerability in signature_preview() that renders user-written signature text as a Django template with request context. Authenticated managers can save signatures with template tags traversing request.user relations to read group members' password hashes and plaintext SMTP/IMAP passwords, including superusers.",
-      "published": "2026-12-26T18:19:00.053",
-      "updated": "2026-12-27T02:18:49.687",
-      "cvss": 7.1,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/DjangoCRM/django-crm",
-        "https://github.com/DjangoCRM/django-crm/blob/v3.1.1/massmail/views/signature_previews.py#L13-L50",
-        "https://github.com/DjangoCRM/django-crm/commit/b25149c9c1792810556fe21cb0f68c72e81261e1",
-        "https://github.com/DjangoCRM/django-crm/pull/595",
-        "https://www.vulncheck.com/advisories/django-crm-through-3.1.1-server-side-template-injection-via-signature-preview"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-26T18:37:28.146522+00:00",
-      "matched": [
-        "django"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -190108,6 +190519,49 @@
         "popularity": 20,
         "cvss": 6.2,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161229",
+      "aliases": [],
+      "title": "",
+      "description": "ssh in OpenSSH before 10.7, in certain ambiguous configurations, can encounter a ControlPath multiplexing collision because of challenges in parsing the ProxyJump data format.",
+      "published": "2026-12-28T20:19:46.437",
+      "updated": "2026-12-28T20:19:46.437",
+      "cvss": 2.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 26.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 5.2
       },
       "ai_analysis": ""
     },
