@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T14:37:34.224058+00:00",
+  "generated_at": "2026-12-28T15:07:34.712660+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -19629,7 +19629,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.03037,
-      "epss_percentile": 0.88282,
+      "epss_percentile": 0.88288,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -47353,7 +47353,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00869,
-      "epss_percentile": 0.60606,
+      "epss_percentile": 0.6063,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -47411,7 +47411,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00989,
-      "epss_percentile": 0.64323,
+      "epss_percentile": 0.64343,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -85631,7 +85631,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00243,
-      "epss_percentile": 0.15939,
+      "epss_percentile": 0.15937,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -85688,7 +85688,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00238,
-      "epss_percentile": 0.1519,
+      "epss_percentile": 0.15186,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -93443,7 +93443,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.004,
-      "epss_percentile": 0.35858,
+      "epss_percentile": 0.35868,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -93500,7 +93500,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00593,
-      "epss_percentile": 0.497,
+      "epss_percentile": 0.4972,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -128133,7 +128133,7 @@
       "ransomware": false,
       "ssvc_exploitation": "",
       "epss": 0.00735,
-      "epss_percentile": 0.56145,
+      "epss_percentile": 0.56161,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -180165,6 +180165,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160573",
+      "aliases": [],
+      "title": "",
+      "description": "Solon before 3.10.4 contains a deserialization of untrusted data vulnerability in the javabin serializer used by solon-cache-jedis and solon-sessionstate-jedis, which calls ObjectInputStreamEx.readObject() without an ObjectInputFilter or class allowlist. Attackers able to write cache or session values in the backing Redis instance can store serialized Java objects that achieve code execution when deserialized via a classpath gadget chain.",
+      "published": "2026-12-27T14:19:48.837",
+      "updated": "2026-12-28T14:19:38.950",
+      "cvss": 7.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/JavabinSerializer.java#L85-L95",
+        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/ObjectInputStreamEx.java#L46-L50",
+        "https://github.com/opensolon/solon/commit/ad76886436d36206f200e972daa6b6137a80c4e9",
+        "https://github.com/opensolon/solon/issues/421",
+        "https://github.com/opensolon/solon/releases/tag/v3.10.4",
+        "https://github.com/opensolon/solon/security/advisories/GHSA-9mrw-g5r5-3m32",
+        "https://www.vulncheck.com/advisories/solon-before-3.10.4-unsafe-deserialization-via-redis-backed-javabin-cache-and-sessions",
+        "https://github.com/opensolon/solon/issues/421"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00737,
+      "epss_percentile": 0.56245,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-27T14:07:32.942677+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.5,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 15.4,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-131266",
       "aliases": [],
       "title": "",
@@ -180244,56 +180295,6 @@
       "first_seen": "2026-12-22T12:37:31.452873+00:00",
       "matched": [
         "kubernetes"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 29.4,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0,
-        "cvss": 15.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-160573",
-      "aliases": [],
-      "title": "",
-      "description": "Solon before 3.10.4 contains a deserialization of untrusted data vulnerability in the javabin serializer used by solon-cache-jedis and solon-sessionstate-jedis, which calls ObjectInputStreamEx.readObject() without an ObjectInputFilter or class allowlist. Attackers able to write cache or session values in the backing Redis instance can store serialized Java objects that achieve code execution when deserialized via a classpath gadget chain.",
-      "published": "2026-12-27T14:19:48.837",
-      "updated": "2026-12-28T14:19:38.950",
-      "cvss": 7.7,
-      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/JavabinSerializer.java#L85-L95",
-        "https://github.com/opensolon/solon/blob/v3.10.2/solon-projects/solon-data/solon-cache/src/main/java/org/noear/solon/data/cache/impl/ObjectInputStreamEx.java#L46-L50",
-        "https://github.com/opensolon/solon/commit/ad76886436d36206f200e972daa6b6137a80c4e9",
-        "https://github.com/opensolon/solon/issues/421",
-        "https://github.com/opensolon/solon/releases/tag/v3.10.4",
-        "https://github.com/opensolon/solon/security/advisories/GHSA-9mrw-g5r5-3m32",
-        "https://www.vulncheck.com/advisories/solon-before-3.10.4-unsafe-deserialization-via-redis-backed-javabin-cache-and-sessions",
-        "https://github.com/opensolon/solon/issues/421"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-27T14:07:32.942677+00:00",
-      "matched": [
-        "redis"
       ],
       "match_type": "keyword",
       "tier": 2,
