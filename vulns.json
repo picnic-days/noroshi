@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T19:37:33.200592+00:00",
+  "generated_at": "2026-12-28T20:07:33.809566+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -966,6 +966,48 @@
       "level": "critical",
       "score_breakdown": {},
       "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-7p5w-wx8g-cgwv",
+      "aliases": [],
+      "title": "Malware in @id-verne/bb-browser",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 11,883",
+      "published": "2026-12-28T19:47:19Z",
+      "updated": "2026-12-28T19:47:20Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@id-verne/bb-browser"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-7p5w-wx8g-cgwv"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "npm:@id-verne/bb-browser"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 90.0,
+      "level": "critical",
+      "score_breakdown": {},
+      "ai_analysis": "【状況】\nnpm の悪性パッケージ @id-verne/bb-browser が、GitHub Advisory（GHSA-7p5w-wx8g-cgwv）にマルウェアとして登録されています。週間ダウンロード数は約11,883です。入っていた端末や、このパッケージを動かした端末は、完全に侵害された可能性があります。CISA KEV の掲載はなく、EPSS や悪用状況も未確認です。参照先の取得はレート制限で失敗し、検索でも補足情報は得られませんでした。以下は通知データの内容だけに基づきます。\n\n【原因の部品】\nnpm の @id-verne/bb-browser 自体が悪性です。正規ライブラリの脆弱性ではないので、組み込み製品や修正版はありません。悪意の具体的な挙動、侵害されたバージョン、正規パッケージの乗っ取りかどうかは未確認です。\n\n【影響範囲】\n- 対象は @id-verne/bb-browser をインストールまたは実行した端末や CI です。\n- 該当バージョンの範囲は未確認なので、バージョンを問わず該当とみなしてください。\n\n【対応策】\n1. 最優先でやること\n- lockfile（package-lock.json、yarn.lock、pnpm-lock.yaml）と package.json を、リポジトリ全体と git 履歴も含めて grep してください。\n- CI のビルドログ、キャッシュ、開発者端末の node_modules、グローバルインストールも確認してください。\n- 該当があれば、その端末をネットワークから隔離してください。\n- 秘密情報は別の安全な端末から、すべて再発行してください。対象は SSH 鍵、npm や GitHub のトークン、クラウドの鍵、.env の値、ブラウザに保存したパスワードなどです。\n- パッケージを削除しても安全にはなりません。端末は再構築（再イメージ）してください。\n- 該当期間のアクセスログや不審な通信も確認してください。\n2. すぐ更新できない場合の回避策\n- 安全な修正版はありません。使用を止めて削除してください。\n- 当面は社内レジストリやプロキシで、このパッケージの取得をブロックしてください。\n- CI では、該当パッケージを含むジョブを止めてください。\n\n【各告知の関係】\n- GitHub Advisory（GHSA-7p5w-wx8g-cgwv）だけが確認できた告知です。マルウェア告知であり、元部品の修正や組み込み製品の更新はありません。\n- 関連する告知や国内の注意喚起は、通知データにありません。\n\n【出典】\nhttps://github.com/advisories/GHSA-7p5w-wx8g-cgwv"
     },
     {
       "id": "CVE-2026-105519",
@@ -20240,6 +20282,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-139968",
+      "aliases": [],
+      "title": "Six Apart Movable Type Code Injection Vulnerability",
+      "description": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "published": "2026-12-23T06:18:08.570",
+      "updated": "2026-12-28T20:05:01.920",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "critical",
+      "cpes": [
+        "sixapart:movable_type"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Six Apart Movable Type"
+      ],
+      "references": [
+        "https://jvn.jp/en/jp/JVN87281170/",
+        "https://movabletype.org/news/2026/12/mt-933-released.html",
+        "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-28",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.02231,
+      "epss_percentile": 0.83826,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 53.9,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.3
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-151754",
       "aliases": [],
       "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
@@ -35574,6 +35668,57 @@
         "popularity": 14.0,
         "kev": 20,
         "epss": 14.9
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-155261",
+      "aliases": [],
+      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "description": "Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected.",
+      "published": "2026-12-18T17:18:19.860",
+      "updated": "2026-12-28T20:04:46.303",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "medium",
+      "cpes": [
+        "rocketsoftware:rocket_terminal_emulator"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Rocket Software Rocket Terminal Emulator"
+      ],
+      "references": [
+        "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+        "https://www.cve.org/CVERecord?id=CVE-2026-155261",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-28",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00584,
+      "epss_percentile": 0.49252,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 48.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 13.8,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -92779,6 +92924,52 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161234",
+      "aliases": [],
+      "title": "",
+      "description": "xauth in ssh in OpenSSH before 10.7 can sometimes exhibit fail-open behavior because ForwardX11Timeout=0 is mishandled.",
+      "published": "2026-12-28T19:33:44.531Z",
+      "updated": "2026-12-28T19:33:44.531Z",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 43.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 8.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119394",
       "aliases": [],
       "title": "",
@@ -102038,100 +102229,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161210",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7 offers a username-validity oracle via the PerSourcePenalties implementation.",
-      "published": "2026-12-28T18:44:43.337Z",
-      "updated": "2026-12-28T19:18:45.363",
-      "cvss": 3.7,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 42.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 7.4,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161209",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7, when PAM is not used and the password database is bcrypt-only, offers a username timing oracle because xcrypt fake-salt generation does not consider bcrypt hashes.",
-      "published": "2026-12-28T18:41:23.645Z",
-      "updated": "2026-12-28T19:18:45.193",
-      "cvss": 3.7,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 42.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 7.4,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-161217",
       "aliases": [],
       "title": "",
@@ -102164,6 +102261,98 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161241",
+      "aliases": [],
+      "title": "",
+      "description": "scp in OpenSSH before 10.7 on the Cygwin platform mishandles a backslash character in a received filename.",
+      "published": "2026-12-28T20:00:03.501Z",
+      "updated": "2026-12-28T20:00:03.501Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 42.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161236",
+      "aliases": [],
+      "title": "",
+      "description": "OpenSSH before 10.7 can insert unexpected characters, for example newlines, into certain string data such as log entries.",
+      "published": "2026-12-28T19:43:34.876Z",
+      "updated": "2026-12-28T19:43:34.876Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
       "matched": [
         "openssh"
       ],
@@ -105985,53 +106174,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161214",
-      "aliases": [],
-      "title": "",
-      "description": "ssh in OpenSSH before 10.7 does not properly honor certain revocation and CheckHostIP directives in ssh_config.",
-      "published": "2026-12-28T18:58:40.716Z",
-      "updated": "2026-12-28T19:18:45.887",
-      "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:07:49.784839+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 41.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 6.2,
-        "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-161231",
       "aliases": [],
       "title": "",
@@ -106202,6 +106344,144 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-28T19:37:33.200592+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161240",
+      "aliases": [],
+      "title": "",
+      "description": "scp in OpenSSH before 10.7 mishandles recursive filename filtering at the top level.",
+      "published": "2026-12-28T19:56:26.581Z",
+      "updated": "2026-12-28T19:56:26.581Z",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161239",
+      "aliases": [],
+      "title": "",
+      "description": "scp in OpenSSH before 10.7, when -O is used, sometimes does not keep protocol control records intact in the case of a newline or long error message.",
+      "published": "2026-12-28T19:53:10.652Z",
+      "updated": "2026-12-28T19:53:10.652Z",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 41.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 6.2,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161238",
+      "aliases": [],
+      "title": "",
+      "description": "scp in OpenSSH before 10.7 mishandles ~user expansion and related escaping.",
+      "published": "2026-12-28T19:48:35.371Z",
+      "updated": "2026-12-28T19:48:35.371Z",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenBSD OpenSSH"
+      ],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
       "matched": [
         "openssh"
       ],
@@ -128189,6 +128469,48 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-vxhr-95mh-5pg8",
+      "aliases": [],
+      "title": "Malware in @mnemon-dev/mneko",
+      "description": "Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.\n\n週間ダウンロード数: 約 5,989",
+      "published": "2026-12-28T19:52:58Z",
+      "updated": "2026-12-28T19:53:00Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [
+        "npm:@mnemon-dev/mneko"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-vxhr-95mh-5pg8"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa-malware"
+      ],
+      "category": "malware",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
+      "matched": [
+        "npm:@mnemon-dev/mneko"
+      ],
+      "match_type": "malware",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -136774,52 +137096,6 @@
       "first_seen": "2026-12-03T13:52:07.705853+00:00",
       "matched": [
         "wordpress"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 38.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 8.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161206",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7, when host-based authentication is used, lacks username/style consistency between the monitor and the child (unprivileged).",
-      "published": "2026-12-28T18:33:40.337Z",
-      "updated": "2026-12-28T19:18:44.857",
-      "cvss": 4.2,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
-      "matched": [
-        "openssh"
       ],
       "match_type": "exact",
       "tier": 1,
@@ -153869,14 +154145,14 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161213",
+      "id": "CVE-2026-161235",
       "aliases": [],
       "title": "",
-      "description": "sshd in OpenSSH before 10.7, when -i is used, mishandles the LoginGraceTime feature if the process is not a process group leader.",
-      "published": "2026-12-28T18:53:44.455Z",
-      "updated": "2026-12-28T19:18:45.723",
+      "description": "sshd in OpenSSH before 10.7 allows use of unexpected hostname case to evade a CNAME pattern that should have denied a hostname.",
+      "published": "2026-12-28T19:38:24.202Z",
+      "updated": "2026-12-28T19:38:24.202Z",
       "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
       "cpes": [],
       "packages": [],
@@ -153895,58 +154171,11 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
-        "nvd"
+        "cve.org"
       ],
       "category": "vuln",
       "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 36.2,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 6.2
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161212",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7 sets lower-than-expected penalties in a a certain situation where LoginGraceTime expires.",
-      "published": "2026-12-28T18:48:49.349Z",
-      "updated": "2026-12-28T19:18:45.557",
-      "cvss": 3.1,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "first_seen": "2026-12-28T20:07:33.809566+00:00",
       "matched": [
         "openssh"
       ],
@@ -156117,52 +156346,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-161208",
-      "aliases": [],
-      "title": "",
-      "description": "sshd in OpenSSH before 10.7 can write bsdauth keyboard-interactive responses to a log file. A mitigating factor is that this only occurs at the DEBUG3 log level.",
-      "published": "2026-12-28T18:37:05.757Z",
-      "updated": "2026-12-28T19:18:45.023",
-      "cvss": 2.8,
-      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:L/I:N/A:N",
-      "severity": "low",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenBSD OpenSSH"
-      ],
-      "references": [
-        "https://www.openssh.org/releasenotes.html#10.7"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:01:49.642213+00:00",
-      "matched": [
-        "openssh"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 35.6,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 5.6
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-141596",
       "aliases": [],
       "title": "",
@@ -157583,51 +157766,6 @@
       "ssvc_exploitation": "",
       "epss": 0.01991,
       "epss_percentile": 0.81857,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.3,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.3
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-139968",
-      "aliases": [],
-      "title": "Six Apart Movable Type Code Injection Vulnerability",
-      "description": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
-      "published": "2026-12-28",
-      "updated": "2026-12-28",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Six Apart Movable Type"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-28",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02231,
-      "epss_percentile": 0.83826,
       "x_mentions": null,
       "sources": [
         "kev"
@@ -159444,51 +159582,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 14.0,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-155261",
-      "aliases": [],
-      "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-      "description": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
-      "published": "2026-12-28",
-      "updated": "2026-12-28",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Rocket Software Rocket Terminal Emulator"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-28",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00584,
-      "epss_percentile": 0.49252,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-28T19:37:33.200592+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -171916,6 +172009,94 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161210",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 offers a username-validity oracle via the PerSourcePenalties implementation.",
+      "published": "2026-12-28T19:18:45.363",
+      "updated": "2026-12-28T19:18:45.363",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 33.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161209",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7, when PAM is not used and the password database is bcrypt-only, offers a username timing oracle because xcrypt fake-salt generation does not consider bcrypt hashes.",
+      "published": "2026-12-28T19:18:45.193",
+      "updated": "2026-12-28T19:18:45.193",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 33.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-161202",
       "aliases": [],
       "title": "",
@@ -173890,6 +174071,50 @@
         "cvss": 6.2,
         "unauth_network": 5,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161214",
+      "aliases": [],
+      "title": "",
+      "description": "ssh in OpenSSH before 10.7 does not properly honor certain revocation and CheckHostIP directives in ssh_config.",
+      "published": "2026-12-28T19:18:45.887",
+      "updated": "2026-12-28T19:18:45.887",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:07:49.784839+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 32.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -182325,6 +182550,49 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161206",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7, when host-based authentication is used, lacks username/style consistency between the monitor and the child (unprivileged).",
+      "published": "2026-12-28T19:18:44.857",
+      "updated": "2026-12-28T19:18:44.857",
+      "cvss": 4.2,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 29.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 8.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-161204",
       "aliases": [],
       "title": "",
@@ -187885,6 +188153,92 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161213",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7, when -i is used, mishandles the LoginGraceTime feature if the process is not a process group leader.",
+      "published": "2026-12-28T19:18:45.723",
+      "updated": "2026-12-28T19:18:45.723",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 27.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161212",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 sets lower-than-expected penalties in a a certain situation where LoginGraceTime expires.",
+      "published": "2026-12-28T19:18:45.557",
+      "updated": "2026-12-28T19:18:45.557",
+      "cvss": 3.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 27.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 6.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-161191",
       "aliases": [],
       "title": "",
@@ -189217,6 +189571,49 @@
         "popularity": 14.0,
         "cvss": 12.6,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161208",
+      "aliases": [],
+      "title": "",
+      "description": "sshd in OpenSSH before 10.7 can write bsdauth keyboard-interactive responses to a log file. A mitigating factor is that this only occurs at the DEBUG3 log level.",
+      "published": "2026-12-28T19:18:45.023",
+      "updated": "2026-12-28T19:18:45.023",
+      "cvss": 2.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:L/I:N/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://www.openssh.org/releasenotes.html#10.7"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-28T19:01:49.642213+00:00",
+      "matched": [
+        "openssh"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 26.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 5.6
       },
       "ai_analysis": ""
     },
