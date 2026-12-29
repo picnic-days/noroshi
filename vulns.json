@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T19:37:34.824412+00:00",
+  "generated_at": "2026-12-29T20:07:33.496311+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -19922,11 +19922,13 @@
       "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
       "description": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.",
       "published": "2026-12-28T22:19:27.943",
-      "updated": "2026-12-29T19:25:47.263",
+      "updated": "2026-12-29T20:06:23.090",
       "cvss": 9.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
       "severity": "critical",
-      "cpes": [],
+      "cpes": [
+        "validator:the_nu_html_checker"
+      ],
       "packages": [],
       "vendor_products": [
         "Validator Nu.Validator"
@@ -35922,7 +35924,7 @@
       "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
       "description": "Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) allow a remote, unauthenticated attacker to proxy WebSocket TCP connections to any addresses and ports accessible by a vulnerable system. In 10.3.x, addresses and ports are restricted to pre-existing connection profiles, however, an attacker may be able to modify these profiles by exploiting other vulnerabilities. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. Fixed in 10.3.1.5.",
       "published": "2026-12-18T17:18:19.860",
-      "updated": "2026-12-29T19:25:35.793",
+      "updated": "2026-12-29T19:42:54.540",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -43302,11 +43304,13 @@
       "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
       "description": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.",
       "published": "2026-12-23T19:18:30.897",
-      "updated": "2026-12-29T19:26:07.080",
+      "updated": "2026-12-29T20:06:02.343",
       "cvss": 8.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
-      "cpes": [],
+      "cpes": [
+        "glpi-project:genericobject"
+      ],
       "packages": [],
       "vendor_products": [
         "pluginsGLPI GenericObject"
@@ -48937,6 +48941,55 @@
         "unauth_network": 5,
         "exploit_ref": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-133887",
+      "aliases": [],
+      "title": "NULL Pointer Dereference in RSA X9.31 Signature Verification",
+      "description": "Issue summary: Verifying an RSA signature with X9.31 padding may dereference a\nNULL pointer when the RSA operation produces a zero result.\n\nImpact summary: An attacker can crash an application that verifies RSA\nsignatures with X9.31 padding, causing a Denial of Service. Most affected\nconfigurations also require an attacker-controlled public key.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: X9.31 verification checks the low nibble of the recovered RSA\nblock. A zero result may have no allocated BIGNUM words, but the check reads\nthe first word without testing for that case. The read then dereferences a\nNULL pointer.\n\nAn attacker can trigger this with a public key whose modulus is 1 and\nexponent is 0, together with a one-byte zero signature. The key is accepted by\nd2i_PUBKEY() and EVP_PKEY_verify_init(). Default builds of OpenSSL 3.0, 3.5,\n4.0 and 4.1 are affected through EVP_PKEY_verify() and RSA_public_decrypt().\n\nDefault builds of OpenSSL 1.0.2 and 1.1.1 allocate a word for this zero result\nand do not crash. Both are affected when built with no-deprecated; OpenSSL\n1.1.1 is also affected with --api=1.1.0. In a no-deprecated OpenSSL 1.0.2\nbuild, an all-zero signature with an ordinary RSA key also crashes, so an\nattacker-controlled public key is not required.\n\nOn Linux s390x, an ordinary key and an all-zero signature may also trigger the\ncrash if RSA offloading to a Crypto Express adapter successfully returns zero.\nThis result-handling path was reproduced under QEMU with a software ioctl\nimplementation. A physical adapter has not been tested.\n\nOnly applications that explicitly select X9.31 padding are exposed. OpenSSL's\nTLS, QUIC and CMS implementations do not select it by default. This uncommon\nusage limits the severity to Low. The fix allows the existing padding check\nto reject the signature normally.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected because the\nvulnerable RSA X9.31 verification code is inside the FIPS module boundary.",
+      "published": "2026-12-29T19:11:27.738Z",
+      "updated": "2026-12-29T19:43:40.814Z",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenSSL Projects OpenSSL Library"
+      ],
+      "references": [
+        "https://openssl-library.org/news/secadv/20261229.txt",
+        "https://github.com/openssl/openssl/commit/0ce18774c6ee44d7cb3a471ec3cbc9e89dc0e04d",
+        "https://github.com/openssl/openssl/commit/cec8771b3a0e1710c35e1b6b68bac69e6b93b736",
+        "https://github.com/openssl/openssl/commit/1de0360563458bbcef1f0411bef00824f04601e1"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "none",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:37:34.824412+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 46.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 11.8,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -182452,53 +182505,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-133887",
-      "aliases": [],
-      "title": "NULL Pointer Dereference in RSA X9.31 Signature Verification",
-      "description": "Issue summary: Verifying an RSA signature with X9.31 padding may dereference a\nNULL pointer when the RSA operation produces a zero result.\n\nImpact summary: An attacker can crash an application that verifies RSA\nsignatures with X9.31 padding, causing a Denial of Service. Most affected\nconfigurations also require an attacker-controlled public key.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: X9.31 verification checks the low nibble of the recovered RSA\nblock. A zero result may have no allocated BIGNUM words, but the check reads\nthe first word without testing for that case. The read then dereferences a\nNULL pointer.\n\nAn attacker can trigger this with a public key whose modulus is 1 and\nexponent is 0, together with a one-byte zero signature. The key is accepted by\nd2i_PUBKEY() and EVP_PKEY_verify_init(). Default builds of OpenSSL 3.0, 3.5,\n4.0 and 4.1 are affected through EVP_PKEY_verify() and RSA_public_decrypt().\n\nDefault builds of OpenSSL 1.0.2 and 1.1.1 allocate a word for this zero result\nand do not crash. Both are affected when built with no-deprecated; OpenSSL\n1.1.1 is also affected with --api=1.1.0. In a no-deprecated OpenSSL 1.0.2\nbuild, an all-zero signature with an ordinary RSA key also crashes, so an\nattacker-controlled public key is not required.\n\nOn Linux s390x, an ordinary key and an all-zero signature may also trigger the\ncrash if RSA offloading to a Crypto Express adapter successfully returns zero.\nThis result-handling path was reproduced under QEMU with a software ioctl\nimplementation. A physical adapter has not been tested.\n\nOnly applications that explicitly select X9.31 padding are exposed. OpenSSL's\nTLS, QUIC and CMS implementations do not select it by default. This uncommon\nusage limits the severity to Low. The fix allows the existing padding check\nto reject the signature normally.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected because the\nvulnerable RSA X9.31 verification code is inside the FIPS module boundary.",
-      "published": "2026-12-29T19:11:27.738Z",
-      "updated": "2026-12-29T19:11:27.738Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenSSL Projects OpenSSL Library"
-      ],
-      "references": [
-        "https://openssl-library.org/news/secadv/20261229.txt",
-        "https://github.com/openssl/openssl/commit/0ce18774c6ee44d7cb3a471ec3cbc9e89dc0e04d",
-        "https://github.com/openssl/openssl/commit/cec8771b3a0e1710c35e1b6b68bac69e6b93b736",
-        "https://github.com/openssl/openssl/commit/1de0360563458bbcef1f0411bef00824f04601e1"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T19:37:34.824412+00:00",
-      "matched": [
-        "openssl"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-136763",
       "aliases": [],
       "title": "Client Certificate Verification Bypass in TLS Renegotiation with GOST Key Exchange",
@@ -187664,6 +187670,58 @@
       "first_seen": "2026-12-24T01:56:28.872066+00:00",
       "matched": [
         "langchain"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 14.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-162092",
+      "aliases": [
+        "GHSA-q6pp-gp3x-fc7h"
+      ],
+      "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
+      "description": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.4, ReadEntry.arrayBuffer() and ReadEntry.bytes() in src/read-entry.ts can return the backing ArrayBuffer of a Buffer-backed input chunk instead of a copy of the entry body because concat() in src/concat.ts uses Buffer.prototype.slice() for a single part. Applications that expose or store the returned value can disclose unrelated data from the Node.js Buffer pool or a decompressor output buffer, including other users' content, tokens, or keys. This issue is fixed in version 8.1.4.",
+      "published": "2026-12-29T18:19:23.340",
+      "updated": "2026-12-29T20:03:29Z",
+      "cvss": 7.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:tar"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/isaacs/node-tar/commit/31e0dddd470f3fff7a91cfd8194ee3fe740c3856",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.1.4",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-q6pp-gp3x-fc7h",
+        "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162092"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T20:07:33.496311+00:00",
+      "matched": [
+        "zlib"
       ],
       "match_type": "keyword",
       "tier": 2,
