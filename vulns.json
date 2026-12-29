@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T20:07:33.496311+00:00",
+  "generated_at": "2026-12-29T20:37:33.762879+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -48941,55 +48941,6 @@
         "unauth_network": 5,
         "exploit_ref": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-133887",
-      "aliases": [],
-      "title": "NULL Pointer Dereference in RSA X9.31 Signature Verification",
-      "description": "Issue summary: Verifying an RSA signature with X9.31 padding may dereference a\nNULL pointer when the RSA operation produces a zero result.\n\nImpact summary: An attacker can crash an application that verifies RSA\nsignatures with X9.31 padding, causing a Denial of Service. Most affected\nconfigurations also require an attacker-controlled public key.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: X9.31 verification checks the low nibble of the recovered RSA\nblock. A zero result may have no allocated BIGNUM words, but the check reads\nthe first word without testing for that case. The read then dereferences a\nNULL pointer.\n\nAn attacker can trigger this with a public key whose modulus is 1 and\nexponent is 0, together with a one-byte zero signature. The key is accepted by\nd2i_PUBKEY() and EVP_PKEY_verify_init(). Default builds of OpenSSL 3.0, 3.5,\n4.0 and 4.1 are affected through EVP_PKEY_verify() and RSA_public_decrypt().\n\nDefault builds of OpenSSL 1.0.2 and 1.1.1 allocate a word for this zero result\nand do not crash. Both are affected when built with no-deprecated; OpenSSL\n1.1.1 is also affected with --api=1.1.0. In a no-deprecated OpenSSL 1.0.2\nbuild, an all-zero signature with an ordinary RSA key also crashes, so an\nattacker-controlled public key is not required.\n\nOn Linux s390x, an ordinary key and an all-zero signature may also trigger the\ncrash if RSA offloading to a Crypto Express adapter successfully returns zero.\nThis result-handling path was reproduced under QEMU with a software ioctl\nimplementation. A physical adapter has not been tested.\n\nOnly applications that explicitly select X9.31 padding are exposed. OpenSSL's\nTLS, QUIC and CMS implementations do not select it by default. This uncommon\nusage limits the severity to Low. The fix allows the existing padding check\nto reject the signature normally.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected because the\nvulnerable RSA X9.31 verification code is inside the FIPS module boundary.",
-      "published": "2026-12-29T19:11:27.738Z",
-      "updated": "2026-12-29T19:43:40.814Z",
-      "cvss": 5.9,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "severity": "medium",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenSSL Projects OpenSSL Library"
-      ],
-      "references": [
-        "https://openssl-library.org/news/secadv/20261229.txt",
-        "https://github.com/openssl/openssl/commit/0ce18774c6ee44d7cb3a471ec3cbc9e89dc0e04d",
-        "https://github.com/openssl/openssl/commit/cec8771b3a0e1710c35e1b6b68bac69e6b93b736",
-        "https://github.com/openssl/openssl/commit/1de0360563458bbcef1f0411bef00824f04601e1"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "none",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T19:37:34.824412+00:00",
-      "matched": [
-        "openssl"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 46.8,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 11.8,
-        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -139647,6 +139598,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-133887",
+      "aliases": [],
+      "title": "",
+      "description": "Issue summary: Verifying an RSA signature with X9.31 padding may dereference a\nNULL pointer when the RSA operation produces a zero result.\n\nImpact summary: An attacker can crash an application that verifies RSA\nsignatures with X9.31 padding, causing a Denial of Service. Most affected\nconfigurations also require an attacker-controlled public key.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: X9.31 verification checks the low nibble of the recovered RSA\nblock. A zero result may have no allocated BIGNUM words, but the check reads\nthe first word without testing for that case. The read then dereferences a\nNULL pointer.\n\nAn attacker can trigger this with a public key whose modulus is 1 and\nexponent is 0, together with a one-byte zero signature. The key is accepted by\nd2i_PUBKEY() and EVP_PKEY_verify_init(). Default builds of OpenSSL 3.0, 3.5,\n4.0 and 4.1 are affected through EVP_PKEY_verify() and RSA_public_decrypt().\n\nDefault builds of OpenSSL 1.0.2 and 1.1.1 allocate a word for this zero result\nand do not crash. Both are affected when built with no-deprecated; OpenSSL\n1.1.1 is also affected with --api=1.1.0. In a no-deprecated OpenSSL 1.0.2\nbuild, an all-zero signature with an ordinary RSA key also crashes, so an\nattacker-controlled public key is not required.\n\nOn Linux s390x, an ordinary key and an all-zero signature may also trigger the\ncrash if RSA offloading to a Crypto Express adapter successfully returns zero.\nThis result-handling path was reproduced under QEMU with a software ioctl\nimplementation. A physical adapter has not been tested.\n\nOnly applications that explicitly select X9.31 padding are exposed. OpenSSL's\nTLS, QUIC and CMS implementations do not select it by default. This uncommon\nusage limits the severity to Low. The fix allows the existing padding check\nto reject the signature normally.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected because the\nvulnerable RSA X9.31 verification code is inside the FIPS module boundary.",
+      "published": "2026-12-29T20:19:10.513",
+      "updated": "2026-12-29T20:19:10.513",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/openssl/openssl/commit/0ce18774c6ee44d7cb3a471ec3cbc9e89dc0e04d",
+        "https://github.com/openssl/openssl/commit/1de0360563458bbcef1f0411bef00824f04601e1",
+        "https://github.com/openssl/openssl/commit/cec8771b3a0e1710c35e1b6b68bac69e6b93b736",
+        "https://openssl-library.org/news/secadv/20261229.txt"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:37:34.824412+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 37.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 11.8,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-114944",
       "aliases": [],
       "title": "",
@@ -142652,6 +142650,52 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 16.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146869",
+      "aliases": [],
+      "title": "",
+      "description": "With CeleryExecutor, the scheduler decoded whole Celery result-backend entries written by workers instead of reading only the task state. A task running on a Celery worker, such as a Dag author's code, could overwrite its own result entry so that the scheduler ran attacker-controlled code. With a database result backend the scheduler unpickled the data. With a Redis or file result backend, Celery's exception rebuilding made the scheduler import installed modules, and in some deployments run the Dag file's code. This exposed the scheduler's JWT signing key and metadata database credentials in deployments that keep these away from workers. Users are advised to upgrade apache-airflow-providers-celery to 4.1.0 or later.",
+      "published": "2026-12-27T19:18:09.870",
+      "updated": "2026-12-29T20:19:13.177",
+      "cvss": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/apache/airflow/pull/78087",
+        "https://lists.apache.org/thread/f3qo3yrsvks4lw5oh4cb0mlhnlpw4orb"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00294,
+      "epss_percentile": 0.22912,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-27T19:07:32.128952+00:00",
+      "matched": [
+        "redis"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.2,
+        "unauth_network": 5,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -171175,22 +171219,28 @@
     },
     {
       "id": "CVE-2026-162048",
-      "aliases": [],
-      "title": "",
-      "description": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.5, codecStream in src/server/codecs.ts can receive a zlib data event in its 'data' handler after an input error has closed the output controller and destroyed the zlib stream. The handler calls enqueue() without checking the done state, causing ERR_INVALID_STATE to escape the extract() promise and terminate a service processing a truncated gzip archive. This issue is fixed in version 8.1.5.",
-      "published": "2026-12-29T18:19:23.053",
-      "updated": "2026-12-29T18:19:23.300",
+      "aliases": [
+        "GHSA-qxp6-2fh7-hvwj"
+      ],
+      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+      "description": "### Summary\n\nIn `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`.\n\n### Where\n\n- `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92)\n- `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L95-L97)\n\nSame code in 8.0.0 through 8.1.3 and main. tar 7.x has no `codecStream`.\n\n### PoC\n\nA service built on the README's `fetch` example (`extract({ input: (await fetch(url)).body, cwd })`) and an upload service that awaits `extract({ input, cwd })` inside try/catch. The origin or client sends a 20-file gzipped tar, all but the last 8 bytes, then resets the connection. Scripts and full output: https://gist.github.com/DicksonWu654/0ce689a576ba25579cbbe8b24264d9e5\n\nOutput from my run (trimmed), npm tar 8.1.2 in `node:24`:\n\n```\n===== B. ATTACK: README fetch example, origin sends all but 8 bytes then RST\nGET /import -> HTTP 000\nhealth after: curl exit 7 (connection refused)\nTypeError [ERR_INVALID_STATE]: Invalid state: Controller is already closed\nservice: EXITED status=1\n===== C. CONTROL: complete bodies\n[server] upload #1: extracted OK\nserver: ALIVE\n[service] import: extracted OK\nservice: ALIVE\n===== F. RATE: 10 attacks each\nupload input=web: exited 7/10\nupload input=node: exited 7/10\n```\n\nIt's a race on the last `'data'` event, so not every try kills it, but repeating the request does. An uncompressed tar with the same reset is rejected and handled.\n\n### Impact\n\nOne unauthenticated request (about 3 KB for an upload) stops any service that extracts gzip archives from a network stream with the documented API and default options.\n\n### Fix\n\nReturn early in the `'data'` handler once the stream is finished, the same as `'end'`:\n\n```diff\n   stream.on('data', (chunk: Uint8Array) => {\n+    if (done) return\n     first?.(chunk)\n```\nReported by Dickson Wu (SEAL & CertiK).",
+      "published": "2026-12-29T20:14:48Z",
+      "updated": "2026-12-29T20:14:51Z",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
       "severity": "high",
       "cpes": [],
-      "packages": [],
+      "packages": [
+        "npm:tar"
+      ],
       "vendor_products": [],
       "references": [
-        "https://gist.github.com/DicksonWu654/0ce689a576ba25579cbbe8b24264d9e5",
+        "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qxp6-2fh7-hvwj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162048",
         "https://github.com/isaacs/node-tar/commit/96a6d96fea97e3f0d8f69b66a1f7d87834ab1f25",
-        "https://github.com/isaacs/node-tar/releases/tag/v8.1.5",
-        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qxp6-2fh7-hvwj"
+        "https://gist.github.com/DicksonWu654/0ce689a576ba25579cbbe8b24264d9e5",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.1.5"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -171201,7 +171251,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "nvd"
+        "ghsa"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -182458,145 +182508,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-107495",
-      "aliases": [],
-      "title": "CCM Authentication Bypass When AAD Is Split Across Update Calls",
-      "description": "Issue summary: When associated data (AAD) for a CCM cipher is supplied in more\nthan one EVP_EncryptUpdate() or EVP_DecryptUpdate() call, only the final chunk\nis authenticated, and the call still reports success.\n\nImpact summary: An attacker able to modify or remove associated data in any\nchunk before the last one can have a forged message accepted by an application\nthat supplies CCM AAD across multiple calls.\n\nCWE: CWE-354: Improper Validation of Integrity Check Value\n\nDescription: A CCM cipher is expected to authenticate all of the associated\ndata (AAD) supplied for a message, accumulating it across successive\nEVP_EncryptUpdate() and EVP_DecryptUpdate() calls. OpenSSL's CCM\nimplementation does not do this. Each call to CRYPTO_ccm128_aad() restarts the\nCBC-MAC from Encrypt(Block_0), so earlier chunks are discarded and only the\nlast one contributes to the tag. Nothing is placed on the error queue.\n\nOnly applications that split AAD across more than one update call are exposed.\nOpenSSL's own TLS, QUIC and CMS implementations pass AAD in a single call and\nare not affected, and the default configuration does not reach the vulnerable\npath.\n\nAn attacker who can alter or remove AAD in any chunk before the last one can\nhave a forged message accepted by such an application. The severity is Low\nbecause the trigger is an unusual API usage pattern rather than a common one.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue\nbecause AES-128/192/256-CCM are FIPS approved algorithms and the issue\nlies within the FIPS module boundary.",
-      "published": "2026-12-29T19:11:27.070Z",
-      "updated": "2026-12-29T19:11:27.070Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenSSL Projects OpenSSL Library"
-      ],
-      "references": [
-        "https://openssl-library.org/news/secadv/20261229.txt",
-        "https://github.com/openssl/openssl/commit/77bd4ca5e559a92e4f0b2b23ce4b98a9d2975bbf",
-        "https://github.com/openssl/openssl/commit/d16c7e8e8868bfd8b7b7d7ed6ece7e5a39a5dcbb",
-        "https://github.com/openssl/openssl/commit/f89bf3e87a0927178b054f1de40df9b84c83b2f2"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T19:37:34.824412+00:00",
-      "matched": [
-        "openssl"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-136763",
-      "aliases": [],
-      "title": "Client Certificate Verification Bypass in TLS Renegotiation with GOST Key Exchange",
-      "description": "Issue summary: A server that uses GOST key exchange cipher suites and requests\na client certificate may complete a renegotiation without a CertificateVerify\nmessage, because a flag set during the GOST key exchange is not cleared for\nthe next handshake.\n\nImpact summary: A client able to perform the GOST key exchange, against a\nserver configured with GOST cipher suites and client certificate\nauthentication, can present any certificate the server trusts in a\nrenegotiation and be accepted as its owner without holding the corresponding\nprivate key.\n\nCWE: CWE-295: Improper Certificate Validation\n\nDescription: In a TLS 1.2 or earlier handshake that requests a client\ncertificate, the client proves possession of its private key with a\nCertificateVerify message. When the GOST key exchange is used, the client's\ncertificate key is used in the key exchange itself, so the key exchange handler\nsets a flag recording that CertificateVerify may be skipped. OpenSSL does not\nclear that flag when the connection is renegotiated, so the second handshake\ncompletes without a CertificateVerify message.\n\nOnly servers that use GOST key exchange cipher suites through the GOST engine,\non TLS 1.2 or earlier, and request a client certificate in every handshake\nreach this code. The default OpenSSL TLS implementation does not offer GOST\ncipher suites; an application must load the GOST engine and configure them.\n\nAn attacker who meets both conditions can present any certificate the server\ntrusts in the renegotiation and be treated as its owner without the private\nkey. The non-default configuration and the rare server application scenario\nlimit the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
-      "published": "2026-12-29T19:11:28.422Z",
-      "updated": "2026-12-29T19:11:28.422Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenSSL Projects OpenSSL Library"
-      ],
-      "references": [
-        "https://openssl-library.org/news/secadv/20261229.txt",
-        "https://github.com/openssl/openssl/commit/03ac1828829ae7f5cc5a382cf91856ec474dd3b0"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T19:37:34.824412+00:00",
-      "matched": [
-        "openssl"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-72896",
-      "aliases": [],
-      "title": "Nonce Truncation in Provider CCM Ciphers After Post-Key Parameter Changes",
-      "description": "Issue summary: An application that installs a CCM key before setting the IV\nlength, tag length or L value may have its nonce silently truncated, so that\ndistinct nonces produce identical ciphertext and tag.\n\nImpact summary: An attacker who observes the resulting ciphertexts and knows\nor guesses one plaintext can recover the other plaintext, because the reused\nkeystream reduces to a two-time pad. Applications that set the CCM parameters\nbefore installing the key are not exposed.\n\nCWE: CWE-323: Reusing a Nonce, Key Pair in Encryption.\n\nDescription: The provider CCM implementations for AES, ARIA and SM4 let an\napplication set the IV length, tag length and L value with\nEVP_CIPHER_CTX_ctrl() before it supplies the nonce. When an application\nchanges these parameters after the key has been installed, only the provider's\ncopy is updated. The raw CCM state keeps the values that were baked in at key\ninstallation, so the nonce is silently truncated to 14 - L bytes and every\ncall still returns success.\n\nOnly applications that install the key first and configure the parameters\nafterwards are exposed; setting the parameters before the key, as the\ndocumentation's examples do, is not affected. OpenSSL's TLS implementation\nconfigures the CCM parameters before key installation and never reaches the\nvulnerable path. The tag length and L controls follow the same pattern.\n\nTwo nonces that differ only in the discarded bytes then yield identical\nciphertext and tag, and an attacker who observes both messages and knows one\nplaintext recovers the other. The severity is limited because the flaw depends\non the application's call ordering and cannot be reached through TLS.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue\nbecause the AES-CCM is a FIPS approved algorithm and the issue lies within\nthe FIPS module boundary.",
-      "published": "2026-12-29T19:11:29.075Z",
-      "updated": "2026-12-29T19:11:29.075Z",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "OpenSSL Projects OpenSSL Library"
-      ],
-      "references": [
-        "https://openssl-library.org/news/secadv/20261229.txt",
-        "https://github.com/openssl/openssl/commit/21f73c3321fd4e0da4ee4110731b91771acd89e7",
-        "https://github.com/openssl/openssl/commit/f1e717457f34cf7aabbb05dc47683dc45d6c7b77",
-        "https://github.com/openssl/openssl/commit/9174ab1d126ac2b10b38c9ca825fa7330f4250f1"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T19:37:34.824412+00:00",
-      "matched": [
-        "openssl"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 30,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-142642",
       "aliases": [],
       "title": "",
@@ -187687,8 +187598,8 @@
         "GHSA-q6pp-gp3x-fc7h"
       ],
       "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
-      "description": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.4, ReadEntry.arrayBuffer() and ReadEntry.bytes() in src/read-entry.ts can return the backing ArrayBuffer of a Buffer-backed input chunk instead of a copy of the entry body because concat() in src/concat.ts uses Buffer.prototype.slice() for a single part. Applications that expose or store the returned value can disclose unrelated data from the Node.js Buffer pool or a decompressor output buffer, including other users' content, tokens, or keys. This issue is fixed in version 8.1.4.",
-      "published": "2026-12-29T18:19:23.340",
+      "description": "## Summary\n\nIn tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys.\n\n## Cause\n\n`concat()` handles the single-part case with `parts[0].slice()`, under the comment \"Copy the parts into one new array\":\nhttps://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3\n\nThat's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers:\nhttps://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/parser.ts#L275-L278\n\nThat covers every compressed input decoded through `node:zlib`, and any `Buffer` passed in directly (e.g. an upload collected with `Buffer.concat` or read with `readFileSync`). `arrayBuffer()` then returns `.buffer` of that view, which is the entire backing `ArrayBuffer`:\nhttps://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/read-entry.ts#L248-L259\n\nThe README documents `arrayBuffer()` as \"A new `ArrayBuffer`\". The same code is in 8.0.0, and 7.x has no `arrayBuffer()`.\n\n## What was run\n\nnpm `tar@8.1.3` (latest), Node v24.23.0 (`node:24` image), loopback only, using the attached `poc/run.sh`:\n\n    minimal.mjs                                       entry size   arrayBuffer.byteLength\n    plain Buffer input                                6            65536 (contains another Buffer's string)\n    gzip input                                        6            65536 (79 nonzero bytes past the archive)\n    control: same archive as a plain Uint8Array       6            6\n\nA small upload service (`poc/server.mjs`) that stores each entry's `arrayBuffer()` and lets the owner download it was also run:\n- Gzip uploads streamed from the request: alice uploads a private 35,290-byte diary. mallory then uploads a 3-byte file and downloads it, and gets 65,536 bytes back. On the first try, 557 lines of alice's diary were in it.\n- Uploads collected into a `Buffer`, tokens stored only as hashes: mallory's 3-byte download contained alice's bearer token, and mallory read alice's file with it (HTTP 200).\n- Controls: mallory gets 404 for alice's file with her own token and 401 with a guessed token.\n\n## Impact\n\nAny app that reads entry bodies with the documented `arrayBuffer()`/`bytes()` and shows or stores the result can hand other process memory to whoever submits an archive: other users' files, tokens or keys. No options are needed, and it's the default entry point. It also silently corrupts stored bodies: alice's diary is stored as 65,536 bytes starting with the tar header. How much leaks depends on heap reuse for compressed input; for pooled Buffers every small Buffer in the process shares the slab.\n\n## Fix\n\nCopy explicitly in the single-part case, without the overridable `slice`:\n\n    if (parts.length === 1) return new Uint8Array(parts[0] as Uint8Array)\n\n(or `Uint8Array.prototype.slice.call(parts[0])`), plus a test with a `Buffer` part.\n\nReported by Dickson Wu (SEAL & CertiK).",
+      "published": "2026-12-29T20:03:27Z",
       "updated": "2026-12-29T20:03:29Z",
       "cvss": 7.1,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
@@ -187699,11 +187610,12 @@
       ],
       "vendor_products": [],
       "references": [
+        "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-q6pp-gp3x-fc7h",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162092",
         "https://github.com/isaacs/node-tar/commit/31e0dddd470f3fff7a91cfd8194ee3fe740c3856",
         "https://github.com/isaacs/node-tar/releases/tag/v8.1.4",
-        "https://github.com/isaacs/node-tar/security/advisories/GHSA-q6pp-gp3x-fc7h",
-        "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-162092"
+        "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -187714,14 +187626,14 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "nvd",
         "ghsa"
       ],
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-29T20:07:33.496311+00:00",
       "matched": [
-        "zlib"
+        "zlib",
+        "zstd"
       ],
       "match_type": "keyword",
       "tier": 2,
@@ -206637,6 +206549,139 @@
       "score_breakdown": {
         "popularity": 21.0,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-107495",
+      "aliases": [],
+      "title": "",
+      "description": "Issue summary: When associated data (AAD) for a CCM cipher is supplied in more\nthan one EVP_EncryptUpdate() or EVP_DecryptUpdate() call, only the final chunk\nis authenticated, and the call still reports success.\n\nImpact summary: An attacker able to modify or remove associated data in any\nchunk before the last one can have a forged message accepted by an application\nthat supplies CCM AAD across multiple calls.\n\nCWE: CWE-354: Improper Validation of Integrity Check Value\n\nDescription: A CCM cipher is expected to authenticate all of the associated\ndata (AAD) supplied for a message, accumulating it across successive\nEVP_EncryptUpdate() and EVP_DecryptUpdate() calls. OpenSSL's CCM\nimplementation does not do this. Each call to CRYPTO_ccm128_aad() restarts the\nCBC-MAC from Encrypt(Block_0), so earlier chunks are discarded and only the\nlast one contributes to the tag. Nothing is placed on the error queue.\n\nOnly applications that split AAD across more than one update call are exposed.\nOpenSSL's own TLS, QUIC and CMS implementations pass AAD in a single call and\nare not affected, and the default configuration does not reach the vulnerable\npath.\n\nAn attacker who can alter or remove AAD in any chunk before the last one can\nhave a forged message accepted by such an application. The severity is Low\nbecause the trigger is an unusual API usage pattern rather than a common one.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue\nbecause AES-128/192/256-CCM are FIPS approved algorithms and the issue\nlies within the FIPS module boundary.",
+      "published": "2026-12-29T20:19:05.340",
+      "updated": "2026-12-29T20:19:05.340",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/openssl/openssl/commit/77bd4ca5e559a92e4f0b2b23ce4b98a9d2975bbf",
+        "https://github.com/openssl/openssl/commit/d16c7e8e8868bfd8b7b7d7ed6ece7e5a39a5dcbb",
+        "https://github.com/openssl/openssl/commit/f89bf3e87a0927178b054f1de40df9b84c83b2f2",
+        "https://openssl-library.org/news/secadv/20261229.txt"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:37:34.824412+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-136763",
+      "aliases": [],
+      "title": "",
+      "description": "Issue summary: A server that uses GOST key exchange cipher suites and requests\na client certificate may complete a renegotiation without a CertificateVerify\nmessage, because a flag set during the GOST key exchange is not cleared for\nthe next handshake.\n\nImpact summary: A client able to perform the GOST key exchange, against a\nserver configured with GOST cipher suites and client certificate\nauthentication, can present any certificate the server trusts in a\nrenegotiation and be accepted as its owner without holding the corresponding\nprivate key.\n\nCWE: CWE-295: Improper Certificate Validation\n\nDescription: In a TLS 1.2 or earlier handshake that requests a client\ncertificate, the client proves possession of its private key with a\nCertificateVerify message. When the GOST key exchange is used, the client's\ncertificate key is used in the key exchange itself, so the key exchange handler\nsets a flag recording that CertificateVerify may be skipped. OpenSSL does not\nclear that flag when the connection is renegotiated, so the second handshake\ncompletes without a CertificateVerify message.\n\nOnly servers that use GOST key exchange cipher suites through the GOST engine,\non TLS 1.2 or earlier, and request a client certificate in every handshake\nreach this code. The default OpenSSL TLS implementation does not offer GOST\ncipher suites; an application must load the GOST engine and configure them.\n\nAn attacker who meets both conditions can present any certificate the server\ntrusts in the renegotiation and be treated as its owner without the private\nkey. The non-default configuration and the rare server application scenario\nlimit the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+      "published": "2026-12-29T20:19:11.800",
+      "updated": "2026-12-29T20:19:11.800",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/openssl/openssl/commit/03ac1828829ae7f5cc5a382cf91856ec474dd3b0",
+        "https://openssl-library.org/news/secadv/20261229.txt"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:37:34.824412+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-72896",
+      "aliases": [],
+      "title": "",
+      "description": "Issue summary: An application that installs a CCM key before setting the IV\nlength, tag length or L value may have its nonce silently truncated, so that\ndistinct nonces produce identical ciphertext and tag.\n\nImpact summary: An attacker who observes the resulting ciphertexts and knows\nor guesses one plaintext can recover the other plaintext, because the reused\nkeystream reduces to a two-time pad. Applications that set the CCM parameters\nbefore installing the key are not exposed.\n\nCWE: CWE-323: Reusing a Nonce, Key Pair in Encryption.\n\nDescription: The provider CCM implementations for AES, ARIA and SM4 let an\napplication set the IV length, tag length and L value with\nEVP_CIPHER_CTX_ctrl() before it supplies the nonce. When an application\nchanges these parameters after the key has been installed, only the provider's\ncopy is updated. The raw CCM state keeps the values that were baked in at key\ninstallation, so the nonce is silently truncated to 14 - L bytes and every\ncall still returns success.\n\nOnly applications that install the key first and configure the parameters\nafterwards are exposed; setting the parameters before the key, as the\ndocumentation's examples do, is not affected. OpenSSL's TLS implementation\nconfigures the CCM parameters before key installation and never reaches the\nvulnerable path. The tag length and L controls follow the same pattern.\n\nTwo nonces that differ only in the discarded bytes then yield identical\nciphertext and tag, and an attacker who observes both messages and knows one\nplaintext recovers the other. The severity is limited because the flaw depends\non the application's call ordering and cannot be reached through TLS.\n\nFIPS impact: yes\nThe FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue\nbecause the AES-CCM is a FIPS approved algorithm and the issue lies within\nthe FIPS module boundary.",
+      "published": "2026-12-29T20:19:22.953",
+      "updated": "2026-12-29T20:19:22.953",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/openssl/openssl/commit/21f73c3321fd4e0da4ee4110731b91771acd89e7",
+        "https://github.com/openssl/openssl/commit/9174ab1d126ac2b10b38c9ca825fa7330f4250f1",
+        "https://github.com/openssl/openssl/commit/f1e717457f34cf7aabbb05dc47683dc45d6c7b77",
+        "https://openssl-library.org/news/secadv/20261229.txt"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:37:34.824412+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
       },
       "ai_analysis": ""
     },
@@ -351575,6 +351620,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-162021",
+      "aliases": [
+        "GHSA-2h56-6pjq-xv8m"
+      ],
+      "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
+      "description": "### Summary\n\nThe parser reads the 8-byte checksum field of a tar header as 12 bytes. A checksum of 8 octal digits with no end byte is valid for bsdtar, GNU tar, and Python `tarfile`. This package reads the digits and then the type byte after the field. If the type is a digit, such as `0` for a file, the value is 8 times too large, and the header fails with a `checksum failure` warning.\n\nThe parser then reads the body of that entry as headers. An attacker can put a complete entry in that body. This package shows and extracts that entry. bsdtar, GNU tar, and Python read the same archive with no error and no warning, and they show only the outer entry.\n\n### Details\n\n`src/header.ts` has `this.cksum = decNumber(buf, off + 148, 12)`. The field is 8 bytes. `decSmallNumber` reads octal digits until a byte that is not an octal digit, so it reads the type byte at offset 156 when the field has 8 digits.\n\nArchive layout:\n\n1. A header for the file `carrier`, with a size of 1024, type `0`, and a checksum field of 8 digits, for example `00012345`.\n2. A body of 1024 bytes that is a complete entry: a header for the file `hidden` and one block of content.\n3. The end blocks.\n\nResults with 8.1.5:\n\n- This package: `hidden`, with a `TAR_ENTRY_INVALID: checksum failure` warning for the first block. With `strict: true`, the warning is an error.\n- bsdtar 3.5.3 (libarchive 3.7.4): `carrier`, exit status 0, no output on stderr.\n- Python 3 `tarfile`: `carrier`, and it stops at the null blocks.\n- GNU tar 1.35: `carrier`, exit status 0, no output on stderr.\n\nThe case `checksum: 8 digits` in `test/differential.test.ts` covers this.\n\n### Impact\n\nThis is the type that SECURITY.md describes in \"Archives that tar programs read in different ways\". It can do harm only if a person or a tool examines the archive with one tar program and extracts it with this package. The checks on the path and the link target of each entry still apply, so the hidden entry cannot write outside of the extraction directory. The severity is low.\n\n### Patch\n\n8.1.6 reads the field as 8 bytes.",
+      "published": "2026-12-29T20:11:29Z",
+      "updated": "2026-12-29T20:11:33Z",
+      "cvss": 2.0,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [
+        "npm:tar"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-2h56-6pjq-xv8m",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162021",
+        "https://github.com/isaacs/node-tar/commit/90043850f2c033da6c7b6e7b621ebdb2415d6283",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.1.6",
+        "https://github.com/advisories/GHSA-2h56-6pjq-xv8m"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T20:37:33.762879+00:00",
+      "matched": [
+        "libarchive"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 18.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 4.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-156831",
       "aliases": [],
       "title": "",
@@ -351767,49 +351864,6 @@
       "score_breakdown": {
         "popularity": 10,
         "unauth_network": 5
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-146869",
-      "aliases": [],
-      "title": "",
-      "description": "With CeleryExecutor, the scheduler decoded whole Celery result-backend entries written by workers instead of reading only the task state. A task running on a Celery worker, such as a Dag author's code, could overwrite its own result entry so that the scheduler ran attacker-controlled code. With a database result backend the scheduler unpickled the data. With a Redis or file result backend, Celery's exception rebuilding made the scheduler import installed modules, and in some deployments run the Dag file's code. This exposed the scheduler's JWT signing key and metadata database credentials in deployments that keep these away from workers. Users are advised to upgrade apache-airflow-providers-celery to 4.1.0 or later.",
-      "published": "2026-12-27T19:18:09.870",
-      "updated": "2026-12-27T19:18:09.967",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [],
-      "references": [
-        "https://github.com/apache/airflow/pull/78087",
-        "https://lists.apache.org/thread/f3qo3yrsvks4lw5oh4cb0mlhnlpw4orb"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-27T19:07:32.128952+00:00",
-      "matched": [
-        "redis"
-      ],
-      "match_type": "keyword",
-      "tier": 2,
-      "score": 14.0,
-      "level": "low",
-      "score_breakdown": {
-        "popularity": 14.0
       },
       "ai_analysis": ""
     },
