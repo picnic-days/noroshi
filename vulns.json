@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T01:07:28.092114+00:00",
+  "generated_at": "2026-12-29T01:37:30.496798+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -142539,6 +142539,55 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161353",
+      "aliases": [],
+      "title": "langchain4j-aideepin before 3.34.0 SSRF via Workflow HTTP Request Node",
+      "description": "langchain4j-aideepin before 3.34.0 contains a server-side request forgery vulnerability in HttpRequestNode.onProcess() that allows authenticated users to reach internal hosts via unvalidated node URLs. Attackers can create a workflow with an HTTP Request node targeting loopback, private or link-local addresses, run it via POST /workflow/run/{wfUuid}, and read responses exposing internal services and cloud metadata.",
+      "published": "2026-12-29T01:11:34.116Z",
+      "updated": "2026-12-29T01:11:34.116Z",
+      "cvss": 8.4,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:H/SI:L/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "moyangzhan langchain4j-aideepin"
+      ],
+      "references": [
+        "https://github.com/moyangzhan/langchain4j-aideepin/security/advisories/GHSA-f242-p6hx-jxv5",
+        "https://github.com/moyangzhan/langchain4j-aideepin/commit/14eb513c0652859e8ae7d4e03c17a54df50bda7d",
+        "https://github.com/moyangzhan/langchain4j-aideepin/releases/tag/v3.34.0",
+        "https://github.com/moyangzhan/langchain4j-aideepin/blob/v3.33.0/server/adi-common/src/main/java/com/moyz/adi/common/workflow/node/httprequest/HttpRequestNode.java#L61-L123",
+        "https://www.vulncheck.com/advisories/langchain4j-aideepin-before-3.34.0-ssrf-via-workflow-http-request-node"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T01:37:30.496798+00:00",
+      "matched": [
+        "langchain"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 36.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 16.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-121991",
       "aliases": [],
       "title": "",
@@ -170475,6 +170524,56 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161338",
+      "aliases": [],
+      "title": "SQLite through 3.55.0 Use-After-Free via FTS5 Reentrant Flush in fts5IndexFlush()",
+      "description": "SQLite through 3.55.0 contains a use-after-free and heap buffer overflow vulnerability in the FTS5 extension because the bInSync guard in sqlite3Fts5IndexSync() misses direct fts5IndexFlush() callers. Attackers able to execute SQL including DDL and FTS5 writes can trigger reentrant flushes via xSavepoint or xRelease callbacks to corrupt heap memory or crash the process.",
+      "published": "2026-12-29T01:11:50.967Z",
+      "updated": "2026-12-29T01:11:50.967Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/b948537dab",
+        "https://sqlite.org/src/info/fbc3da7601",
+        "https://github.com/sqlite/sqlite/commit/775866a8b0cc2640e487c8cea2eefb084a642273",
+        "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_index.c#L6100-L6118",
+        "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_index.c#L7103-L7117",
+        "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-use-after-free-via-fts5-reentrant-flush-in-fts5indexflush"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T01:37:30.496798+00:00",
+      "matched": [
+        "sqlite"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-125254",
       "aliases": [],
       "title": "",
@@ -182552,6 +182651,55 @@
       "first_seen": "2026-12-24T15:07:31.321508+00:00",
       "matched": [
         "postgresql"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 9.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161339",
+      "aliases": [],
+      "title": "SQLite through 3.55.0 Use-After-Free via FTS5 fts5TripCursors()",
+      "description": "SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension because fts5TripCursors() skips reseeking the FTS5_PLAN_SOURCE cursor used by ORDER BY rank queries. Attackers who can execute SQL can use auxiliary functions like highlight() to flush the table, causing stale segment pointer reads that disclose heap memory or crash the process.",
+      "published": "2026-12-29T01:11:49.907Z",
+      "updated": "2026-12-29T01:11:49.907Z",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "SQLite SQLite"
+      ],
+      "references": [
+        "https://sqlite.org/bugs/forumpost/bc5716bf14",
+        "https://sqlite.org/src/info/a8ebd42853",
+        "https://github.com/sqlite/sqlite/commit/106755d1166e88aeb9bb2e97647514871af46204",
+        "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L936-L949",
+        "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-use-after-free-via-fts5-fts5tripcursors"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T01:37:30.496798+00:00",
+      "matched": [
+        "sqlite"
       ],
       "match_type": "exact",
       "tier": 2,
