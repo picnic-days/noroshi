@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:07:29.482617+00:00",
+  "generated_at": "2026-12-29T23:37:32.858144+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -46709,6 +46709,60 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 17.2
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-gcvg-jpfh-4xm8",
+      "aliases": [],
+      "title": "code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
+      "description": "### Summary\n\nThis advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder.\n\ncode-server registers `express.json()` and `express.urlencoded()` as global middleware in `src/node/routes/index.ts`, and `express.json()` in `src/node/vscodeSocket.ts`. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br`, for example a `POST` to `/login`, is passed through the Node.js Brotli decoder before code-server checks whether the user is logged in. A crafted Brotli stream can corrupt decoder memory and may lead to code execution.\n\nStandalone release archives and the `codercom/code-server` Docker images bundle their own Node.js runtime. In 4.141.0 and earlier, that runtime is affected (4.141.0 ships Node.js 24.21.0).\n\n> **Note:** Exploitation requires network access to code-server. code-server binds to `127.0.0.1:8080` by default, so instances that are only reachable locally or through an authenticated tunnel are not exposed to remote attackers. Researchers have demonstrated code execution against an official Node.js build, though not reliably on every attempt. It has not been reproduced against code-server.\n\n\n### Impact\n\nAn unauthenticated attacker who can reach code-server over the network may be able to run code as the operating system user that runs code-server. That gives access to the user's files, terminals, credentials, and anything else the instance can reach. Where code execution does not succeed, the attacker can still crash the process.\n\n### Patches\n\nFixed in code-server [4.141.1](https://github.com/coder/code-server/releases/tag/v4.141.1), which makes two changes:\n\n- Standalone releases and Docker images now bundle Node.js 24.22.1, which includes the upstream Brotli fix.\n- The request body parsers now set `inflate: false`, so code-server responds `415 Unsupported Media Type` to any request with a compressed body (`br`, `gzip`, or `deflate`) instead of decompressing it. This does not affect normal use: browsers and code-server's own clients never send compressed request bodies.\n\nInstallations from npm run on the system Node.js rather than a bundled runtime. Upgrading to 4.141.1 and later closes the unauthenticated request path described above, but the Brotli decoder in Node.js itself stays vulnerable to other inputs until Node.js is upgraded to 24.22.1 or later (22.23.4 or 26.12.1 on other release lines).\n\n### Workarounds\n\nConfigure a reverse proxy or WAF in front of code-server to reject requests whose `Content-Encoding` header contains `br`, compared case-insensitively. This includes multi-value headers such as `gzip, br`. For example, in nginx:\n\n```nginx\nif ($http_content_encoding ~* \"br\") { return 415; }\n```\n\nAlternatively, bind code-server to `127.0.0.1` and reach it only through SSH port forwarding or another authenticated tunnel until an application can upgrade.\n\n### Resources\n\n- https://nodejs.org/en/blog/vulnerability/october-2026-security-releases\n- https://github.com/coder/code-server/commit/777c493a9b3230a31f6a6cac5fe8ae510ace4fe7\n- https://github.com/coder/code-server/releases/tag/v4.141.1",
+      "published": "2026-12-29T23:22:19Z",
+      "updated": "2026-12-29T23:22:22Z",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:code-server"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+        "https://github.com/coder/code-server/security/advisories/GHSA-gcvg-jpfh-4xm8",
+        "https://github.com/coder/code-server/commit/777c493a9b3230a31f6a6cac5fe8ae510ace4fe7",
+        "https://github.com/coder/code-server/releases/tag/v4.141.1",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+        "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "nodejs",
+        "nginx",
+        "brotli"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 47.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 16.2,
+        "unauth_network": 5,
+        "rce": 5
       },
       "ai_analysis": ""
     },
@@ -102899,6 +102953,69 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-x524-jrqf-vwq6",
+      "aliases": [],
+      "title": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
+      "description": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution.\n\nAny code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected.\n\nPatching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety does not help either, because the decoder runs in native code through JNI.\n\n### Patches\n\nFixed in Brotli4j 1.24.0, which syncs the vendored sources to Brotli 1.2.1. Upgrade brotli4j and every native-* artifact you ship to 1.24.0 or later. If you import brotli4j-bom, bump the BOM.\n\n### Workarounds\n\nNone within Brotli4j. Until you can upgrade, do not decompress Brotli data from untrusted sources. For HTTP stacks, remove br from the accepted Content-Encoding values.\n\n### References\n\n- https://nvd.nist.gov/vuln/detail/CVE-2026-111497\n- https://github.com/google/brotli/releases/tag/v1.2.1\n- https://github.com/google/brotli/commit/b418fa81\n- https://github.com/hyperxpro/Brotli4j/pull/273",
+      "published": "2026-12-29T23:20:38Z",
+      "updated": "2026-12-29T23:20:43Z",
+      "cvss": 9.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [
+        "maven:com.aayushatharva.brotli4j:brotli4j",
+        "maven:com.aayushatharva.brotli4j:all",
+        "maven:com.aayushatharva.brotli4j:native-linux-x86_64",
+        "maven:com.aayushatharva.brotli4j:native-linux-aarch64",
+        "maven:com.aayushatharva.brotli4j:native-linux-armv7",
+        "maven:com.aayushatharva.brotli4j:native-linux-ppc64le",
+        "maven:com.aayushatharva.brotli4j:native-linux-riscv64",
+        "maven:com.aayushatharva.brotli4j:native-linux-s390x",
+        "maven:com.aayushatharva.brotli4j:native-osx-x86_64",
+        "maven:com.aayushatharva.brotli4j:native-osx-aarch64",
+        "maven:com.aayushatharva.brotli4j:native-windows-x86_64",
+        "maven:com.aayushatharva.brotli4j:native-windows-aarch64"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-x524-jrqf-vwq6",
+        "https://github.com/hyperxpro/Brotli4j/security/advisories/GHSA-x524-jrqf-vwq6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+        "https://github.com/hyperxpro/Brotli4j/pull/273",
+        "https://github.com/google/brotli/commit/b418fa81",
+        "https://github.com/google/brotli/releases/tag/v1.2.1"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "brotli"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 42.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.4,
+        "unauth_network": 5,
+        "rce": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-143046",
       "aliases": [],
       "title": "",
@@ -104462,6 +104579,59 @@
         "cvss": 16.2,
         "unauth_network": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-jc59-wq3q-r794",
+      "aliases": [],
+      "title": "@coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "description": "### Summary\n\nThis advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths.\n\n**Request bodies.** `src/node/orpc/server.ts` registers `express.json()` and `express.urlencoded()` as global middleware ahead of authentication. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed through the Node.js Brotli decoder before Xum checks credentials. All three products run this server: `xum server` from npm, the Docker image (on `0.0.0.0:3000`), and the desktop app (on `127.0.0.1`).\n\n**Responses.** Xum connects to MCP servers, OAuth endpoints and model provider base URLs with Node.js `fetch`, which decodes a `Content-Encoding: br` response through the same decoder. A malicious or compromised server can answer with crafted Brotli data. This path exists in every product, but only the desktop app cannot close it with a Node.js upgrade: it runs on Electron 44.5.1, which bundles Node.js 24.21.0.\n\nA crafted Brotli stream can corrupt decoder memory and may lead to code execution.\n\nIn 0.31.0 and earlier, the Docker image bundles an affected Node.js (0.31.0 ships Node.js 22.23.3).\n\n> **Note:** The desktop app binds its server to `127.0.0.1` by default. `Content-Encoding` is not a CORS-safelisted request header, so a web page needs a successful CORS preflight to send it cross-origin, and Xum does not grant preflights from other origins; web pages therefore cannot easily reach the request-body path on a default desktop install. Server deployments that are reachable over a network are exposed. Researchers have demonstrated code execution against an official Node.js build, though not reliably on every attempt. It has not been reproduced against Xum. A failed attempt is likely to crash the Xum process.\n\n### Impact\n\nAn unauthenticated attacker who can reach a Xum server over the network, or who controls a server that Xum connects to, may be able to run code as the operating system user that runs Xum. That gives access to the user's projects, workspaces, agent sessions, and stored provider keys and credentials. Where code execution does not succeed, the attacker can still crash the process.\n\n### Patches\n\nFixed in Xum 0.31.1 for the request-body path and the Docker image, in 0.32.0 for responses, and in 0.32.1 for the desktop app's bundled runtime.\n\n0.31.1:\n\n- The request body parsers now set `inflate: false`, so Xum responds `415 Unsupported Media Type` to any request with a compressed body (`br`, `gzip`, or `deflate`) instead of decompressing it. This closes the request-body path in all three products, including the desktop app. It does not affect normal use: browsers and Xum's own clients never send compressed request bodies.\n- The `ghcr.io/coder/mux` Docker image bundles Node.js 22.23.4, and its build fails on a Node.js release affected by CVE-2026-111497.\n- The CLI prints a warning at startup on an affected Node.js release, and `engines.node` is raised to `^22.23.4 || ^24.22.1 || >=26.12.1`.\n\n0.32.0:\n\n- Outbound requests no longer ask for Brotli, and a response with `Content-Encoding: br` is refused before it reaches the decoder. The guard is active on any affected Node.js and turns itself off once the runtime has the fix. It covers Xum's own `fetch` calls and the MCP and OAuth clients; the Vertex AI sign-in flow uses a separate HTTP client that only talks to Google's endpoints and is not covered.\n\n0.32.1:\n- The desktop app moves to Electron 44.10.0, which bundles Node.js 24.22.1 with the upstream Brotli fix. Desktop users should update to 0.32.1 or later.\n\nInstallations from npm (`@coder/xum`, or the legacy `mux` package) run on the system Node.js. Upgrading Xum closes the paths described above, but the Brotli decoder in Node.js itself stays vulnerable to other inputs until Node.js is upgraded to 22.23.4, 24.22.1, 26.12.1 or later.\n\n### Workarounds\n\nDo not expose the Xum server port to untrusted networks. Configure a reverse proxy or WAF in front of Xum to reject requests whose `Content-Encoding` header contains `br`, compared case-insensitively. For example, in nginx:\n\n```nginx\nif ($http_content_encoding ~* \"br\") { return 415; }\n```\n\nA reverse proxy does not protect against Brotli responses from servers Xum connects to. Until consuming applications can upgrade, connect Xum only to trusted MCP servers, OAuth providers and model providers.\n\n### Resources\n\n- https://nodejs.org/en/blog/vulnerability/october-2026-security-releases\n- https://github.com/coder/xum/pull/7359\n- https://github.com/coder/xum/pull/7374\n- https://github.com/coder/xum/issues/7358\n- https://github.com/coder/xum/releases/tag/v0.31.1\n- https://github.com/coder/xum/releases/tag/v0.32.0\n- https://github.com/coder/xum/pull/7684\n- https://github.com/coder/xum/releases/tag/v0.32.1",
+      "published": "2026-12-29T23:23:51Z",
+      "updated": "2026-12-29T23:23:55Z",
+      "cvss": 8.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:@coder/xum",
+        "npm:mux"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+        "https://github.com/coder/xum/security/advisories/GHSA-jc59-wq3q-r794",
+        "https://github.com/coder/xum/issues/7358",
+        "https://github.com/coder/xum/pull/7359",
+        "https://github.com/coder/xum/pull/7374",
+        "https://github.com/coder/xum/pull/7684"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "nginx",
+        "brotli"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 42.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 16.2,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -113084,6 +113254,114 @@
       "score_breakdown": {
         "popularity": 30,
         "cvss": 11.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161292",
+      "aliases": [
+        "GHSA-6pgf-8pq2-6hv6"
+      ],
+      "title": "Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "description": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which adds `forge.pbe.maxIterations` (default 1,000,000).\n\n### Details\nThree places read an iteration count from the data and pass it to pure-JavaScript key derivation without an upper bound:\n\n- PKCS#12 MAC verification (`lib/pkcs12.js`): the count is read with `parseInt()` and can be any length. A positive INTEGER of 129 or more bytes is read as `Infinity`, which passed the `>= 1` check added in 1.4.1 (GHSA-jc66-7q78-782g), and the key derivation loop never ends. The MAC key is derived before the MAC is compared, so the file doesn't need to match the application's password.\n- PBES2 (`lib/pbe.js`, `getCipherForPBES2`): up to 2^31-1 iterations of PBKDF2, which runs in pure JavaScript on this path even in Node.js.\n- PKCS#12 PBE (`lib/pbe.js`, `getCipherForPKCS12PBE`): up to 2^31-1 iterations, run twice (key and IV).\n\nThese are reached by `pkcs12.pkcs12FromAsn1()` (MAC and encrypted bags), `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for \"ENCRYPTED PRIVATE KEY\" PEM. In our tests a million PBKDF2-HMAC-SHA256 iterations take about 5 s, so 2^31-1 iterations take hours, and the event loop is blocked for all of it.\n\nnode-forge 1.4.5 adds `forge.pbe.maxIterations`, default 1,000,000, and rejects larger counts read from PKCS#12 MACs and PBES2 / PKCS#12 PBE parameters before any key derivation. PKCS#12 MAC counts above 2^53-1 are always rejected. Counts chosen when encrypting are not limited. Files from common tools use far fewer iterations (OpenSSL 3 and forge default to 2048); applications that need more can raise the setting.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nDon't parse PKCS#12 files or encrypted private keys from untrusted sources, or parse them in a worker or child process with a time limit. Checking the iteration counts before calling forge requires parsing the ASN.1 yourself.\n\n### Related\n- GHSA-jc66-7q78-782g / CVE-2026-118782 (PKCS#12 iteration counts below 1, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-jc66-7q78-782g\n\n### Proof of concept\n    var forge = require('node-forge');\n    // PKCS#12 with only a MAC; replace the MAC iteration count with a\n    // 129-byte positive INTEGER (read as Infinity)\n    var pfx = forge.pkcs12.toPkcs12Asn1(null, null, 'pw',\n      {count: 1, generateLocalKeyId: false});\n    pfx.value[2].value[2].value =\n      forge.util.hexToBytes('7f' + new Array(129).join('ff'));\n    var der = forge.asn1.toDer(pfx).getBytes();   // 205 bytes\n    forge.pkcs12.pkcs12FromAsn1(forge.asn1.fromDer(der), false, 'any');\n    // 1.4.4 and earlier: never returns\n    // 1.4.5: throws \"PKCS#12 MAC iteration count is too large.\"\n\nRegression tests in tests/unit/pkcs12.js (\"GHSA-6pgf-8pq2-6hv6 iteration count limits\").\n\nThe submitted PoC is in tests/pocs/ghsa-6pgf-8pq2-6hv6.js.\n\n### Impact\nApplications that load PKCS#12 (.p12/.pfx) files or encrypted PKCS#8 private keys they receive, such as uploaded certificates and keys, can have their process blocked indefinitely by a file of a few hundred bytes. No password or authentication is needed. There is no confidentiality or integrity impact.",
+      "published": "2026-12-29T23:34:25Z",
+      "updated": "2026-12-29T23:34:29Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:node-forge"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6pgf-8pq2-6hv6",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161292",
+        "https://github.com/digitalbazaar/forge/commit/3b567c26cdc34539b2d7cc21e8f330bc90e767c6",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00724,
+      "epss_percentile": 0.55751,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161304",
+      "aliases": [
+        "GHSA-fmgx-xj44-xhxr"
+      ],
+      "title": "Forge: RSA public-key operations accept keys of any size",
+      "description": "### Summary\nRSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate with a 2048-bit modulus and a 65537-bit public exponent (11 KB) blocked the event loop for about 2 seconds, and larger keys for minutes. Fixed in node-forge 1.4.5, which applies OpenSSL's limits.\n\n### Details\nEvery RSA public-key operation in `lib/rsa.js` computes `x.modPow(e, n)` in pure JavaScript. The time grows linearly with the number of bits in the public exponent `e` and roughly quadratically with the size of the modulus `n`. Neither was limited: `pki.publicKeyFromAsn1()`, `pki.certificateFromAsn1()` and `pki.setRsaPublicKey()` accept any values, and `verify()` and `encrypt()` used them as given.\n\nThe keys are often attacker-controlled:\n- `pki.verifyCertificateChain()` verifies each certificate's signature with the public key of the next certificate in the supplied chain, or with the certificate's own key when it is self-issued, before deciding whether the chain is trusted. The work is done even though the chain is rejected afterwards.\n- `forge.tls` verifies the peer's certificate chain during the handshake: in a client, and in a server with `verifyClient` enabled.\n- `csr.verify()` verifies a CSR with the key it contains.\n\nMeasured on Node.js 24 with a 2048-bit modulus, one signature check took 0.1 s with a 4096-bit exponent, 0.45 s with 16384 bits, and 1.8 s with 65537 bits (an 11 KB certificate). The cost keeps growing with the input size: a 1 MB certificate blocks for minutes.\n\nnode-forge 1.4.5 applies OpenSSL's limits to public-key operations: a modulus of at most 16384 bits, and a public exponent less than the modulus and of at most 64 bits when the modulus is larger than 3072 bits. Keys outside them throw an `Error`; in certificate chain verification the certificate fails with \"Certificate signature is invalid.\", and a TLS client fails the handshake with a `bad_certificate` alert. OpenSSL, and so Node.js `crypto`, already refuses these keys.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nCheck the size of RSA public keys before verifying with them or encrypting to them (for example, `key.n.bitLength() <= 16384` and `key.e.bitLength() <= 64`), including the keys of every certificate in a chain before calling `pki.verifyCertificateChain()`. There is no workaround for `forge.tls`.\n\n### Related\n- OpenSSL's limits: `rsa_ossl_public_encrypt()` and `rsa_ossl_public_decrypt()` in https://github.com/openssl/openssl/blob/master/crypto/rsa/rsa_ossl.c\n\n### Proof of concept\n    var forge = require('node-forge');\n    var BigInteger = forge.jsbn.BigInteger;\n    var keys = forge.pki.rsa.generateKeyPair(2048);\n    // a public exponent of 65537 bits (2^65536 + 1)\n    var e = BigInteger.ONE.shiftLeft(65536).add(BigInteger.ONE);\n    var key = forge.pki.setRsaPublicKey(keys.publicKey.n, e);\n    var signature = '\\x00' + new Array(256).join('\\x01');\n    console.time('verify');\n    try {\n      key.verify('0123456789abcdef0123', signature);\n    } catch(e) {\n      console.log(e.message);\n    }\n    console.timeEnd('verify');\n    // 1.4.4 and earlier: \"Encryption block is invalid.\" after about 1.8 s\n    // 1.4.5: \"Invalid RSA public key; the public exponent is too large\n    //   for the modulus.\" at once\n\nThe same key in an intermediate certificate makes pki.verifyCertificateChain() take the same time before rejecting the chain.\n\nRegression tests in tests/unit/rsa.js (\"should limit RSA public key sizes\") and tests/unit/tls.js (\"should fail if the server key is rejected\").\n\nThe submitted PoC is in tests/pocs/ghsa-fmgx-xj44-xhxr.js.\n\n### Impact\nApplications that verify certificate chains, certificates or CSRs from untrusted sources with node-forge, or that use `forge.tls` (client, or server with client certificate verification), can have their event loop blocked by a single certificate whose RSA key has a very large public exponent or modulus: seconds for tens of kilobytes, minutes for larger input. No key, trust or authentication is needed. There is no confidentiality or integrity impact.",
+      "published": "2026-12-29T23:30:19Z",
+      "updated": "2026-12-29T23:30:22Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:node-forge"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-fmgx-xj44-xhxr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161304",
+        "https://github.com/digitalbazaar/forge/commit/9884633e68ff7f665153d7441db0a00133c110d8",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-fmgx-xj44-xhxr"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00477,
+      "epss_percentile": 0.42486,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 41.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 15.0,
+        "unauth_network": 5,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -156248,6 +156526,60 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-fqv4-87wh-p5jg",
+      "aliases": [],
+      "title": "blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "description": "### Summary\n\nThis advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder.\n\nAgent-controlled data reaches the decoder on two paths:\n\n- The OTLP ingestion routes `POST /api/otlp/v1/traces` and `POST /api/otlp/v1/logs` decompress protobuf request bodies (`Content-Type: application/x-protobuf`) according to the `Content-Encoding` header. When the header contains `br`, `internal/api/src/routes/otlp/convert.ts` passes the body to `brotliDecompressSync` from `node:zlib`. `/v1/traces` accepts an agent invocation token or deployment token, and `/v1/logs` accepts a deployment token. blink-server injects a non-expiring deployment token into every agent container it starts (`BLINK_DEPLOYMENT_TOKEN`), so any code running inside an agent can reach both routes.\n- blink-server uses Node.js `fetch` to deliver chat messages and proxied webhook requests to agent containers. `fetch` transparently decompresses any response that carries `Content-Encoding: br` through the same decoder, so an agent can return a crafted Brotli stream without presenting a token.\n\nA crafted Brotli stream can corrupt decoder memory and may lead to code execution in the blink-server process.\n\nThe `ghcr.io/coder/blink-server` Docker images bundle their own Node.js runtime. In 0.1.5 and earlier, that runtime is affected (0.1.5 ships Node.js 22.23.2).\n\n> **Note:** Exploitation requires the ability to run code inside a Blink agent, for example by deploying a malicious agent, compromising an existing one, or using prompt injection to make an agent run attacker-chosen code. Researchers have demonstrated code execution against an official Node.js build, though not reliably on every attempt. It has not been reproduced against blink-server. A failed attempt is likely to crash the blink-server process.\n\n### Impact\n\nAn attacker who can run code inside a Blink agent, or who otherwise obtains an agent token, may be able to run code as the user that runs blink-server. That gives access to blink-server's configuration, database credentials, and the secrets of every agent it manages. The default Docker deployment mounts the host Docker socket into the blink-server container so it can start agent containers, so code execution in blink-server can lead to control of the Docker host. Where code execution does not succeed, the attacker can still crash the process.\n\n### Patches\n\nFixed in blink-server 0.1.6. The Docker images `ghcr.io/coder/blink-server:blink-server-0.1.6` and `ghcr.io/coder/blink-server:latest` bundle Node.js 22.23.4, which includes the upstream Brotli fix. blink-server's own code is unchanged; the fix is the runtime upgrade.\n\nInstallations from npm run on the system Node.js rather than a bundled runtime. Because `0.1.6` contains no code change, upgrading the blink-server npm package does not fix these installations. They remain affected until Node.js is upgraded to 22.23.4, 24.22.1 or 26.12.1 or later (depending on the release line).\n\nInstallations that run blink-server on Bun are affected on Bun 1.4.3 and earlier, which bundle the same vulnerable decoder. Upgrade Bun to 1.4.4 or later.\n\n### Workarounds\n\nConfigure a reverse proxy or WAF in front of blink-server to reject requests to `/api/otlp/` whose `Content-Encoding` header contains `br`, compared case-insensitively. For example, in nginx:\n\n```nginx\nlocation /api/otlp/ {\n    if ($http_content_encoding ~* \"br\") { return 415; }\n    proxy_pass http://blink-server;\n}\n```\n\nThis does not affect normal telemetry: the bundled OpenTelemetry collector and the Blink agent SDK never send Brotli-compressed bodies. It is only a partial mitigation. Agents prefer reaching blink-server directly over the Docker host network rather than through the access URL, which bypasses the proxy, and responses from agents to blink-server do not pass through it at all. Upgrading is the only complete fix.\n\n### Resources\n\n- https://nodejs.org/en/blog/vulnerability/october-2026-security-releases\n- https://github.com/coder/blink/pull/314\n- https://github.com/coder/blink/commit/37ff31936d5430b15c0eefd03ac66092181ffa92\n- https://github.com/coder/blink/releases/tag/blink-server-0.1.6",
+      "published": "2026-12-29T23:26:50Z",
+      "updated": "2026-12-29T23:26:53Z",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:blink-server"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+        "https://github.com/coder/blink/security/advisories/GHSA-fqv4-87wh-p5jg",
+        "https://github.com/coder/blink/pull/314",
+        "https://github.com/coder/blink/commit/37ff31936d5430b15c0eefd03ac66092181ffa92",
+        "https://github.com/coder/blink/releases/tag/blink-server-0.1.6",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "nodejs",
+        "nginx",
+        "zlib",
+        "brotli",
+        "protobuf"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 36.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 15.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-146838",
       "aliases": [],
       "title": "",
@@ -171244,28 +171576,23 @@
     },
     {
       "id": "CVE-2026-162048",
-      "aliases": [
-        "GHSA-qxp6-2fh7-hvwj"
-      ],
-      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
-      "description": "### Summary\n\nIn `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`.\n\n### Where\n\n- `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92)\n- `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L95-L97)\n\nSame code in 8.0.0 through 8.1.3 and main. tar 7.x has no `codecStream`.\n\n### PoC\n\nA service built on the README's `fetch` example (`extract({ input: (await fetch(url)).body, cwd })`) and an upload service that awaits `extract({ input, cwd })` inside try/catch. The origin or client sends a 20-file gzipped tar, all but the last 8 bytes, then resets the connection. Scripts and full output: https://gist.github.com/DicksonWu654/0ce689a576ba25579cbbe8b24264d9e5\n\nOutput from my run (trimmed), npm tar 8.1.2 in `node:24`:\n\n```\n===== B. ATTACK: README fetch example, origin sends all but 8 bytes then RST\nGET /import -> HTTP 000\nhealth after: curl exit 7 (connection refused)\nTypeError [ERR_INVALID_STATE]: Invalid state: Controller is already closed\nservice: EXITED status=1\n===== C. CONTROL: complete bodies\n[server] upload #1: extracted OK\nserver: ALIVE\n[service] import: extracted OK\nservice: ALIVE\n===== F. RATE: 10 attacks each\nupload input=web: exited 7/10\nupload input=node: exited 7/10\n```\n\nIt's a race on the last `'data'` event, so not every try kills it, but repeating the request does. An uncompressed tar with the same reset is rejected and handled.\n\n### Impact\n\nOne unauthenticated request (about 3 KB for an upload) stops any service that extracts gzip archives from a network stream with the documented API and default options.\n\n### Fix\n\nReturn early in the `'data'` handler once the stream is finished, the same as `'end'`:\n\n```diff\n   stream.on('data', (chunk: Uint8Array) => {\n+    if (done) return\n     first?.(chunk)\n```\nReported by Dickson Wu (SEAL & CertiK).",
-      "published": "2026-12-29T20:14:48Z",
-      "updated": "2026-12-29T20:14:51Z",
+      "aliases": [],
+      "title": "",
+      "description": "node-tar is a tar archive manipulation library for Node.js. From 8.0.0 until 8.1.5, codecStream in src/server/codecs.ts can receive a zlib data event in its 'data' handler after an input error has closed the output controller and destroyed the zlib stream. The handler calls enqueue() without checking the done state, causing ERR_INVALID_STATE to escape the extract() promise and terminate a service processing a truncated gzip archive. This issue is fixed in version 8.1.5.",
+      "published": "2026-12-29T18:19:23.053",
+      "updated": "2026-12-29T23:18:12.387",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
       "severity": "high",
       "cpes": [],
-      "packages": [
-        "npm:tar"
-      ],
+      "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
-        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qxp6-2fh7-hvwj",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-162048",
-        "https://github.com/isaacs/node-tar/commit/96a6d96fea97e3f0d8f69b66a1f7d87834ab1f25",
         "https://gist.github.com/DicksonWu654/0ce689a576ba25579cbbe8b24264d9e5",
-        "https://github.com/isaacs/node-tar/releases/tag/v8.1.5"
+        "https://github.com/isaacs/node-tar/commit/96a6d96fea97e3f0d8f69b66a1f7d87834ab1f25",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.1.5",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qxp6-2fh7-hvwj",
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-qxp6-2fh7-hvwj"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -171276,7 +171603,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -174192,6 +174519,60 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161308",
+      "aliases": [
+        "GHSA-2j99-9xr9-8qvj"
+      ],
+      "title": "Forge: Incomplete PKCS#7 padding validation in RC2 decryption",
+      "description": "### Summary\nRC2 decryption (`forge.rc2`) accepted malformed PKCS#7 padding: only a count larger than the output was rejected, so a zero count, counts larger than a block and mismatched padding bytes were accepted, and up to 255 bytes of plaintext could be silently removed. This affects encrypted private keys and PKCS#12 files that use RC2. The fix for GHSA-2vgq-wchc-25w7 in 1.4.1 covered AES and DES only. Fixed in node-forge 1.4.5.\n\n### Details\nRC2 is not a `forge.cipher` algorithm and has its own PKCS#7 unpadding in `finish()` in `lib/rc2.js`. GHSA-2vgq-wchc-25w7 (node-forge 1.4.1) fixed the unpadding in `lib/cipherModes.js`, used by AES and DES, but not this copy. It read the last decrypted byte as the padding count and rejected it only if it was larger than the output. It did not reject a count of 0 or a count larger than the 8-byte block, and did not check that every padding byte equals the count, as PKCS#7 (RFC 5652 section 6.3) requires.\n\nThe code is reached by:\n- `pki.decryptPrivateKeyInfo()` and `pki.decryptRsaPrivateKey()` for PKCS#8 `ENCRYPTED PRIVATE KEY` data using `pbewithSHAAnd40BitRC2-CBC`;\n- `pki.decryptRsaPrivateKey()` for legacy OpenSSL PEM keys with `DEK-Info: RC2-40-CBC`, `RC2-64-CBC` or `RC2-128-CBC`;\n- `pkcs12.pkcs12FromAsn1()` for encrypted SafeContents and shrouded key bags using `pbewithSHAAnd40BitRC2-CBC`;\n- direct use of `forge.rc2.createDecryptionCipher()` and `forge.rc2.startDecrypting()`.\n\nCBC without a MAC does not provide integrity: an attacker who can modify ciphertext can already change the plaintext. The effect of this bug is that malformed ciphertext is accepted as valid, and that flipping one byte of the second-to-last ciphertext block, without the key, removes up to 255 trailing bytes of plaintext. Encrypted PKCS#8 and PEM keys have no MAC; in PKCS#12 files the MAC, when present, detects the change first. Where the plaintext is DER, a truncation usually also makes parsing fail.\n\nThe fix applies the same check as AES and DES: a count from 1 to the block size, and every padding byte equal to the count. Data with other padding schemes that only use the last byte as the count (ANSI X.923, ISO 10126) now fails to decrypt with default unpadding; pass a padding function to `finish()` and remove such padding in application code. The fix does not protect against padding oracle attacks.\n\n### Patches\nFixed in node-forge 1.4.5. RC2 decryption requires valid PKCS#7 padding.\n\n### Workarounds\nEncrypt private keys with PBES2 and AES (the default of `pki.encryptPrivateKeyInfo()`) rather than RC2, and authenticate RC2-encrypted data before decrypting it. Direct `forge.rc2` users can pass a padding function to `finish()` that checks the padding.\n\n### Related\n- RFC 5652, section 6.3 (Content-encryption Process, padding): https://www.rfc-editor.org/rfc/rfc5652#section-6.3\n-GHSA-2vgq-wchc-25w7 / CVE-2026-118776 (the same issue in AES/DES CBC and ECB, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-2vgq-wchc-25w7\n\n### Proof of concept\nEncrypt the plaintext `ABCDEFGHIJKLMNOP` followed by the \"padding\" bytes `00 00 00 00 00 00 00 03` with RC2-CBC without adding padding (`cipher.finish(function() { return true; })`), then decrypt it with default unpadding:\n\n    var d = forge.rc2.createDecryptionCipher(key, 128);\n    d.start(iv);\n    d.update(forge.util.createBuffer(ciphertext));\n    d.finish();\n    // 1.4.4: true, output \"ABCDEFGHIJKLMNOP\\0\\0\\0\\0\\0\"\n    // 1.4.5: false\n\nPadding bytes `10 10 10 10 10 10 10 10` (count 16) decrypted to `ABCDEFGH` on 1.4.4. An encrypted PKCS#8 key (`pbewithSHAAnd40BitRC2-CBC`) whose padding is zero bytes followed by a count larger than the block size is returned by `pki.decryptPrivateKeyInfo()` on 1.4.4 and rejected (null) on 1.4.5. Regression tests are in tests/unit/rc2.js (\"PKCS#7 padding checks\").\n\nThe submitted PoC is in tests/pocs/ghsa-2j99-9xr9-8qvj.js.\n\n### Impact\nApplications that use node-forge to decrypt RC2-encrypted data that an attacker can modify are affected: encrypted PKCS#8 or legacy PEM private keys using RC2, PKCS#12 files using RC2-40 (the default certificate encryption of `openssl pkcs12 -export` before OpenSSL 3.0) without a MAC, and direct `forge.rc2` users. Malformed ciphertext is accepted, and an attacker without the key can remove up to 255 bytes from the end of the plaintext. AES and DES decryption are not affected since 1.4.1.",
+      "published": "2026-12-29T23:29:42Z",
+      "updated": "2026-12-29T23:29:45Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [
+        "npm:node-forge"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-2j99-9xr9-8qvj",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-2j99-9xr9-8qvj",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161308",
+        "https://github.com/digitalbazaar/forge/commit/ea4ac83f50b61e4f46cdb2aaba459ee179f4dbe0",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-2j99-9xr9-8qvj"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0023,
+      "epss_percentile": 0.14028,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 33.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 7.4,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-153059",
       "aliases": [],
       "title": "",
@@ -175330,16 +175711,26 @@
     },
     {
       "id": "CVE-2026-162188",
-      "aliases": [],
-      "title": "",
+      "aliases": [
+        "GHSA-49pp-h3pg-v763"
+      ],
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
       "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. Prior to stable exporter version 1.48.0 and log exporter version 0.24.0, OTLP trace, metric, and log conversion code can place invalid UTF-8 strings into protobuf string fields without normalization. In a network-facing trace configuration, unauthenticated request metadata such as User-Agent can supply malformed bytes through OpenTelemetry HTTP instrumentation, and the trace converter writes the value to AnyValue.StringValue before proto.Marshal validates it. Corresponding raw-string conversions expose the same serialization mechanism for metric and log data. A single malformed value causes marshaling of the entire request to fail, so the BatchSpanProcessor discards clean spans sharing the batch and repeated malformed requests can cause continuing telemetry loss. The confirmed impact is loss of affected export batches; application requests continue, later clean batches can succeed, and no collector compromise or data disclosure is established. This issue is fixed in stable exporter version 1.48.0 and log exporter version 0.24.0.",
       "published": "2026-12-29T21:18:46.353",
-      "updated": "2026-12-29T21:18:46.353",
+      "updated": "2026-12-29T23:18:18.903",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
       "cpes": [],
-      "packages": [],
+      "packages": [
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+        "go:go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
+      ],
       "vendor_products": [],
       "references": [
         "https://github.com/open-telemetry/opentelemetry-go/commit/273e786fe2aae64cda7146a280a780677d53fb46",
@@ -175347,7 +175738,10 @@
         "https://github.com/open-telemetry/opentelemetry-go/releases/tag/exporters/otlp/otlplog/otlploggrpc/v0.24.0",
         "https://github.com/open-telemetry/opentelemetry-go/releases/tag/exporters/otlp/otlptrace/otlptracehttp/v1.48.0",
         "https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.48.0",
-        "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-49pp-h3pg-v763"
+        "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-49pp-h3pg-v763",
+        "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-49pp-h3pg-v763",
+        "https://github.com/advisories/GHSA-49pp-h3pg-v763",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-162188"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -175358,7 +175752,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "nvd"
+        "nvd",
+        "ghsa"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -351137,6 +351532,57 @@
         "popularity": 10,
         "cvss": 5.0,
         "exploit_ref": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-663w-cv8g-jj2p",
+      "aliases": [],
+      "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+      "description": "### Summary\n\nBun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources.\n\nBun 1.4.4 updates brotli to 1.2.1, which contains the fix.\n\nThis is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026.\n\n### Details\n\nThe bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0.\n\nThese Bun APIs pass data to the decoder:\n\n- `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application connects to can therefore send data to the decoder.\n- `node:zlib`, including `brotliDecompress`, `brotliDecompressSync` and `createBrotliDecompress`.\n- `DecompressionStream`, with the `brotli` format.\n\nExecutables built with `bun build --compile` embed the Bun runtime. An executable built with an affected version stays affected until it is rebuilt.\n\n### Impact\n\nAn attacker who can supply brotli data to an affected API can cause an out-of-bounds write in the Bun process. For `fetch`, this includes a malicious server, and an attacker in the network path of an unencrypted connection.\n\nThe brotli project states that the bug permits remote code execution. We have not tested an attack against Bun, so we do not know how the impact in Bun compares with the impact in other software. Treat this as a remote code execution risk.\n\n### Patches\n\nUpgrade to Bun 1.4.4, and rebuild any `bun build --compile` executables with it.\n\nBun 1.4.4 updates brotli from 1.2.0 to 1.2.1 (#46392). Invalid data now fails with the new decoder error `BROTLI_DECODER_ERROR_FORMAT_BLOCK_SWITCH`.\n\n### Workarounds\n\nThere is no process-wide workaround for affected versions.\n\n- Pass `decompress: false` to `fetch`. Bun then does not send `Accept-Encoding: br` and does not decode the response. This applies only to that request.\n- Do not pass untrusted data to the brotli APIs in `node:zlib` or to `DecompressionStream` with the `brotli` format.\n\n### References\n\n- https://github.com/oven-sh/bun/pull/46392\n- brotli 1.2.1: https://github.com/google/brotli/releases/tag/v1.2.1\n- Node.js October 2026 security releases: https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+      "published": "2026-12-29T23:16:53Z",
+      "updated": "2026-12-29T23:16:56Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "high",
+      "cpes": [],
+      "packages": [
+        "npm:bun"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+        "https://github.com/oven-sh/bun/security/advisories/GHSA-663w-cv8g-jj2p",
+        "https://github.com/oven-sh/bun/pull/46392",
+        "https://github.com/google/brotli/releases/tag/v1.2.1",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+        "https://github.com/advisories/GHSA-663w-cv8g-jj2p"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T23:37:32.858144+00:00",
+      "matched": [
+        "zlib",
+        "zstd"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 19.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "rce": 5
       },
       "ai_analysis": ""
     },
