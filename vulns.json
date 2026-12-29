@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:07:46.652592+00:00",
+  "generated_at": "2026-12-29T13:37:36.456427+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -86963,6 +86963,64 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-128180",
+      "aliases": [],
+      "title": "",
+      "description": "Use after free in Windows Maps allows an authorized attacker to elevate privileges locally.",
+      "published": "2026-12-08T18:21:00.873",
+      "updated": "2026-12-29T13:36:40.450",
+      "cvss": 7.0,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "microsoft:windows_10_1607",
+        "microsoft:windows_10_1809",
+        "microsoft:windows_10_21h2",
+        "microsoft:windows_10_22h2",
+        "microsoft:windows_11_23h2",
+        "microsoft:windows_11_24h2",
+        "microsoft:windows_11_25h2",
+        "microsoft:windows_11_26h1",
+        "microsoft:windows_11_26h2",
+        "microsoft:windows_server_2016",
+        "microsoft:windows_server_2019",
+        "microsoft:windows_server_2022",
+        "microsoft:windows_server_2025"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128180"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00307,
+      "epss_percentile": 0.24611,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T13:37:36.456427+00:00",
+      "matched": [
+        "windows"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 44.0,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 14.0,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-144774",
       "aliases": [],
       "title": "OpenAirInterface oai-cn5g-amf NAS Nssai.cpp Decode out-of-bounds",
@@ -142314,7 +142372,7 @@
       "title": "FFmpeg 0.11 through 9.1 Heap Out-of-Bounds Access via colormatrix Filter Odd-Height YUV420P Frames",
       "description": "FFmpeg 0.11 through 9.1 contains a heap out-of-bounds read and write vulnerability in the YUV420P processing of the colormatrix filter in libavfilter/vf_colormatrix.c that handles luma lines in pairs without checking that the second line of the last pair exists. Attackers who supply YUV420P video with an odd height to the colormatrix filter can make it read a luma line outside the input frame and write a line outside the output frame, crashing the process or corrupting heap memory.",
       "published": "2026-12-29T12:37:18.785Z",
-      "updated": "2026-12-29T12:37:18.785Z",
+      "updated": "2026-12-29T13:18:14.373",
       "cvss": 8.5,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "severity": "high",
@@ -142338,7 +142396,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -142362,7 +142421,7 @@
       "title": "FFmpeg 3.1 through 9.1 Heap Out-of-Bounds Access via fieldhint Filter Odd-Height Planes",
       "description": "FFmpeg 3.1 through 9.1 contains a heap out-of-bounds read and write vulnerability in filter_frame() in libavfilter/vf_fieldhint.c that copies the bottom field using a line count rounded up for odd plane heights, processing one line past the end of the plane. Attackers who supply video with an odd plane height to the fieldhint filter can make it read a line outside the input frame and write a line outside the output frame, crashing the process or corrupting heap memory.",
       "published": "2026-12-29T12:37:21.821Z",
-      "updated": "2026-12-29T12:37:21.821Z",
+      "updated": "2026-12-29T13:18:14.570",
       "cvss": 8.5,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "severity": "high",
@@ -142386,7 +142445,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -170748,7 +170808,7 @@
       "title": "FFmpeg 2.1 through 9.1 Heap Out-of-Bounds Read via phase Filter Negative Line Size",
       "description": "FFmpeg 2.1 through 9.1 contains a heap out-of-bounds read vulnerability in the plane analysis of the phase filter (libavfilter/phase_template.c in current versions) that ends its row loop by comparing pointers computed from the signed line size, a comparison that stays true for frames one or two lines high with a negative line size. Attackers who supply such vertically flipped video to the phase filter in an analyzing mode, including the default, can make it read backwards past the start of the frame buffer until the process crashes.",
       "published": "2026-12-29T12:37:10.356Z",
-      "updated": "2026-12-29T12:37:10.356Z",
+      "updated": "2026-12-29T13:18:13.797",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
       "severity": "medium",
@@ -170772,7 +170832,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -170796,7 +170857,7 @@
       "title": "FFmpeg 3.4 through 9.1 Heap Out-of-Bounds Read via tinterlace Filter Low-Pass Filtering of Short Frames",
       "description": "FFmpeg 3.4 through 9.1 contains a heap out-of-bounds read vulnerability in copy_picture_field() in libavfilter/vf_tinterlace.c that skips the check for a missing line below whenever the line above is also missing. Attackers who supply video only one to three lines high to the tinterlace filter with vertical low-pass filtering enabled can make it read past the last line of a plane, crashing the process or leaking adjacent heap memory into the output frame.",
       "published": "2026-12-29T12:37:13.584Z",
-      "updated": "2026-12-29T12:37:13.584Z",
+      "updated": "2026-12-29T13:18:13.990",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
       "severity": "medium",
@@ -170820,7 +170881,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -170844,7 +170906,7 @@
       "title": "FFmpeg through 9.1 Heap Out-of-Bounds Read via yadif Filter One-Line Chroma Planes",
       "description": "FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in filter_slice() in libavfilter/vf_yadif.c that interpolates a plane only one line high from neighboring lines that do not exist, because only the luma dimensions are checked against the 3x3 minimum. Attackers who supply YUV410P video three or four lines high to the yadif filter can make it read outside the chroma planes, crashing the process or leaking adjacent heap memory into the output frame.",
       "published": "2026-12-29T12:37:16.245Z",
-      "updated": "2026-12-29T12:37:16.245Z",
+      "updated": "2026-12-29T13:18:14.183",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N",
       "severity": "medium",
@@ -170868,7 +170930,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -179333,7 +179396,7 @@
       "title": "",
       "description": "REDCELL before 0.23.0 contains a missing authentication vulnerability in the operator approval flow that allows tool container code to approve read-only mode exits by spoofing operator messages. Attackers can publish an Allow message with role operator to the passwordless Redis chat channel, raising the run to full mode while logs attribute it to the operator.",
       "published": "2026-12-29T12:19:25.830",
-      "updated": "2026-12-29T12:19:25.830",
+      "updated": "2026-12-29T13:18:12.060",
       "cvss": 6.0,
       "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -179347,7 +179410,8 @@
         "https://github.com/martian56/redcell/commit/5975fc410d5727a3e0319882db6fe799f79406b0",
         "https://github.com/martian56/redcell/releases/tag/v0.23.0",
         "https://github.com/martian56/redcell/security/advisories/GHSA-vfjj-c88x-8p3p",
-        "https://www.vulncheck.com/advisories/redcell-before-0.23.0-operator-approval-bypass-via-unauthenticated-redis-chat-channel"
+        "https://www.vulncheck.com/advisories/redcell-before-0.23.0-operator-approval-bypass-via-unauthenticated-redis-chat-channel",
+        "https://github.com/martian56/redcell/security/advisories/GHSA-vfjj-c88x-8p3p"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -346363,6 +346427,126 @@
         "aws"
       ],
       "match_type": "status",
+      "tier": null,
+      "score": 10.0,
+      "level": "low",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "MOZ-CA-2111744",
+      "aliases": [],
+      "title": "SDAIA: Delayed disclosure of Tamkeen Technologies Point-in-Time Audit report",
+      "description": "Mozilla CA Program に報告された認証局事案（CA Certificate Compliance、状態 UNCONFIRMED）。分類: ",
+      "published": "2026-12-29T13:11:35Z",
+      "updated": "2026-12-29T13:11:35Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2111744"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "mozilla-ca"
+      ],
+      "category": "pki",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T13:37:36.456427+00:00",
+      "matched": [
+        "pki"
+      ],
+      "match_type": "pki",
+      "tier": null,
+      "score": 10.0,
+      "level": "low",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "MOZ-CA-2111746",
+      "aliases": [],
+      "title": "SDAIA: Delayed follow-up audit for Tamkeen Technologies",
+      "description": "Mozilla CA Program に報告された認証局事案（CA Certificate Compliance、状態 UNCONFIRMED）。分類: ",
+      "published": "2026-12-29T13:14:42Z",
+      "updated": "2026-12-29T13:14:42Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2111746"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "mozilla-ca"
+      ],
+      "category": "pki",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T13:37:36.456427+00:00",
+      "matched": [
+        "pki"
+      ],
+      "match_type": "pki",
+      "tier": null,
+      "score": 10.0,
+      "level": "low",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
+      "id": "MOZ-CA-2111747",
+      "aliases": [],
+      "title": "SDAIA: Delayed public reporting of two audit incidents involving Tamkeen Technologies",
+      "description": "Mozilla CA Program に報告された認証局事案（CA Certificate Compliance、状態 UNCONFIRMED）。分類: ",
+      "published": "2026-12-29T13:17:48Z",
+      "updated": "2026-12-29T13:17:48Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://bugzilla.mozilla.org/show_bug.cgi?id=2111747"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "mozilla-ca"
+      ],
+      "category": "pki",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T13:37:36.456427+00:00",
+      "matched": [
+        "pki"
+      ],
+      "match_type": "pki",
       "tier": null,
       "score": 10.0,
       "level": "low",
