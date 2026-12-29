@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T08:37:31.865573+00:00",
+  "generated_at": "2026-12-29T09:07:37.179814+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -176804,6 +176804,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-158640",
+      "aliases": [],
+      "title": "Heap off-by-one buffer overflow in psycopg2 parse_hex()",
+      "description": "Heap off-by-one overflow in hexadecimal bytea decoding psycopg2 2.9.12, commit 3a6d9d6d, contains an off-by-one heap overflow in parse_hex(). Hexadecimal bytea values are routed to this function by typecast_BINARY_cast() (psycopg/typecast_binary.c:108-126), registered for PostgreSQL type OID 17 (psycopg/typecast_builtins.c:13,49). parse_hex() allocates (sizein - 2) >> 1 bytes but writes a high nibble through *po = c << 4 before confirming that a corresponding low nibble exists (psycopg/typecast_binary.c:182-212). With 2n+1 hex digits, this writes at bufout[n] after allocating only n bytes.The vulnerability is reachable through an ordinary database fetch. PQgetvalue() and PQgetlength() provide the server response directly to the registered caster, and a value beginning with \\\\x is sent to parse_hex(). The source itself states that this function is called \"upon database response\" (psycopg/typecast_binary.c:197-200). A malicious endpoint can therefore advertise a bytea column and return an odd-length value such as \\\\xABC, causing a one-byte out-of-bounds write whose high nibble is attacker-controlled.",
+      "published": "2026-12-29T08:59:21.259Z",
+      "updated": "2026-12-29T08:59:21.259Z",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/AU:Y/R:A/V:C/RE:M/U:Amber",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "psycopg psycopg2",
+        "psycopg2"
+      ],
+      "references": [
+        "https://github.com/psycopg/psycopg2/commit/f98014a46a1e34f024ebd6134d1d87b77490c500",
+        "https://github.com/psycopg/psycopg2/blob/master/NEWS"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T09:07:37.179814+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 31.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.6
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-159430",
       "aliases": [],
       "title": "",
@@ -197097,6 +197144,56 @@
       "first_seen": "2026-12-18T14:07:30.361404+00:00",
       "matched": [
         "django"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 23.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 4.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-134929",
+      "aliases": [],
+      "title": "Use-after-free vulnerability in QNetworkAccessManager impacts Qt",
+      "description": "Use-after-free vulnerability in the Qt Brotli decompression of HTTP responses of the QNetworkAccessManager",
+      "published": "2026-12-29T08:29:05.757Z",
+      "updated": "2026-12-29T08:29:05.757Z",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/RE:L/U:Green",
+      "severity": "low",
+      "cpes": [
+        "qt:qt",
+        "qt:qtbase"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "qt Qt"
+      ],
+      "references": [
+        "https://www.qt.io/security-advisories?search=CVE-2026-134929",
+        "https://codereview.qt-project.org/c/qt/qtbase/+/783415"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T09:07:37.179814+00:00",
+      "matched": [
+        "brotli"
       ],
       "match_type": "keyword",
       "tier": 2,
