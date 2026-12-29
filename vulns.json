@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T18:37:30.642387+00:00",
+  "generated_at": "2026-12-29T19:07:28.758639+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -19913,6 +19913,58 @@
         "unauth_network": 5,
         "rce": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161211",
+      "aliases": [],
+      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "description": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.",
+      "published": "2026-12-28T22:19:27.943",
+      "updated": "2026-12-29T18:52:52.550",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Validator Nu.Validator"
+      ],
+      "references": [
+        "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1",
+        "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671",
+        "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba",
+        "https://github.com/validator/validator/releases/tag/26.12.22",
+        "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-29",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.02955,
+      "epss_percentile": 0.87987,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T18:37:30.642387+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 55.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -43203,7 +43255,7 @@
       "title": "",
       "description": "Relative path traversal in Windows Admin Center allows an authorized attacker to elevate privileges over a network.",
       "published": "2026-12-15T20:20:58.363",
-      "updated": "2026-12-29T17:33:36.420",
+      "updated": "2026-12-29T18:52:02.770",
       "cvss": 8.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -43240,6 +43292,56 @@
         "popularity": 30,
         "cvss": 17.6,
         "epss": 0.3
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-52728",
+      "aliases": [],
+      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "description": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.",
+      "published": "2026-12-23T19:18:30.897",
+      "updated": "2026-12-29T18:53:07.387",
+      "cvss": 8.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "pluginsGLPI GenericObject"
+      ],
+      "references": [
+        "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md",
+        "https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6",
+        "https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.15",
+        "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-29",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00685,
+      "epss_percentile": 0.54233,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T18:37:30.642387+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 47.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 17.8,
+        "kev": 20,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -117975,52 +118077,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-52728",
-      "aliases": [],
-      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "pluginsGLPI GenericObject"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-29",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00685,
-      "epss_percentile": 0.54233,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T18:37:30.642387+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 40.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "JP-jpcert-at260042",
       "aliases": [
         "CVE-2026-139968",
@@ -140620,6 +140676,60 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161317",
+      "aliases": [
+        "GHSA-fx9c-v7fv-x2gr"
+      ],
+      "title": "Forge: X.509 name constraints bypass via directoryName string types",
+      "description": "### Summary\n`pki.verifyCertificateChain()` compared directoryName attribute values without decoding them by their ASN.1 string type, so a name in a UniversalString, or a non-ASCII name in a BMPString or TeletexString, never matched a name constraint for the same name in a UTF8String, and was not excluded. URIs with a backslash in the authority were also checked against a different host than WHATWG URL parsers read. Fixed in node-forge 1.4.5.\n\n### Details\nSince 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks certificate names against name constraints, and names that can't be evaluated are meant to fail closed. directoryName values were compared after whitespace and case normalization, but without decoding them by string type: node-forge keeps UTF8String and UniversalString values as encoded bytes, while BMPString values are decoded when parsed. As a result:\n\n- A subject attribute such as `O=Evil` encoded as a UniversalString (UCS-4) never matched an excluded subtree `O=Evil` encoded as a UTF8String, so the excluded name was accepted. A component that decodes UniversalString then reads `O=Evil`.\n- A non-ASCII value such as `O=Évil` in a BMPString or TeletexString never matched the same value in a UTF8String constraint. node-forge itself reads the BMPString value as `Évil`.\n- The commonName of an end-entity certificate was checked as a host name only if its raw value looked like one, so `evil.com` as a UniversalString was not checked against dNSName constraints.\n- The host of a uniformResourceIdentifier was taken after the last `@` in the authority, so `http://evil.com\\@good.com/` was checked as `good.com`, while WHATWG URL parsers (for example `new URL()` in Node.js and browsers) read the host `evil.com`. Percent-encoded hosts and tabs or newlines have the same effect.\n\nValid names in other string types were also wrongly rejected under permitted subtrees (for example `O=Café` as a BMPString).\n\nThe fix decodes UTF8String, BMPString and UniversalString values to characters, and reads other string types as one byte per character (Latin-1, as OpenSSL does for TeletexString), before comparing names and before the commonName host name check. Values that aren't valid for their type, and URIs whose authority contains a backslash, a space, control or non-ASCII characters, or whose host contains `%`, are treated as names that can't be checked: when the chain has name constraints of that type, verification fails with `unsupported_certificate`.\n\n### Patches\nFixed in node-forge 1.4.5. A `verify` callback can still override the error.\n\n### Workarounds\nReject, in a `verify` callback, certificates whose subject attributes have a `valueTagClass` other than UTF8String (12), PrintableString (19) or IA5String (22), or whose subjectAltName URIs contain `\\`, `%` or characters outside printable ASCII, when the chain has name constraints.\n\n### Related\n- RFC 5280, section 4.2.1.10 (Name Constraints) and section 7.1 (Internationalized Names in Distinguished Names): https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.10\n- WHATWG URL Standard (host parsing): https://url.spec.whatwg.org/#host-parsing\n- GHSA-3cc4-3294-vgjf / CVE-2026-125336 (nameConstraints not enforced, fixed in 1.4.3): https://github.com/digitalbazaar/forge/security/advisories/GHSA-3cc4-3294-vgjf\n\n### Proof of concept\nAn intermediate CA with nameConstraints excluding the directoryName `O=Evil` (UTF8String) issues a leaf with the subject `O=Evil, CN=x`, where `O` is encoded as a UniversalString (tag 28, `00 00 00 45 00 00 00 76 ...`). Then:\n\n    pki.verifyCertificateChain(caStore, [leaf, intermediate]);\n    // 1.4.3-1.4.4: true\n    // 1.4.5: throws \"Certificate subject name is excluded by a name\n    //   constraint.\" (bad_certificate)\n\nThe same happens with `O=Évil` in a BMPString against an excluded `O=Évil` UTF8String, and with a uniformResourceIdentifier `http://evil.com\\@good.com/` against an excluded `evil.com` (1.4.5: unsupported_certificate). Regression tests are in tests/unit/x509.js (\"should compare directoryNames of different string types\", \"should fail closed on URIs that URL parsers read differently\").\n\n### Impact\nApplications that use node-forge 1.4.3 or 1.4.4 to verify certificate chains (`pki.verifyCertificateChain()`, including TLS peer verification in `forge.tls`) that include a CA with directoryName or uniformResourceIdentifier name constraints are affected. The holder of that CA's private key can issue certificates with names the constraints exclude (and, for URIs, names outside the permitted subtrees) that node-forge accepts, when the application, or another component that reads the certificate, decodes the name differently from how node-forge compared it. dNSName, rfc822Name and iPAddress constraints, and ASCII directoryName values in UTF8String, PrintableString or IA5String, are not affected.",
+      "published": "2026-12-29T18:38:17Z",
+      "updated": "2026-12-29T18:38:19Z",
+      "cvss": 5.9,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "npm:node-forge"
+      ],
+      "vendor_products": [],
+      "references": [
+        "https://github.com/advisories/GHSA-fx9c-v7fv-x2gr",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-fx9c-v7fv-x2gr",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161317",
+        "https://github.com/digitalbazaar/forge/commit/f83026aa68130c22a1e43eff5c7dedd3d8480229",
+        "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
+        "https://github.com/advisories/GHSA-fx9c-v7fv-x2gr"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00281,
+      "epss_percentile": 0.21312,
+      "x_mentions": null,
+      "sources": [
+        "ghsa"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T19:07:28.758639+00:00",
+      "matched": [
+        "openssl"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 37.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 11.8,
+        "unauth_network": 5,
+        "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-150649",
       "aliases": [],
       "title": "",
@@ -158298,51 +158408,6 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 14.4
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161211",
-      "aliases": [],
-      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "description": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Validator Nu.Validator"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-29",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02955,
-      "epss_percentile": 0.87987,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T18:37:30.642387+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -190241,22 +190306,28 @@
     },
     {
       "id": "CVE-2026-161312",
-      "aliases": [],
-      "title": "",
-      "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.4.5, forge.form.serialize() follows inherited properties while building its result from bracketed or dotted form field names. A page using the forge.all browser bundle and jQuery can have Object.prototype or Object modified when attacker-controlled HTML contributes a field name containing proto or constructor[prototype], allowing inherited authorization-like flags or methods to be changed and page logic or availability to be affected. This issue is fixed in version 1.4.5.",
-      "published": "2026-12-28T23:18:35.640",
-      "updated": "2026-12-29T16:19:59.440",
+      "aliases": [
+        "GHSA-c2f4-jhh5-6jxf"
+      ],
+      "title": "Forge: Prototype pollution in forge.form.serialize() via form field names",
+      "description": "### Summary\n`forge.form.serialize()` built its result object from form field names without own-property checks, so a field named `__proto__[x]` or `constructor[prototype][x]` set `x` on `Object.prototype`. Someone who can add a named input to a form that a page serializes with `forge.form` can change the page's application logic. Fixed in node-forge 1.4.5.\n\n### Details\n`forge.form.serialize(form, sep, dict)` (`lib/form.js`) turns each field name into a path, split on the separator (default `.`) and on square brackets, and walks the result object along it. `_addField()` tested `if(obj[name])` and descended with `obj = obj[name]`, which follow inherited properties, and looked up names in the `dict` argument with `in`. As a result:\n\n- `__proto__[x]`, `__proto__.x` or `a[__proto__][x]` set `x` on `Object.prototype`;\n- `constructor[prototype][x]` reached `Object.prototype` through `Object`, and `constructor[x]` set `x` on `Object`;\n- a `dict` entry mapping a name to `__proto__` did the same.\n\nWith an HTML `<input form=\"ID\" name=\"__proto__[isAdmin]\" value=\"true\">` placed anywhere on the page, the input joins the form with that ID, and after serialization every object inherits `isAdmin === \"true\"`. This needs no script execution, only the ability to add an element with a chosen name, for example through user content that a sanitizer allows to contain `<input>`.\n\n`forge.form` requires jQuery and is only part of the `forge.all` browser bundle (`lib/index.all.js`); `require('node-forge')` and `dist/forge.min.js` do not include it. This is the same class of issue as GHSA-6wvx-3r32-xmcg in `forge.http`.\n\nThe fix uses own-property checks for the result object and the `dict` argument, and ignores the rest of a field name from a `__proto__` segment on. Field names such as `constructor` or `toString` are now stored as ordinary keys of the result.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nDon't use `forge.form.serialize()` on forms that can contain elements from untrusted content, or remove inputs whose names contain `__proto__`, `constructor` or `prototype` before serializing.\n\n### Related\n- CWE-1321: https://cwe.mitre.org/data/definitions/1321.html\n- HTML `form` attribute (form-associated elements): https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fae-form\n-GHSA-6wvx-3r32-xmcg / CVE-2026-118777 (prototype pollution in `forge.http` cookie handling, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-6wvx-3r32-xmcg\n\n### Proof of concept\nOn a page that loads jQuery and the forge.all bundle:\n\n    <form id=\"profile\"><input name=\"display[name]\" value=\"alice\"></form>\n    <input form=\"profile\" type=\"hidden\" name=\"__proto__[isAdmin]\" value=\"true\">\n\n    forge.form.serialize($('#profile'));\n    ({}).isAdmin;\n    // 1.4.4 and earlier: \"true\"\n    // 1.4.5: undefined\n\nThe same happens with the names `__proto__.isAdmin` and `constructor[prototype][isAdmin]`. Regression tests are in tests/security/ghsa-c2f4-jhh5-6jxf.js.\n\n### Impact\nWeb pages that use `forge.form.serialize()` from the node-forge `forge.all` browser bundle are affected when someone else can add a named input to the serialized form, for example through HTML injection that can't run script or through user-defined field names. They can add string properties to `Object.prototype` (and `Object`), which changes checks such as `if(user.isAdmin)` on every object in the page, or replace `Object.prototype` methods and break the page. Applications that use `require('node-forge')` or `dist/forge.min.js` don't include `forge.form` and are not affected.",
+      "published": "2026-12-29T18:48:06Z",
+      "updated": "2026-12-29T18:48:10Z",
       "cvss": 4.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
       "severity": "medium",
       "cpes": [],
-      "packages": [],
+      "packages": [
+        "npm:node-forge"
+      ],
       "vendor_products": [],
       "references": [
+        "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161312",
         "https://github.com/digitalbazaar/forge/commit/f09d93d12d43709382d452dca5be7300fc2400ad",
         "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf",
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf"
+        "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -190267,7 +190338,7 @@
       "epss_percentile": 0.30731,
       "x_mentions": null,
       "sources": [
-        "nvd"
+        "ghsa"
       ],
       "category": "vuln",
       "resolved_at": "",
