@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:37:30.826642+00:00",
+  "generated_at": "2026-12-30T14:07:33.007204+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -343548,6 +343548,51 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-29T16:37:36.282780+00:00",
+      "matched": [
+        "linux-kernel"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 21.0,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-161750",
+      "aliases": [],
+      "title": "io_uring/rsrc: fix accounting for cloned buffers with huge pages",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nio_uring/rsrc: fix accounting for cloned buffers with huge pages\n\nCompound pages in registered buffers are accounted per ring, tracked in\nctx->hpage_acct and charged when a ring takes its first reference to a\ngiven page. Cloning a buffer takes that reference in the destination ring\nwithout charging for it, and io_buffer_unmap() only uncharges when it\ndrops the last reference to the buffer itself. Those two don't line up\nonce a ring drops its last reference to a compound page without also\nbeing the last user of the buffer, and the charge for it never gets\ndropped.\n\nCharge compound pages on clone when they're new to the destination ring,\nand uncharge them on unmap whenever the ring's reference count for the\npage drops to zero, regardless of whether it's the last user of the\nbuffer. Regular pages are only charged by the registering ring, so those\nstill get uncharged by whoever releases the buffer last.\n\n[axboe: split from original patch, and correct commit message, there is\n no double un-accounting here, just a leak of the accounting]",
+      "published": "2026-12-30T13:47:08.499Z",
+      "updated": "2026-12-30T13:47:08.499Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Linux Linux"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/3c1a5691ec291f7141fddcde879257639b9ced7f",
+        "https://git.kernel.org/stable/c/efde156d91ba123f5db61b2b47ca94a5dd29c945"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T14:07:33.007204+00:00",
       "matched": [
         "linux-kernel"
       ],
