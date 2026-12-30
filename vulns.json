@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:37:52.888868+00:00",
+  "generated_at": "2026-12-30T17:07:33.039799+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -34392,6 +34392,55 @@
         "unauth_network": 5,
         "exploit_ref": 5,
         "epss": 0.0
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-71999",
+      "aliases": [],
+      "title": "Robustel M1200 before 5.3.7 Unauthenticated OS Command Injection via Login Username",
+      "description": "Robustel M1200 firmware before 5.3.7 contains an OS command injection vulnerability in the /weblogin endpoint that allows unauthenticated remote attackers to execute arbitrary commands as root. When username validation or authentication fails, weblogin.lua concatenates the original, unvalidated username parameter into a double-quoted argument of a /usr/bin/black_box command run through os.execute, where shell command substitution remains active. Attackers can send a login request with a username containing $(...) command substitution to execute commands in the root nginx process.",
+      "published": "2026-12-30T16:32:58.324Z",
+      "updated": "2026-12-30T16:32:58.324Z",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Robustel M1200"
+      ],
+      "references": [
+        "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download",
+        "https://support.robustel.com/portal/en/kb/vulnerability-reports",
+        "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-unauthenticated-os-command-injection-via-login-username"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T17:07:33.039799+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 49.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 18.6,
+        "unauth_network": 5,
+        "rce": 5
       },
       "ai_analysis": ""
     },
@@ -139937,6 +139986,62 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-145443",
+      "aliases": [],
+      "title": "",
+      "description": "An information disclosure issue was addressed with improved state management. This issue is fixed in HomeView Software Version 27.3.1, Safari 27.3.1, iOS 27.3.1 and iPadOS 27.3.1, macOS Golden Gate 27.3.1, visionOS 27.3.1. A website may be able to determine a user's IP address with Private Relay turned on.",
+      "published": "2026-12-21T21:18:02.633",
+      "updated": "2026-12-30T17:04:47.247",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:homeview_software",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150281",
+        "https://support.apple.com/en-us/150285",
+        "https://support.apple.com/en-us/150292",
+        "https://support.apple.com/en-us/150293",
+        "https://support.apple.com/en-us/150294"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01067,
+      "epss_percentile": 0.66722,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T17:07:33.039799+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 38.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-119875",
       "aliases": [],
       "title": "",
@@ -168110,6 +168215,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-71998",
+      "aliases": [],
+      "title": "Robustel M1200 before 5.3.7 Authenticated Stack-based Buffer Overflow DoS via get_call_records",
+      "description": "Robustel M1200 firmware before 5.3.7 contains a stack-based buffer overflow vulnerability in the /ajax/get_call_records handler that allows authenticated attackers to cause a denial of service. The c_web_get_call_records function in roscgi.so copies the filter_msg parameter into a 680-byte stack buffer with unbounded strcat calls, and its length check rejects long values only when they also match a shell injection blacklist. Attackers can send a long alphanumeric filter_msg value to overflow the buffer, corrupt the stack, and crash the nginx worker, and can repeat the request to keep the web interface unavailable.",
+      "published": "2026-12-30T16:32:30.080Z",
+      "updated": "2026-12-30T16:32:30.080Z",
+      "cvss": 6.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Robustel M1200"
+      ],
+      "references": [
+        "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download",
+        "https://support.robustel.com/portal/en/kb/vulnerability-reports",
+        "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-authenticated-stack-based-buffer-overflow-dos-via-get-call-records"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T17:07:33.039799+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 34.8,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 13.8
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-143947",
       "aliases": [],
       "title": "",
@@ -190613,18 +190765,16 @@
     {
       "id": "CVE-2026-21818",
       "aliases": [],
-      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "title": "",
       "description": "HCL BigFix Service Management is affected by an Information Disclosure vulnerability via verbose error pages generated when the NGINX API server crashes under high-load conditions, which could allow an attacker to observe unhandled server responses, enabling the exposure of internal server details, technical configurations, or sensitive application information.",
-      "published": "2026-12-30T15:45:26.737Z",
+      "published": "2026-12-30T16:19:28.123",
       "updated": "2026-12-30T16:19:28.123",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "HCL Software HCL BigFix Service Management"
-      ],
+      "vendor_products": [],
       "references": [
         "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
       ],
@@ -190637,7 +190787,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -190659,18 +190808,16 @@
     {
       "id": "CVE-2026-21799",
       "aliases": [],
-      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "title": "",
       "description": "HCL BigFix Service Management is affected by a Security Misconfiguration vulnerability involving duplicate or unnecessary HTTP response headers configured at both the NGINX and Keycloak layers, which could allow an attacker to inspect redundant header values in application responses, enabling inconsistent security policy enforcement or minor information disclosure.",
-      "published": "2026-12-30T15:42:51.690Z",
+      "published": "2026-12-30T16:19:27.637",
       "updated": "2026-12-30T16:19:27.637",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "HCL Software HCL BigFix Service Management"
-      ],
+      "vendor_products": [],
       "references": [
         "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
       ],
@@ -190683,7 +190830,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
@@ -196922,18 +197068,16 @@
     {
       "id": "CVE-2026-56598",
       "aliases": [],
-      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "title": "",
       "description": "HCL BigFix Service Management is affected by a Vulnerable and Outdated Components vulnerability due to its use of outdated third-party libraries (DOMPurify 3.4.8, Quill 1.3.7, Axios 1.20.0, jQuery 3.7.1, Moment.js 2.30.1, and React-DOM 18.3.1), which could allow a remote attacker to submit crafted DOM clobbering payloads, unsanitized input, malicious redirect URLs, or specially crafted date strings, enabling Cross-Site Scripting (XSS), Server-Side Request Forgery (SSRF), credential leakage, or Regular Expression Denial of Service (ReDoS).",
-      "published": "2026-12-30T15:34:22.108Z",
+      "published": "2026-12-30T16:19:30.433",
       "updated": "2026-12-30T16:19:30.433",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "HCL Software HCL BigFix Service Management"
-      ],
+      "vendor_products": [],
       "references": [
         "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
       ],
@@ -196946,7 +197090,6 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org",
         "nvd"
       ],
       "category": "vuln",
