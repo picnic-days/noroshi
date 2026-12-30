@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:07:37.716587+00:00",
+  "generated_at": "2026-12-30T16:37:52.888868+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -26219,7 +26219,7 @@
       "title": "python-textile before 4.0.7 ReDoS via noteRef() Bracket Parsing",
       "description": "python-textile (textile) before version 4.0.7 contains a regular expression denial of service vulnerability in the noteRef() function where an unbounded language attribute pattern causes catastrophic backtracking when processing unclosed bracket characters. An unauthenticated attacker can submit a small Textile markup input consisting only of repeated '[' characters through the default textile.textile() parsing pipeline to consume CPU resources for seconds to minutes per request, exhausting worker processes and denying service to other application users.",
       "published": "2026-12-30T15:42:57.584Z",
-      "updated": "2026-12-30T15:44:30.084Z",
+      "updated": "2026-12-30T16:19:27.283",
       "cvss": 8.7,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "severity": "high",
@@ -26244,7 +26244,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -190192,6 +190193,67 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-162344",
+      "aliases": [],
+      "title": "Rsyslog: rsyslog: gtls permitexpiredcerts accepts expired certs from unknown issuers",
+      "description": "A flaw was found in the rsyslog GnuTLS (gtls) netstream driver. When streamDriver.permitExpiredCerts is set to on or warn, validation stopped after detecting an expired certificate and skipped further checks, so expired certificates from unknown issuers (and revoked ones) could be accepted. An attacker who can present such a certificate may impersonate a permitted peer for log delivery or cause a forwarding client to trust a wrong TLS peer. x509/fingerprint and the ossl driver are not affected. permitExpiredCerts has been off by default since 8.2012.0.",
+      "published": "2026-12-30T16:07:39.216Z",
+      "updated": "2026-12-30T16:19:19.153",
+      "cvss": 4.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "severity": "medium",
+      "cpes": [
+        "enterprise_linux:10",
+        "rhel_els:6",
+        "rhel_els:7",
+        "enterprise_linux:8",
+        "enterprise_linux:9"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat Enterprise Linux 10",
+        "rsyslog",
+        "Red Hat Red Hat Enterprise Linux 6",
+        "rsyslog7",
+        "Red Hat Red Hat Enterprise Linux 7",
+        "Red Hat Red Hat Enterprise Linux 8",
+        "Red Hat Red Hat Enterprise Linux 9"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-162344",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2609238",
+        "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-x9jx-f564-pv6h"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:37:52.888868+00:00",
+      "matched": [
+        "gnutls"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 28.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 9.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-120770",
       "aliases": [],
       "title": "",
@@ -190554,7 +190616,7 @@
       "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
       "description": "HCL BigFix Service Management is affected by an Information Disclosure vulnerability via verbose error pages generated when the NGINX API server crashes under high-load conditions, which could allow an attacker to observe unhandled server responses, enabling the exposure of internal server details, technical configurations, or sensitive application information.",
       "published": "2026-12-30T15:45:26.737Z",
-      "updated": "2026-12-30T15:45:26.737Z",
+      "updated": "2026-12-30T16:19:28.123",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
       "severity": "low",
@@ -190575,7 +190637,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -190599,7 +190662,7 @@
       "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
       "description": "HCL BigFix Service Management is affected by a Security Misconfiguration vulnerability involving duplicate or unnecessary HTTP response headers configured at both the NGINX and Keycloak layers, which could allow an attacker to inspect redundant header values in application responses, enabling inconsistent security policy enforcement or minor information disclosure.",
       "published": "2026-12-30T15:42:51.690Z",
-      "updated": "2026-12-30T15:42:51.690Z",
+      "updated": "2026-12-30T16:19:27.637",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
       "severity": "low",
@@ -190620,7 +190683,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
@@ -193192,7 +193256,7 @@
       "title": "",
       "description": "SQLite 3.55.0 contains an uncontrolled recursion vulnerability in sqlite3ExprCodeGeneratedColumn() in src/expr.c that allows attackers to exhaust the stack by bypassing expression depth limits. Attackers can supply a database file or SQL defining chained VIRTUAL generated columns wrapping deeply nested function calls to crash the host process.",
       "published": "2026-12-30T12:19:30.797",
-      "updated": "2026-12-30T12:19:31.087",
+      "updated": "2026-12-30T16:19:19.840",
       "cvss": 6.8,
       "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -193204,7 +193268,8 @@
         "https://github.com/sqlite/sqlite/commit/318e80e8f8a1c16476597e17ad268405f91e638c",
         "https://sqlite.org/bugs/forumpost/2026-12-29T19:00:38Z",
         "https://sqlite.org/src/info/a920708e936e798a",
-        "https://www.vulncheck.com/advisories/sqlite-3.55.0-stack-exhaustion-via-nested-generated-column-expressions"
+        "https://www.vulncheck.com/advisories/sqlite-3.55.0-stack-exhaustion-via-nested-generated-column-expressions",
+        "https://sqlite.org/bugs/forumpost/2026-12-29T19:00:38Z"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -196860,7 +196925,7 @@
       "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
       "description": "HCL BigFix Service Management is affected by a Vulnerable and Outdated Components vulnerability due to its use of outdated third-party libraries (DOMPurify 3.4.8, Quill 1.3.7, Axios 1.20.0, jQuery 3.7.1, Moment.js 2.30.1, and React-DOM 18.3.1), which could allow a remote attacker to submit crafted DOM clobbering payloads, unsanitized input, malicious redirect URLs, or specially crafted date strings, enabling Cross-Site Scripting (XSS), Server-Side Request Forgery (SSRF), credential leakage, or Regular Expression Denial of Service (ReDoS).",
       "published": "2026-12-30T15:34:22.108Z",
-      "updated": "2026-12-30T15:34:22.108Z",
+      "updated": "2026-12-30T16:19:30.433",
       "cvss": 3.7,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "severity": "low",
@@ -196881,7 +196946,8 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "cve.org",
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
