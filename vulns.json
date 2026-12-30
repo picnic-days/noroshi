@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:37:36.472321+00:00",
+  "generated_at": "2026-12-30T16:07:37.716587+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -11570,6 +11570,64 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161211",
+      "aliases": [
+        "GHSA-h42g-x9f9-rgvr"
+      ],
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "description": "### Impact\n\nWhen the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read.\n\nThe service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs.\n\nThe Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the `nu.validator:validator` Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them — but `unparsed-text()` still reads local files there.\n\nThe command-line checker (`vnu`, or `java -jar vnu.jar`) isn’t affected by itself: Its `--schema` option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to `SimpleDocumentValidator`, is affected the same way.\n\n### Patches\n\nFixed in 26.12.22. The service now uses only the schemas it preloads at startup (from its presets file, and the built-in checkers), and reports “Only built-in schemas are supported.” for any other schema URL (cf8fa88594). And the bundled jing no longer includes Schematron support at all (d604c23c94), so the CLI’s `--schema` option no longer takes Schematron schemas either. Saxon itself is no longer bundled, or declared as a dependency (f180e4c48f).\n\nThe fixed version isn’t on Maven Central yet, since a limit on how much a project can release there per month is blocking it. Until it is, use the `vnu.jar` from the [GitHub release](https://github.com/validator/validator/releases/tag/latest) instead of the `nu.validator:validator` artifact — or apply the workaround below.\n\n### Workarounds\n\nIf you can’t upgrade right away, either don’t expose the checker service to untrusted clients, or have a reverse proxy in front of it reject every request whose `schema` or `preset` parameter is non-empty and isn’t exactly one of the values in the presets file. That has to cover POST bodies as well as query strings: The checker’s form posts both parameters as `multipart/form-data` fields.\n\n### If you run a public instance\n\nTreat a server that’s been reachable this way as possibly compromised. Look in its access logs for `schema` or `preset` values that aren’t from the presets file — bearing in mind that a POST body doesn’t show up in most access logs — and rotate every credential the checker’s user could read. The checker fetches arbitrary URLs by design, so it shouldn’t be able to reach internal services at all.",
+      "published": "2026-12-28T20:30:37Z",
+      "updated": "2026-12-30T15:54:35Z",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [
+        "maven:nu.validator:validator",
+        "npm:vnu-jar"
+      ],
+      "vendor_products": [
+        "Validator Nu.Validator"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+        "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+        "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+        "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671",
+        "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-29",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.06258,
+      "epss_percentile": 0.9396,
+      "x_mentions": null,
+      "sources": [
+        "ghsa",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T18:37:30.642387+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 60.5,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "rce": 5,
+        "kev": 20,
+        "epss": 0.9
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147888",
       "aliases": [],
       "title": "",
@@ -19182,6 +19240,53 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-149566",
+      "aliases": [],
+      "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "description": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Broadcom VMware vCenter"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01263,
+      "epss_percentile": 0.71444,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-17T17:07:29.079209+00:00",
+      "matched": [
+        "esxi"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 55.2,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "rce": 5,
+        "kev": 20,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-141863",
       "aliases": [],
       "title": "",
@@ -19873,61 +19978,6 @@
         "unauth_network": 5,
         "rce": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161211",
-      "aliases": [],
-      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "description": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.",
-      "published": "2026-12-28T22:19:27.943",
-      "updated": "2026-12-30T05:19:36.650",
-      "cvss": 9.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "critical",
-      "cpes": [
-        "validator:the_nu_html_checker"
-      ],
-      "packages": [],
-      "vendor_products": [
-        "Validator Nu.Validator"
-      ],
-      "references": [
-        "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1",
-        "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671",
-        "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba",
-        "https://github.com/validator/validator/releases/tag/26.12.22",
-        "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
-        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-29",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02955,
-      "epss_percentile": 0.87987,
-      "x_mentions": null,
-      "sources": [
-        "nvd",
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T18:37:30.642387+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 55.0,
-      "level": "high",
-      "score_breakdown": {
-        "popularity": 10,
-        "cvss": 19.6,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.4
       },
       "ai_analysis": ""
     },
@@ -26149,6 +26199,56 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-29T17:37:34.288494+00:00",
+      "matched": [
+        "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 52.4,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-162591",
+      "aliases": [],
+      "title": "python-textile before 4.0.7 ReDoS via noteRef() Bracket Parsing",
+      "description": "python-textile (textile) before version 4.0.7 contains a regular expression denial of service vulnerability in the noteRef() function where an unbounded language attribute pattern causes catastrophic backtracking when processing unclosed bracket characters. An unauthenticated attacker can submit a small Textile markup input consisting only of repeated '[' characters through the default textile.textile() parsing pipeline to consume CPU resources for seconds to minutes per request, exhausting worker processes and denying service to other application users.",
+      "published": "2026-12-30T15:42:57.584Z",
+      "updated": "2026-12-30T15:44:30.084Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "textile python-textile"
+      ],
+      "references": [
+        "https://github.com/textile/python-textile/releases/tag/4.0.7",
+        "https://github.com/textile/python-textile/security/advisories/GHSA-jv4p-jwv8-hc7c",
+        "https://github.com/textile/python-textile/commit/f1602335bddf870f04c08ce5c5d15eeef04320cd",
+        "https://pypi.org/project/textile/",
+        "https://www.vulncheck.com/advisories/python-textile-before-4.0.7-redos-via-noteref-bracket-parsing"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
       "matched": [
         "python"
       ],
@@ -71860,55 +71960,6 @@
         "cvss": 9.4,
         "unauth_network": 5,
         "epss": 0.0
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-149566",
-      "aliases": [],
-      "title": "VMware vCenter sendmail authenticated command-injection vulnerability",
-      "description": "VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastructure (vCenter) 3.0: affected (see advisory for remediation)",
-      "published": "2026-12-17T16:55:06.198Z",
-      "updated": "2026-12-17T17:20:29.443",
-      "cvss": 7.2,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-      "severity": "high",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "VMware VMware vCenter",
-        "VMware VMware Cloud Foundation (vCenter)",
-        "VMware VMware Telco Cloud Platform (vCenter)",
-        "VMware VMware Telco Cloud Infrastructure (vCenter)"
-      ],
-      "references": [
-        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
-      ],
-      "exploit_ref": false,
-      "kev": false,
-      "kev_date_added": "",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
-      "x_mentions": null,
-      "sources": [
-        "cve.org",
-        "nvd"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-17T17:07:29.079209+00:00",
-      "matched": [
-        "esxi"
-      ],
-      "match_type": "exact",
-      "tier": 1,
-      "score": 44.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 30,
-        "cvss": 14.4
       },
       "ai_analysis": ""
     },
@@ -163252,6 +163303,51 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160619",
+      "aliases": [],
+      "title": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "description": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PaperCut MF"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.01479,
+      "epss_percentile": 0.75516,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 35.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "rce": 5,
+        "kev": 20,
+        "epss": 0.2
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-146837",
       "aliases": [],
       "title": "",
@@ -163769,6 +163865,186 @@
       "score_breakdown": {
         "popularity": 21.0,
         "cvss": 14.0,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-107105",
+      "aliases": [],
+      "title": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "description": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Trellix Trellix HX Console"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00798,
+      "epss_percentile": 0.58412,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 35.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-13403",
+      "aliases": [],
+      "title": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "description": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Trellix Trellix HX Console"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00679,
+      "epss_percentile": 0.54019,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 35.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-107101",
+      "aliases": [],
+      "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "description": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "Trellix Trellix HX Console"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00808,
+      "epss_percentile": 0.58717,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 35.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-94182",
+      "aliases": [],
+      "title": "PaperCut NG/MF Weak Authentication Vulnerability",
+      "description": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PaperCut PaperCut NG/MF"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0076,
+      "epss_percentile": 0.5711,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 35.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "unauth_network": 5,
+        "kev": 20,
         "epss": 0.1
       },
       "ai_analysis": ""
@@ -185717,6 +185993,94 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-160616",
+      "aliases": [],
+      "title": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "description": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PaperCut PaperCut NG/MF"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.0054,
+      "epss_percentile": 0.46749,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 30.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-160618",
+      "aliases": [],
+      "title": "PaperCut MF External Control of File Name or Path Vulnerability",
+      "description": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PaperCut NG/MF"
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-30",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00613,
+      "epss_percentile": 0.5077,
+      "x_mentions": null,
+      "sources": [
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 30.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "kev": 20,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-147024",
       "aliases": [],
       "title": "",
@@ -190181,6 +190545,96 @@
       "score_breakdown": {
         "popularity": 14.0,
         "cvss": 14.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-21818",
+      "aliases": [],
+      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "description": "HCL BigFix Service Management is affected by an Information Disclosure vulnerability via verbose error pages generated when the NGINX API server crashes under high-load conditions, which could allow an attacker to observe unhandled server responses, enabling the exposure of internal server details, technical configurations, or sensitive application information.",
+      "published": "2026-12-30T15:45:26.737Z",
+      "updated": "2026-12-30T15:45:26.737Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "HCL Software HCL BigFix Service Management"
+      ],
+      "references": [
+        "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 28.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 7.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-21799",
+      "aliases": [],
+      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "description": "HCL BigFix Service Management is affected by a Security Misconfiguration vulnerability involving duplicate or unnecessary HTTP response headers configured at both the NGINX and Keycloak layers, which could allow an attacker to inspect redundant header values in application responses, enabling inconsistent security policy enforcement or minor information disclosure.",
+      "published": "2026-12-30T15:42:51.690Z",
+      "updated": "2026-12-30T15:42:51.690Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:L/I:N/A:L",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "HCL Software HCL BigFix Service Management"
+      ],
+      "references": [
+        "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [
+        "nginx"
+      ],
+      "match_type": "keyword",
+      "tier": 1,
+      "score": 28.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 21.0,
+        "cvss": 7.4
       },
       "ai_analysis": ""
     },
@@ -196388,6 +196842,52 @@
       "first_seen": "2026-12-10T19:42:44.357969+00:00",
       "matched": [
         "dotnet"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 26.4,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 7.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-56598",
+      "aliases": [],
+      "title": "Multiple security vulnerabilities affect HCL BigFix Service Management",
+      "description": "HCL BigFix Service Management is affected by a Vulnerable and Outdated Components vulnerability due to its use of outdated third-party libraries (DOMPurify 3.4.8, Quill 1.3.7, Axios 1.20.0, jQuery 3.7.1, Moment.js 2.30.1, and React-DOM 18.3.1), which could allow a remote attacker to submit crafted DOM clobbering payloads, unsanitized input, malicious redirect URLs, or specially crafted date strings, enabling Cross-Site Scripting (XSS), Server-Side Request Forgery (SSRF), credential leakage, or Regular Expression Denial of Service (ReDoS).",
+      "published": "2026-12-30T15:34:22.108Z",
+      "updated": "2026-12-30T15:34:22.108Z",
+      "cvss": 3.7,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "HCL Software HCL BigFix Service Management"
+      ],
+      "references": [
+        "https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0136265"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-30T16:07:37.716587+00:00",
+      "matched": [
+        "jquery"
       ],
       "match_type": "keyword",
       "tier": 2,
