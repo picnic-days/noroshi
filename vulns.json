@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:07:48.959592+00:00",
+  "generated_at": "2026-12-30T13:37:30.826642+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -154749,7 +154749,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nudp: only quit inuse scan early on identical SO_REUSEPORT sockets\n\nCommit df560056d960 (\"udp: inuse checks can quit early for reuseport\")\noptimized udp_lib_lport_inuse() and udp_lib_lport_inuse2() to return 0\nimmediately upon encountering the first same-UID SO_REUSEPORT socket\nthat matches under wildcard conflict rules.\n\nHowever, a socket that matches under wildcard rules (or shares only a\nrelaxed subset of bind attributes) does not guarantee that the remaining\nsockets in hslot->head or hslot2->head are conflict-free for the new\nsocket. Because IPv4 UDP sockets prepend to the head of the hash chain,\nan unprivileged local user can bind a non-conflicting SO_REUSEPORT\nsocket (e.g., 127.0.0.2:PORT) ahead of another user's exclusive\n127.0.0.1:PORT UDP listener, then bind 0.0.0.0:PORT (returning early on\n127.0.0.2:PORT without reaching the exclusive listener), and finally\nbind 127.0.0.1:PORT at the head of hslot2->head to intercept cross-UID\nUDP datagrams.\n\nOnly take the O(1) early exit when sk and sk2 share the exact same\nconflict domain (sk_family, ipv6_only_sock(), sk_bound_dev_if,\nsk_reuse, and exact receive address via inet_rcv_saddr_equal() with\nmatch_wildcard=false), and continue scanning the hash chain otherwise.\nThis preserves O(1) bind scaling for identical SO_REUSEPORT groups while\npreventing cross-UID conflict checks from being skipped.\n\nThis issue was discovered with an AI-assisted code review tool (ARTIST)\nand reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without\nkernel modifications or error injection; a standalone reproducer is\navailable on request. This revised exact-match fastpath patch was\ncompile-tested with -Werror and checked with checkpatch.pl --strict; it\nhas not yet been runtime-tested against the reproducer or kernel\nselftests.",
       "published": "2026-12-22T14:19:31.040",
-      "updated": "2026-12-23T06:18:09.450",
+      "updated": "2026-12-30T13:18:06.447",
       "cvss": 7.8,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
@@ -154757,8 +154757,11 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/281022dff49536bce046bebcabf1e548cf77ab17",
         "https://git.kernel.org/stable/c/4c12ee54adde78eb77e4ba0e91c2736df3cee6cf",
+        "https://git.kernel.org/stable/c/4fa30d232d00f1a43046fb5ba5c8935e4f78ccda",
         "https://git.kernel.org/stable/c/d77700039d09479f81f0bc8b73002af8ec95d3f7",
+        "https://git.kernel.org/stable/c/d7f433ce85f4542129fcdf26b4f2c8d2d4388e4c",
         "https://git.kernel.org/stable/c/d9a0161cfc6ada586c691a9ada3936c672d37df9"
       ],
       "exploit_ref": false,
@@ -154766,8 +154769,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00179,
+      "epss_percentile": 0.07235,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -154784,7 +154787,8 @@
       "level": "medium",
       "score_breakdown": {
         "popularity": 21.0,
-        "cvss": 15.6
+        "cvss": 15.6,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -308680,7 +308684,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/rmap: avoid reusing batched TLB flush generations\n\nmm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed\ncounter into one atomic_t, and resets both once pending gets large.\nflush_tlb_batched_pending() updates flushed with a cmpxchg() against the\nvalue it read before flushing.\n\nIf the counters get reset and reach that same value again while\nflush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that\nhappened in the meantime are considered flushed. A later zap can then\nskip the flush and leave stale writable TLB entries behind.\n\nUse two separate counters, never reset pending, and let the flusher\nsimply store the pending value it read before flushing. To keep pending\nfrom wrapping around to flushed, pull flushed to pending - 1 once\npending is more than INT_MAX ahead.\n\nPreventing the wrapping is primarily required because\ntry_to_unmap_flush() as called from migration and reclaim code does\n*not* go through flush_tlb_batched_pending(), as it does not iterate\nMMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there\nwould be a problem.\n\nAs the separate counters are no longer read atomically together, we must\nread \"flushed\" before \"pending\" (acquire/release), so a reader can never\npair a just moved-forward \"flushed\" value with an older \"pending\" value.\n\nWe'll leave the barrier() between clearing the PTE and incrementing\n\"pending\" alone for now: it should be a smp_mb__before_atomic(), but\nexisting arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the\nTLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a\nbarrier. This should be cleaned up or documented separately.\n\nAs dup_mm() copies the counters using memcpy() while they can get\nupdated concurrently, a newly forked child could end up with \"flushed\"\nbeing \"pending + 1\" and we could skip a later flush in the child. In\ntheory, this might have been possible before (load tearing), but two\nseparate counters make that easier to trigger. So let's just reset them to\n0 during fork(). Put it into the existing init_tlb_flush_pending() and\nrename the function to make the name better match the wider scope.\n\nNote: if a flusher stalls between reading \"pending\" and storing it,\nwhile \"pending\" advances by an exact multiple of 2^32, the counters\ncould compare equal and we could miss a flush. The same applies to a\nwriter that stalls while moving \"flushed\" forward.\n\nThat is irrelevant in practice: both hold the PTL, so without PREEMPT_RT\nthey cannot get preempted, and wrapping within the ~20s soft lockup and\nRCU stall timeouts would require more than 200 million batched unmaps\nper second on a single mm, which is impossible in practice. Even with\nPREEMPT_RT or long vCPU preemption, we would need minutes of unmap and\nrefault churn while the stalled task stays off the CPU, which is highly\nunlikely and not a realistic attack vector.\n\nThis effectively adds 4 bytes to mm_struct. However, on common 64-bit\nconfigs it fits into the existing padding, leaving the size unchanged.\n\n[ david: use atomic_t instead of atomic64_t, reset counters during fork(),\n         adjust description ]",
       "published": "2026-12-22T14:19:44.713",
-      "updated": "2026-12-22T14:19:44.713",
+      "updated": "2026-12-30T13:18:06.670",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -308689,16 +308693,19 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/1d09331fc5af70f982dfd1038e62aeda242345b6",
+        "https://git.kernel.org/stable/c/227a1db6ad142b31081e56b4f496edf3d19e3332",
         "https://git.kernel.org/stable/c/40e0fcedf9c39c3a4a0100323c101506b4206394",
-        "https://git.kernel.org/stable/c/9381e610def01a8b3cfba09c7ccc775b792bfcc9"
+        "https://git.kernel.org/stable/c/9381e610def01a8b3cfba09c7ccc775b792bfcc9",
+        "https://git.kernel.org/stable/c/e5c6d57440d48973c7336a29c9f22a652d53a895",
+        "https://git.kernel.org/stable/c/e5f281c8a70f25c487eaa4ce52171c0415f31d32"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00166,
+      "epss_percentile": 0.05648,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -308714,7 +308721,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -329754,7 +329762,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: check ownership before changing system.* xattrs\n\nA missing permission check for system.* xattrs can let a task copy up\nfiles that it doesn't own, and change xattrs that the upper fs reserves\nfor the owner.\n\noverlayfs works on the layers with the mounter's creds, so it has to\ncheck the caller on the overlay inode first. But xattr_permission()\nleaves system.* names to the filesystem, and only the POSIX ACLs get a\ncheck, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:\n\n    vfs_setxattr()\n      xattr_permission()                  0 for system.*\n      ovl_other_xattr_set()\n        ovl_xattr_set()\n          ovl_copy_up()                   as the mounter\n          ovl_do_setxattr()               as the mounter\n            f2fs_xattr_advise_set()\n              inode_owner_or_capable()    tests the mounter\n\nThe copy up stays even if the upper fs doesn't support the name.\n\nThe fix used here is to require the owner or CAP_FOWNER on the overlay\ninode first, as ovl_set_acl() does.\n\nOther tasks can no longer set or remove these xattrs on a fuse or NTFS\nupper fs. Where their calls failed with EOPNOTSUPP, ENODATA or\nEOVERFLOW, they now fail with EPERM.",
       "published": "2026-12-23T10:18:33.950",
-      "updated": "2026-12-23T10:18:33.950",
+      "updated": "2026-12-30T13:18:07.527",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -329763,7 +329771,10 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c",
+        "https://git.kernel.org/stable/c/7514842751aad9440b847b31aee0c747fb048b59",
         "https://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4",
+        "https://git.kernel.org/stable/c/92f9a5c3873ed842f04fe839125911529822aef2",
+        "https://git.kernel.org/stable/c/970599bf948329131a10edaf968d9b2dd786fa03",
         "https://git.kernel.org/stable/c/bfe325fdcd6bbff9db3358425306025ed1685b8d",
         "https://www.pruva.dev/api/v1/reproductions/REPRO-2026-00452/artifacts/bundle/repro/reproduction_steps.sh"
       ],
@@ -329772,8 +329783,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00317,
+      "epss_percentile": 0.2586,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -329789,7 +329800,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -332291,7 +332303,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: start close timeout on initial sf shutdown\n\nWhen the initial subflow is closed while it is not in TCP_CLOSE, e.g.\nafter a FIN without DATA_FIN from the peer, it is only shut down, and\nstays in the connection list. The check for an MPTCP socket without\nsubflows then missed it: it only looks for an initial subflow in\nTCP_CLOSE, and when this subflow reaches this state later on,\nmptcp_close_ssk() ignores it, as it has already been processed. A\nsocket still owned by the application then stayed without any usable\nsubflow, without close timeout nor error, and with blocked send() or\nrecv() calls, for good.\n\nWhen only this shut down initial subflow remains, start the close\ntimeout, if it is not running yet.\n\nThis issue has been found by an AI code review agent, while reviewing a\nsimilar fix, and also reported by Sashiko. It has been confirmed with a\nnew Packetdrill test: the peer closes the only subflow with a FIN,\nwithout DATA_FIN. Without this patch, send() stayed blocked:\n\n  subflow_fin_blocked_send.pkt:26: runtime error: exiting while a blocking system call is in progress\n\nThe check only looks at TCP_CLOSE since the commit below, and\nmptcp_close_ssk() ignores this subflow in this state since commit\nd82809b6c5f2 (\"mptcp: avoid duplicated SUB_CLOSED events\"), which is in\nall the stable versions having the commit below.",
       "published": "2026-12-29T12:19:17.693",
-      "updated": "2026-12-29T12:19:17.693",
+      "updated": "2026-12-30T13:18:07.670",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -332299,7 +332311,9 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/113f895e073d2c37366738d53e73bb5025c23550",
         "https://git.kernel.org/stable/c/151f7e22e3cd463c742542225d224192adc1060b",
+        "https://git.kernel.org/stable/c/2c52d4f792381d0f1bbb53368fe105f3ae090f7b",
         "https://git.kernel.org/stable/c/7ec9d7df2f8c3a027e4f2733007f796b31eec7ee",
         "https://git.kernel.org/stable/c/9b38bceef06ffab3806ee81ddab446f1c4c4be58"
       ],
@@ -332379,7 +332393,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: close a subflow reset for a bad mapping\n\nAn MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset\nits only subflow because of data with no valid mapping, and recv() and\nsend() then block with no error.\n\nIf data arrives with no valid mapping and a fallback to TCP is not\npossible, subflow_check_data_avail() resets the subflow: it moves the\nTCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP\nworker then has to close the subflow in __mptcp_close_subflow(), and\nclosing the last subflow starts a timer that moves the MPTCP socket to\nTCP_CLOSE. But the worker only calls that function if the bit\nMPTCP_WORK_CLOSE_SUBFLOW is set, and this reset neither sets the bit nor\nschedules the worker.\n\nThe fix used here is to call subflow_sched_work_if_closed() after the\nreset, which sets the bit and schedules the worker. This also covers\nthe reset done after a bad checksum, when MP_FAIL cannot be used.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\nand with a new Packetdrill test: data without DSS while the fallback is\nnot possible, here because of out-of-order data at the MPTCP level.\nWithout this patch, the subflow was reset, but the MPTCP socket stayed\nestablished, with no subflow: read() returned EAGAIN and send() timed\nout, for good:\n\n  dss_drop_ooo_reset_server.pkt:30: runtime error in read call: Expected errno 107 (Transport endpoint is not connected) but got 11 (Resource temporarily unavailable)\n\n[ Add a Fixes tag. Commit message: how the issue was found, and its\n  symptoms. ]",
       "published": "2026-12-29T12:19:17.927",
-      "updated": "2026-12-29T12:19:17.927",
+      "updated": "2026-12-30T13:18:07.813",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -332388,8 +332402,11 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/0cbe949a80ecbed4f5eba64f53190c8549be3ebd",
+        "https://git.kernel.org/stable/c/2a56b80cdb65b852de3d5d458e5a72a2508eb532",
         "https://git.kernel.org/stable/c/41cded202ca5568228236a121af8b3a2e3899565",
-        "https://git.kernel.org/stable/c/a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4"
+        "https://git.kernel.org/stable/c/6f9ea58caa9fb303b8260e33ff7258b6eae083f7",
+        "https://git.kernel.org/stable/c/a4b1f3d9be0ffc3a6daa806195574eeaf2656fa4",
+        "https://git.kernel.org/stable/c/e987c70ed948a108c6411b525c33cd5c495563b7"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -332423,7 +332440,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: reset the subflow on abort after fallback\n\nAfter a fallback to TCP, closing an MPTCP socket with unread data did\nnot reset the connection as TCP does: the data still in the MPTCP send\nqueue was dropped, and the subflow was closed with a FIN. The peer then\ngot a truncated stream, followed by EOF, without error.\n\nmptcp_do_fastclose() sends a reset on each subflow, except after a\nfallback: send it in this case too. No MPTCP option is added after a\nfallback: this is a plain TCP reset. In the other cases using it, with\nSO_LINGER set to 0, on disconnect() and when the close timeout of an\norphan expires, the subflow was already reset after a fallback, via\ntcp_disconnect(), in most states: the reset is now sent as without a\nfallback, also in LAST_ACK or CLOSING, while TCP does not send one there\nonce everything has been sent.\n\nWhen a listener is closed, its MPTCP sockets not accepted yet then got a\nsecond reset from tcp_disconnect(), as already without fallback since\nthe commit below: move their subflow to TCP_CLOSE after the first reset\ntoo, as done for the other subflows. This has been found by an AI code\nreview agent (Clashiko), and confirmed with Packetdrill, by counting the\nresets: two in both cases, one with TCP.\n\nThis issue has been found by an AI code review agent, while reviewing\nanother fix, and confirmed with a new Packetdrill test: an MPTCP client\nfalls back to TCP, receives data, and closes the socket without reading\nit. Without this patch, a FIN was sent instead of a reset:\n\n  v1_connect_tcpfallback_close_unread_data.pkt:19: error handling packet: live packet field tcp_fin: expected: 0 (0x0) vs actual: 1 (0x1)",
       "published": "2026-12-29T12:19:18.040",
-      "updated": "2026-12-29T12:19:18.040",
+      "updated": "2026-12-30T13:18:07.947",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -332433,7 +332450,10 @@
       "references": [
         "https://git.kernel.org/stable/c/4f31d7d2ad5fef044772cc8c0f45853201c86568",
         "https://git.kernel.org/stable/c/595c602643cd282baf56f6790947ba7081000b4f",
-        "https://git.kernel.org/stable/c/776b0d54fb82d5cbf7271b84e46cbd69a505efd5"
+        "https://git.kernel.org/stable/c/5b083916ce74c0a8e0557b68990cb516e895988d",
+        "https://git.kernel.org/stable/c/61db06eeb40612dae774953a49a54411d4a74090",
+        "https://git.kernel.org/stable/c/776b0d54fb82d5cbf7271b84e46cbd69a505efd5",
+        "https://git.kernel.org/stable/c/8da89762a4be81a90a264df28d554ed19a4055ac"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -332467,7 +332487,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: arm the rtx timer if a push leaves data behind\n\nIn a memory shortage, send() on an idle MPTCP socket can succeed but\nleave its data unsent, and the connection stays stalled after the\nshortage has ended.\n\nsend() puts its data in the write queue of the MPTCP socket, and the\npush to a subflow leaves the data there if the memory charge to the\nsubflow is refused or no skb can be allocated. A push that leaves data\nin the write queue has to be tried again, on the acknowledgment of data\nin flight or from the handler of the MPTCP retransmission (rtx) timer.\nBut __mptcp_push_pending() and __mptcp_subflow_push_pending() arm that\ntimer only if they have pushed data, so with no data in flight and no\ntimer pending, the data waits for another event, such as the next\nsend().\n\nThe fix used here is to also arm the timer, in both functions, if unsent\ndata is left in the write queue.\n\nThis does not help a socket that has fallen back to TCP, as its rtx\ntimer is disabled since commit e2ab913f68c7 (\"mptcp: do not reschedule\nthe RTX timer for fallback sockets\"). A later fix will avoid a refused\ncharge in this case, but not a failed skb allocation.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\nwith fault injection: one skb allocation made to fail during a send().\nWithout this patch, the data accepted by this send() was only sent with\nthe next one, 60 seconds later here:\n\n  3.007 s: CLIENT send() of 1,000 bytes returned 1000. Allocations that were made to fail in it: 1\n  [...]\n  63.008 s: CLIENT the second send(), of 100 bytes, returned 100\n  63.008 s: SERVER has 1200 bytes\n  RESULT-FAILSLAB [...] the_1000_bytes_at_the_server_at=never [...]\n  [...] arrived_before_the_second_send=no [...]\n\n[ Shorter comment. Commit message: sockets that fell back to TCP are not\n  covered + how the issue was found, and its symptoms. ]",
       "published": "2026-12-29T12:19:18.173",
-      "updated": "2026-12-29T12:19:18.173",
+      "updated": "2026-12-30T13:18:08.087",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -332477,7 +332497,10 @@
       "references": [
         "https://git.kernel.org/stable/c/04d23ff321e8b91c2993cf74d75eaff1b3027b15",
         "https://git.kernel.org/stable/c/29a4a1f948e9b0e59f450c33523ab34e160b71b4",
-        "https://git.kernel.org/stable/c/d9bcdf981332404a75bce01dc60c24a6bdd66650"
+        "https://git.kernel.org/stable/c/3c8ee0c7c34636a08c4623ee04dcca1bdbf483c1",
+        "https://git.kernel.org/stable/c/451730e498eaa99ba65682a6e56fc31333b83e16",
+        "https://git.kernel.org/stable/c/d9bcdf981332404a75bce01dc60c24a6bdd66650",
+        "https://git.kernel.org/stable/c/ff6b3bb6b0d5c2e1865564bd4993c6b945bdfe70"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -332995,7 +333018,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRevert \"i2c: virtio: Avoid hang by using interruptible completion wait\"\n\nThis reverts commit a663b3c47ab10f66130818cf94eb59c971541c3f.\n\nWhen a transfer is interrupted by a signal, virtio_i2c_complete_reqs()\nstops waiting for the remaining requests and virtio_i2c_xfer() frees the\nreqs array while the virtqueue descriptors are still in flight on the\ndevice.  The backend can then write into freed memory, and\nvirtio_i2c_msg_done() calls complete() on already-freed requests.\n\nCommit 84e1d0bf1d71 (\"i2c: virtio: disable timeout handling\") removed the\nexact same failure mode caused by timeouts, concluding there was no simple\nfix because the buffers must be held until the device returns them.  A hang\ndue to an unresponsive backend is preferable to guest memory corruption.\nRestore the unconditional wait until request lifetime can be decoupled\nsafely.",
       "published": "2026-12-29T12:19:19.633",
-      "updated": "2026-12-29T12:19:19.633",
+      "updated": "2026-12-30T13:18:08.227",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333003,7 +333026,10 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/21b19a5ac2ce6b2f28c39a5ea0464186ef884913",
         "https://git.kernel.org/stable/c/6f0df7e968af34ee825cd7c23a72a10c532d4c2f",
+        "https://git.kernel.org/stable/c/7563fc79c4790a5ea5047ecc8b824a337bc246e3",
+        "https://git.kernel.org/stable/c/a037071edf42a46595441677ecf1b6ba303ffac2",
         "https://git.kernel.org/stable/c/b707db9a2cb2c808f7012ad068941184eb4383e0",
         "https://git.kernel.org/stable/c/cf27bb966ff1789032e272384726ee229b404539"
       ],
@@ -333475,7 +333501,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntun: reject iterators that are not user backed in NAPI frags mode\n\nThe fragment allocation loop in tun_napi_alloc_frags() assumes that\nthe underlying iterator is of type ITER_IOVEC. However, an io_uring\nfixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing\nthe loop to interpret bio_vec entries as iovec entries.\n\nThis can result in an SKB where the sum of the fragment sizes does\nnot match skb->data_len. Consumers relying on skb_frag_size() may\naccess uninitialized fragment data, potentially leading to kernel\nmemory disclosure. The length mismatch was reproduced using an io_uring\nfixed-buffer write to a TAP device, see the reproducer code below.\n\nReject non-user-backed iterators in tun_napi_alloc_frags() with\n-EINVAL. Route both early rejection paths through the existing free\nlabel to release any skb cached in napi->skb.\n\nThe bug was discovered by looking through patchwork and seeing Willem's\nresponse to Sashiko's review. Tested on an x86-64 QEMU guest with 4 KiB\npages.",
       "published": "2026-12-29T12:19:20.930",
-      "updated": "2026-12-29T12:19:20.930",
+      "updated": "2026-12-30T13:18:08.363",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333483,8 +333509,11 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/5d8ccd5f391b295b6b5f461137c51f930f817683",
+        "https://git.kernel.org/stable/c/7ec81991a63b2b7b7fe5b92949b489d033bf6b61",
         "https://git.kernel.org/stable/c/7fddebd33df1b0b7a747efe3c42a1282e7afa2b1",
         "https://git.kernel.org/stable/c/892a4baa8285125e7463f40e462979e17063cdcc",
+        "https://git.kernel.org/stable/c/8ee9843bdb3a5fb985deb83a047fe3e17b9ab872",
         "https://git.kernel.org/stable/c/c1e674d4d34875e136c11ec1b900b68de51c9a6c"
       ],
       "exploit_ref": false,
@@ -333519,7 +333548,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: reset congestion-control state when the route selects a new CA\n\ntcp_ca_dst_init() drops the reference to the old CA and installs the\nroute's CA without calling the old release callback or clearing\nicsk_ca_priv. If icsk_ca_initialized is set, tcp_init_transfer()\nskips initialization of the new CA. When the route selects CDG,\ntcp_cdg_release() can then free a pointer CDG never allocated.\n\nRun tcp_cleanup_congestion_control() and clear icsk_ca_priv before\ninstalling different ops. If the route selects the current ops, drop\nonly the extra reference and keep the socket's state.",
       "published": "2026-12-29T12:19:21.040",
-      "updated": "2026-12-29T12:19:21.040",
+      "updated": "2026-12-30T13:18:08.490",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333527,9 +333556,12 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/0e16068f439a071dcae99922b16d83d5583752b3",
         "https://git.kernel.org/stable/c/3935b9d12fdc64bc09b683e6fc8a81f8f3efe717",
         "https://git.kernel.org/stable/c/8ec8f6b0d13c355df7c7cd0c4c566831040e7524",
-        "https://git.kernel.org/stable/c/c0260722e109290e472f34e138600be8c8d69943"
+        "https://git.kernel.org/stable/c/c0260722e109290e472f34e138600be8c8d69943",
+        "https://git.kernel.org/stable/c/d5e62883e21ea2560ab83bbfb78784b4ec198c6d",
+        "https://git.kernel.org/stable/c/db022d5dbccbc9436100580a17f625740dfca5bb"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -333563,7 +333595,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: clear inherited congestion-control state for a cloned child\n\ntcp_create_openreq_child() copies icsk_ca_priv and icsk_ca_initialized\nfrom the listener. tcp_ca_openreq_child() can select a different CA\nfor the child without clearing either field. If the child uses CDG,\ntcp_cdg_init() allocates a new gradients array but leaves the copied\ntail index in place. That index can be outside the new array.\n\nReset icsk_ca_initialized on the child. When the route or listener\nsupplies the CA, clear icsk_ca_priv before tcp_set_ca_state().\ntcp_assign_congestion_control() already clears it on the default path.",
       "published": "2026-12-29T12:19:21.150",
-      "updated": "2026-12-29T12:19:21.150",
+      "updated": "2026-12-30T13:18:08.607",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333572,7 +333604,10 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/567fad5a051978bd43b221c3473e991bbf9fb938",
+        "https://git.kernel.org/stable/c/62f02e1052efc4561dbb0b2373d1fe8094aa2aa1",
+        "https://git.kernel.org/stable/c/7a6afb2aafac5b8a0480772a42043e58079ce48c",
         "https://git.kernel.org/stable/c/e7fdc3c90fa97da45b8b4f02d12d7a407d3eae78",
+        "https://git.kernel.org/stable/c/f08a2e7f8a62baf1351cf1eb456648461bfc4a53",
         "https://git.kernel.org/stable/c/fb4241541b310b2f08c207a705e8aa6bc24b6194"
       ],
       "exploit_ref": false,
@@ -333826,7 +333861,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/sched: fix rate estimator use-after-free when clearing NOLOCK\n\nqdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.\nWhen a lockless qdisc with per-CPU stats (such as pfifo_fast) is\nattached under a locked classful parent, gen_new_estimator() saves\nsch->cpu_bstats in est->cpu_bstats and arms est->timer, after which\nqdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.\n\nCreating the dangling estimator needs CAP_NET_ADMIN in a user/network\nnamespace:\n\n  tc qdisc add dev lo root handle 1: prio\n  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast\n\nest_timer() then reads the freed per-CPU stats on every tick. Because\nper-CPU memory is not KASAN-instrumented, those reads stay silent until\na freed dynamic per-CPU chunk is reclaimed and unmapped, at which point\nest_timer() faults in softirq context:\n\n  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0\n  Oops: Oops: 0000 [#1] SMP KASAN NOPTI\n  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)\n  Call Trace:\n   <IRQ>\n   est_fetch_counters (net/core/gen_estimator.c:69)\n   est_timer (net/core/gen_estimator.c:83)\n   call_timer_fn (kernel/time/timer.c:1749)\n   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)\n   run_timer_softirq (kernel/time/timer.c:2387)\n   handle_softirqs (kernel/softirq.c:669)\n   __irq_exit_rcu (kernel/softirq.c:786)\n   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)\n   </IRQ>\n  Kernel panic - not syncing: Fatal exception in interrupt\n\nPass the parent qdisc to qdisc_create() and clear NOLOCK right after\nqdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and\nfalls back to &sch->bstats. Keep the check in qdisc_graft() for stable\ntrees predating commit bc50835e83f6 (\"net: sched: Disallow replacing of\nchild qdisc from one parent to another\").\n\nFound with an LLM-assisted code review (also reported earlier by Cen\nZhang) and reproduced in QEMU on an unmodified kernel. Tested with the\nreproducer in QEMU; tdc selftests were not run.",
       "published": "2026-12-29T12:19:21.813",
-      "updated": "2026-12-29T12:19:21.813",
+      "updated": "2026-12-30T13:18:08.727",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333834,9 +333869,12 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/1551d168d477e0f36dcd46d0d1cfdd96fdc8179c",
         "https://git.kernel.org/stable/c/5755671e66dee57b23d4e41b1915a4d4486df8ea",
         "https://git.kernel.org/stable/c/870e839194aea76533bed416cefc83355aaa0d39",
-        "https://git.kernel.org/stable/c/aed5859d76c343875e50583c28655c76364e2c02"
+        "https://git.kernel.org/stable/c/aed5859d76c343875e50583c28655c76364e2c02",
+        "https://git.kernel.org/stable/c/e9d8b76e0ea8971875ced9240b1c572114f390ad",
+        "https://git.kernel.org/stable/c/ffb005801c8a3eb9f3d22900ea8f247fa3d4152f"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -333914,7 +333952,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacvlan: drop the conntrack entry of source-mode clones to fix a double free\n\nmacvlan_forward_source_one() hands a clone of each frame from a listed\nsource address to a source-mode macvlan device, while the original goes\non up the lower device. The clone keeps the original's conntrack entry.\nThat entry is still unconfirmed if tc act_ct attached it at the lower\ndevice's ingress, or if the lower device is a bridge and conntrack ran\non the bridge for a frame to the host. netfilter treats an unconfirmed\nentry as owned by a single skb: nf_ct_ext_add() moves its extension\narea with krealloc() without any locking. When RPS processes the clone\non another CPU, the original and the clone can do this at the same\ntime, and the old area is freed twice:\n\n  BUG: KASAN: double-free in krealloc_node_align_noprof+0x1c6/0x340\n  Free of addr ff11000010c04200 by task macvlan_source_/215\n\nAn unprivileged user can trigger this from a user and network\nnamespace: RPS can be enabled there for new devices through\nnet.core.rps_default_mask, and an nftables \"ct expectation\" adds an\nextension on both paths.\n\nFix this by dropping the clone's conntrack entry, as __dev_forward_skb()\ndoes when macvlan forwards a frame between its own devices.",
       "published": "2026-12-29T12:19:22.047",
-      "updated": "2026-12-29T12:19:22.047",
+      "updated": "2026-12-30T13:18:08.863",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333922,9 +333960,12 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/10a1362cccd26087971bb1985694500350649174",
         "https://git.kernel.org/stable/c/3b06e1686f150fe7dd68d44db88cb9fae805eb89",
         "https://git.kernel.org/stable/c/53749853861845d2991041b0d473abcddbfa58a2",
-        "https://git.kernel.org/stable/c/97ea131abfa7a36df9ea64ae344fe06f3aceb3a6"
+        "https://git.kernel.org/stable/c/5e04001aa556072c69eac5a3233bae16d3c3f076",
+        "https://git.kernel.org/stable/c/97ea131abfa7a36df9ea64ae344fe06f3aceb3a6",
+        "https://git.kernel.org/stable/c/cfb0601de981cee3e81490fd2c3b667736cac74a"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -333958,7 +333999,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmacsec: drop the conntrack entry of delivered clones to fix a double free\n\nWhen validation is not strict, macsec delivers a clone of a frame that\nhas no SecTAG, or a SecTAG with an unknown SCI, to each macsec device on\nthe lower device, while the original goes on up the lower device. With\noffload, multicast frames are cloned to the macsec device the same way.\nThe clone keeps the original's conntrack entry. That entry is still\nunconfirmed if tc act_ct attached it at the lower device's ingress, or\nif the lower device is a bridge and conntrack ran on the bridge for a\nframe to the host. netfilter treats an unconfirmed entry as owned by a\nsingle skb: nf_ct_ext_add() moves its extension area with krealloc()\nwithout any locking. When RPS processes the clone on another CPU, the\noriginal and the clone can do this at the same time, and the old area\nis freed twice:\n\n  BUG: KASAN: double-free in krealloc_node_align_noprof+0x1c6/0x340\n  Free of addr ff11000010e24e00 by task macsec_untagged/218\n\nAn unprivileged user can trigger this from a user and network\nnamespace, with a macsec device set to \"validate disabled\": RPS can be\nenabled there for new devices through net.core.rps_default_mask, and an\nnftables \"ct expectation\" adds an extension on both paths.\n\nFix this by dropping the conntrack entry of each clone.",
       "published": "2026-12-29T12:19:22.160",
-      "updated": "2026-12-29T12:19:22.160",
+      "updated": "2026-12-30T13:18:08.990",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -333966,9 +334007,12 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/0a07d297205d3d63f8f48e131de92d3533d800d8",
+        "https://git.kernel.org/stable/c/3cead86353ccd97b98447d4dc44946ea32bbc989",
         "https://git.kernel.org/stable/c/59cf735636001ce94afc8c2f72fab02a2749c213",
         "https://git.kernel.org/stable/c/81da8512a8c6206fcf4b7e19a1ed22c38b0c25c6",
-        "https://git.kernel.org/stable/c/e0632743eacb8fb7560b9e43447d0ce905947db7"
+        "https://git.kernel.org/stable/c/e0632743eacb8fb7560b9e43447d0ce905947db7",
+        "https://git.kernel.org/stable/c/f9b537291e8843acc553d1937b925f1b40a582d8"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -334002,7 +334046,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp_metrics: use SipHash to fix remote infoleak of client addresses\n\nThe tcp_metrics bucket is derived from a fold of the peer address.\nFor IPv4 the fold is ipv4_addr_hash(), which returns the address\nunchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four\n32-bit words of the address. net_hash_mix() is only XORed in after\nthat fold, so two addresses of either family with the same fold share\na bucket in every netns.\n\nA remote attacker with an IPv6 /64 can thus compute, without knowing\nnet_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:\n\n  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */\n\nA bucket holds six entries and the seventh insert replaces the oldest.\ntcp_init_metrics() seeds the initial RTO from the cached RTT, so the\nattacker can tell whether an entry it planted was evicted.\n\nThis primitive can observe whether two folds share a bucket. Each answer\nrules out values of net_hash_mix(), the only unknown, and since XOR and\nmultiply is not a PRF a few hundred answers recover it. The attacker can\nthen fill every bucket and observe evictions, each leaking 14 bits of\nthe client's address. Intersecting multiple observations from 3-5 hosts\nrecovers the full addresses.\n\nRemote net_hash_mix() recovery followed by remote bucket eviction\nobservation was tested under different levels of legitimate traffic and\nwith the attacker machine and victim server being in different\ncontinents:\n\n legit      attacker    evictions         false or\n conn/s     conn/s      detected          misclassified\n -----      ------      ---------         -------------\n 1          944         214 / 214         0\n 10         927         2146 / 2165       0\n 100        864         22356 / 23576     0\n 999        1239        167213 / 286754   0\n 2974       1412        118665 / 809618   0\n\nNote that while the attacker must send about 10 times as many\nconnections to capture all evictions, these cause negligible load on the\nvictim server. Observing connections made by a specific address does not\nneed net_hash_mix() recovery and costs about 1 conn/s.\n\nFix this by hashing the address with SipHash and a random key, as commit\n2ee66e948717 (\"inetpeer: randomize RB-tree node comparison using SipHash\")\ndid for inet_peer. net_hash_mix() is fed into the SipHash input, as\ninet_ehashfn() feeds it into its seed, so each netns gets its own bucket\nmap. hash_32() is kept to reduce the result to the table size.",
       "published": "2026-12-29T12:19:22.273",
-      "updated": "2026-12-29T12:19:22.273",
+      "updated": "2026-12-30T13:18:09.117",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334010,8 +334054,11 @@
       "packages": [],
       "vendor_products": [],
       "references": [
+        "https://git.kernel.org/stable/c/2d638850f74e30587e63e810a7a8a038240274ac",
         "https://git.kernel.org/stable/c/49e60a8b61018f6882b6f81935f57f1495a8c613",
         "https://git.kernel.org/stable/c/7964ace6c9f2777810d7a1855eab6e2c1eb74250",
+        "https://git.kernel.org/stable/c/b47322154e9dabd328232d134c5cf32e08e0865e",
+        "https://git.kernel.org/stable/c/bd79820be9619e6a540e67975a430a0d3bef0e42",
         "https://git.kernel.org/stable/c/f3b59e8bb958dae941feb2408ab893f8158cbeb0"
       ],
       "exploit_ref": false,
@@ -334046,7 +334093,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv6: mcast: do not send empty MODE_IS_INCLUDE records\n\nMLDv2 has the same problem that the previous patch fixes for IGMPv3.\n\nRFC 3810 section 6.3 says, about the reply to a Multicast Address and\nSource Specific Query:\n\n   If the resulting Current State Record has an empty set of source\n   addresses, then no response is sent.\n\nand section 5.2.12 says:\n\n   A MODE_IS_INCLUDE Record is never sent with an empty source list.\n\nadd_grec() emits a bare record header when no source qualifies\n(stotal == 0), for both query response types. Commit 5ab4a6c81eb3\n(\"[IPV6] mcast: Fix multiple issues in MLDv2 reports.\") added this for\na source list that is not empty but has no source to report. That is\nright for the other record types, but not for MODE_IS_INCLUDE: the\nhost sends it with zero sources when the queried source is dropped\nwhile the response is pending:\n\n  1. A socket has joined (S1, G) and (S2, G).\n  2. The querier sends Q(G, {S2}).\n  3. mld_marksources() marks S2 (sf_gsresp) and sets MAF_GSQUERY, and\n     the delayed work of the group is scheduled.\n  4. Before the work runs the socket leaves (S2, G). S2 is removed\n     from pmc->mca_sources but MAF_GSQUERY stays set.\n  5. mld_mca_work() runs. is_in() rejects S1 because it is not marked,\n     so stotal is 0 and IS_IN(G, {}) is sent.\n\nA querier that follows RFC 3810 section 7.4.1 adds nothing for an\nIS_IN record with no sources, but an MLD snooping switch that reads it\nas \"no sources wanted\" can stop forwarding the other sources of the\ngroup to the host.\n\nSkip the record header whenever the type is MODE_IS_INCLUDE and there\nis no source to report. MAF_GSQUERY is still cleared, so later queries\nare answered in full. Empty MODE_IS_EXCLUDE, CHANGE_TO_INCLUDE and\nCHANGE_TO_EXCLUDE records are valid and are still sent.\n\nThis was found by reading the MLD code after the IGMP bug was seen on\na real network. It has not been seen on a real network itself. It was\ntriggered and the fix was tested on 7.3.7 (UML) with a veth pair and a\nscript that injects the queries. Without the patch the host answers\nthe raced query with IS_IN(G, {}). With the patch it sends nothing,\nand it still answers the next General Query with IS_IN(G, {S1}).",
       "published": "2026-12-29T12:19:22.407",
-      "updated": "2026-12-29T12:19:22.407",
+      "updated": "2026-12-30T13:18:09.293",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334055,8 +334102,11 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/611c047256d4fe817c68a0a8561a0e27fe57c7f3",
+        "https://git.kernel.org/stable/c/67f2a4998cbd120c21a62fb9dee67d2c2017b529",
+        "https://git.kernel.org/stable/c/7794ef69ea7bcf5cd463a2d7904335a71b22fb40",
         "https://git.kernel.org/stable/c/8991fac811c159a0c3c420df42fb905877131ae4",
-        "https://git.kernel.org/stable/c/98a125030bd9347339184f7081c5dcc261fae818"
+        "https://git.kernel.org/stable/c/98a125030bd9347339184f7081c5dcc261fae818",
+        "https://git.kernel.org/stable/c/d93052c156cac6e833183960d2d803c7f2954b0c"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -334133,7 +334183,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed\ncaches an IPv4 route in it, which the next IPv6 transmit reads as an\nrt6_info, 32 bytes past the end of the rtable:\n\n  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020\n  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239\n\nA destination unreachable aborts a pending IPv6 handshake, and\nipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.\n\nThis is remotely reachable in at least three ways. A TCP child that\ncookie_v6_check() creates from an ACK with a v4-mapped source address is\nhashed by the placeholder (2^29 guesses for the cookie). An ordinary IPv6\nconnection is found the same way if its hash equals the hash of the\nplaceholder tuple (2^32 attempts, as long as nothing leaks the keys).\nThe third way is an L2TP tunnel socket over UDP/IPv6 bound to ::, which\nis found by port alone.\n\nFix this where the handlers act on the socket:\n- tcp_v4_err() ignores the error if the socket sends IPv6: its\n  icsk_af_ops build an IPv6 header, or it is a request made from an\n  IPv6 SYN. The address alone is not enough, as an IPv6 connection can\n  have a v4-mapped local address.\n- udp_err() and __udp4_lib_err_encap() ignore an IPv6 socket whose\n  local address is neither :: nor v4-mapped, and ipv4_sk_update_pmtu()\n  leaves a cached route of another family alone. The latter covers an\n  unconnected kernel L2TP socket bound to ::, which sends IPv6.\n\nAlso, make mptcpv6_handle_mapped() and mptcp_subflow_tcp_fallback() use\nWRITE_ONCE() so this can't introduce a data race with tcp_v4_err(),\nwhich now reads icsk_af_ops even while the user owns the socket.\n\nTested on v7.4-rc7 and on stable 7.3, 6.18, 6.12, 6.6 and 6.1 with KASAN.\nWithout the patch, a forged ICMPv4 error triggers the report above\nthrough each of the three routes; with it, none do. v4-mapped sockets\nand dual-stack sockets that send IPv4 still get their ICMP errors.\n\nI found the second and third remote routes during an LLM-based variant\nanalysis of netdev patches that had KASAN reports. Hyunwoo Kim found the\nfirst route.",
       "published": "2026-12-29T12:19:22.647",
-      "updated": "2026-12-30T09:18:18.323",
+      "updated": "2026-12-30T13:18:09.430",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334142,13 +334192,15 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/10d1066aa67c856816581a4c474dc57db092078e",
+        "https://git.kernel.org/stable/c/363329ee9936c04181a1b1442193365daf27397b",
         "https://git.kernel.org/stable/c/3def4b95fc3d6f484147f215b5dc8fe3c136e59e",
+        "https://git.kernel.org/stable/c/5cba3d0c7932668cd32212844f7141672c735b65",
         "https://git.kernel.org/stable/c/6c23601a4d48029c7193d2727be3395cdb704cd1",
+        "https://git.kernel.org/stable/c/ef446b3d0f9b77ecfab2f310d9bf59bed2d1534f",
         "http://www.openwall.com/lists/oss-security/2026/12/29/11",
         "http://www.openwall.com/lists/oss-security/2026/12/29/9",
         "http://www.openwall.com/lists/oss-security/2026/12/30/5",
-        "https://agus.red/ConfusedTCP",
-        "https://news.ycombinator.com/item?id=51109304"
+        "https://agus.red/ConfusedTCP"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -334182,7 +334234,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipmr: Fix use-after-free when resolving queued packets\n\nUDP early demux attaches the socket's cached dst to the skb without\ntaking a reference. Such a dst is only valid in the current RCU\nread-side critical section.\n\nWhen a multicast packet does not match an MFC entry, ip_mr_input()\nqueues it (or a clone of it) on the unresolved queue of the (S, G) until\nuser space installs a matching entry or the unresolved entry expires. If\nthe socket is closed in the meantime, the dst is freed and when the\nentry is later resolved the queued packets are forwarded with a dangling\ndst, resulting in a use-after-free [1].\n\nUnlike in ip6mr, the dst cannot simply be dropped before queueing the\npacket as ip_mr_forward() uses it to identify looped back packets.\n\nFix by taking a reference on the dst before queueing the packet and drop\nthe packet if this fails. Do it before taking the unresolved queue lock\nsince it is a global lock and we want to avoid doing unnecessary work\nwhile holding it. This also avoids creating an unresolved entry and\nnotifying user space about a packet that is going to be dropped.\n\n[1]\nBUG: KASAN: slab-use-after-free in skb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)\nWrite of size 4 at addr ffff88800b852080 by task d5-ipmr-noref/328\n\nCall Trace:\n<TASK>\n[...]\nskb_dst_force.isra.0 (include/linux/rcuref.h:87 include/net/dst.h:311 include/net/dst.h:327)\n__sock_queue_rcv_skb (net/core/sock.c:512)\nsock_queue_rcv_skb_reason (net/core/sock.c:535 net/core/sock.c:526)\nipmr_cache_report (include/net/sock.h:2553 net/ipv4/ipmr.c:1154)\nipmr_prepare_xmit (net/ipv4/ipmr.c:1949)\nipmr_queue_fwd_xmit.isra.0 (net/ipv4/ipmr.c:2016)\nip_mr_forward (net/ipv4/ipmr.c:2182)\nipmr_cache_resolve (net/ipv4/ipmr.c:1063)\nipmr_mfc_add (net/ipv4/ipmr.c:1341)\nip_mroute_setsockopt (net/ipv4/ipmr.c:1550)\n[...]\n\nFreed by task 0:\n[...]\nkmem_cache_free (include/linux/kasan.h:239 mm/slub.c:2780 mm/slub.c:6637 mm/slub.c:6764)\ndst_destroy (net/core/dst.c:122)\nrcu_do_batch (kernel/rcu/tree.c:2650)\nrcu_core (kernel/rcu/tree.c:2919)\nhandle_softirqs (kernel/softirq.c:669)\n[...]",
       "published": "2026-12-29T12:19:22.767",
-      "updated": "2026-12-29T12:19:22.767",
+      "updated": "2026-12-30T13:18:09.610",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334191,7 +334243,10 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/091fd658d7b2db6de0536e994f9ad76f1dc40731",
+        "https://git.kernel.org/stable/c/2d40bbd6b96c1fe441056a15c4aa617a6fcc4938",
+        "https://git.kernel.org/stable/c/388645c1178be5d30223bc4e9f29a96772959b84",
         "https://git.kernel.org/stable/c/4f7771815c8a884c250548f153d4866a6dc57159",
+        "https://git.kernel.org/stable/c/94305598d5a2d74c4a159b12a9959bac937a8996",
         "https://git.kernel.org/stable/c/96953cbba8322e994efa477c645fcd2ab6838083"
       ],
       "exploit_ref": false,
@@ -334928,7 +334983,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: reject file handles with len below the header size\n\nDecoding an overlay file handle whose len is smaller than its header\ncan cause out-of-bounds reads in ->fh_to_dentry() of the layer's fs.\n\nfb->len is the size of the header plus the real fid, and it comes from\nan exported file handle, an xattr or the name of an index entry.\novl_decode_real_fh() subtracts the header from it, so it can't be\nsmaller than the header. But ovl_check_fb_len() only checks len against\nthe size of the buffer, and btrfs, ceph and nilfs2 compare the negative\nfh_len that they get with a size_t:\n\n    ovl_decode_real_fh()\n      bytes = fb.len - offsetof(struct ovl_fb, fid)  = 20 - 21 = -1\n      exportfs_decode_fh(.., bytes >> 2, ..)         fh_len    = -1\n        ceph_fh_to_dentry()\n          fh_len < sizeof(*fh) / BYTES_PER_U32       false\n          __fh_to_dentry(sb, fh->ino)                past the buffer\n\nThe fix used here is to treat a len below the header size as an invalid\nfile handle.\n\nAn index entry now fails the mount if its name, or the origin xattr\nthat it is verified against, has such a len. It was kept or cleaned up\nas stale before. overlayfs never writes such a len.",
       "published": "2026-12-29T12:19:32.350",
-      "updated": "2026-12-29T12:19:32.350",
+      "updated": "2026-12-30T13:18:12.850",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334937,7 +334992,10 @@
       "vendor_products": [],
       "references": [
         "https://git.kernel.org/stable/c/1ca04c0bd256b15ee44b7750d878d257cd05bd01",
+        "https://git.kernel.org/stable/c/22e6110f21a4c7f35ac62a6490e8b3e574637316",
+        "https://git.kernel.org/stable/c/2844bc7ee3007c1f585f3ee8f803ea9818d9c193",
         "https://git.kernel.org/stable/c/3195a307e6d2f8a95ca8a9a0859447e77b9a6ceb",
+        "https://git.kernel.org/stable/c/6c8e075506bfbc3de2592262a5160b2d3133b349",
         "https://git.kernel.org/stable/c/f2d8ec9e5f87a59a7ce8508f6a0db7c7b98560fe"
       ],
       "exploit_ref": false,
@@ -334972,7 +335030,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwriteback: pin bdi in inode_switch_wbs_work_fn() for root wb\n\nCommit 31c1d19ead2c (\"writeback: use a per-sb counter to drain inode wb\nswitches at umount\") replaced flush_workqueue(isw_wq) in\ncgroup_writeback_umount() with a per-sb counter drained via\ncgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls\ncgroup_writeback_unpin(sb) before calling wb_put(new_wb), and\ninode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).\n\nFor non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on\nnew_wb via wb_get(new_wb), which pins new_wb->bdi until\ncgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),\nwb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive\n(while wb_put() still dereferences wb->bdi).  Once\ncgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can\nunregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->\nkfree(bdi) before process_inode_switch_wbs() and\ninode_switch_wbs_work_fn() finish accessing &bdi->wb:\n\n  BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330\n  Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67\n  Workqueue: inode_switch_wbs inode_switch_wbs_work_fn\n  Call trace:\n   __asan_load8\n   inode_switch_wbs_work_fn\n   process_one_work\n  Freed by task 93:\n   kfree\n   release_bdi\n   bdi_put\n   generic_shutdown_super\n   kill_anon_super\n   btrfs_kill_super\n\nIn inode_switch_wbs_work_fn(), while list is non-empty every queued\nisw still holds cgroup_writeback_pin(sb) and pinned inodes referencing\na non-root old_wb, keeping bdi alive. So pin bdi with bdi_get() next to\nwb_get() there and drop it with bdi_put() after wb_put() once all items\nare processed. That keeps the root wb alive as well.\n\n[brauner: pin the bdi unconditionally as Jan suggested]",
       "published": "2026-12-29T12:19:32.470",
-      "updated": "2026-12-29T12:19:32.470",
+      "updated": "2026-12-30T13:18:12.983",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -334982,7 +335040,10 @@
       "references": [
         "https://git.kernel.org/stable/c/03f97fb6322167277f4eb7b6f8f3f27e5f4db191",
         "https://git.kernel.org/stable/c/0706bc963b7c1fecf6f12280ad70dea247b9bbfb",
-        "https://git.kernel.org/stable/c/24f91aae050e10d3744a75bb3c93d357dd54f44e"
+        "https://git.kernel.org/stable/c/121e106c72bda6a28dda4bf822c2beaa34db0cdc",
+        "https://git.kernel.org/stable/c/24f91aae050e10d3744a75bb3c93d357dd54f44e",
+        "https://git.kernel.org/stable/c/7ef4a0508b55ddae27d358909f2d88645ce0e379",
+        "https://git.kernel.org/stable/c/a755f707ab9903992cca74a0a43ed06b3a1f611e"
       ],
       "exploit_ref": false,
       "kev": false,
