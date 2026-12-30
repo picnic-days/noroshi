@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:07:27.307626+00:00",
+  "generated_at": "2026-12-30T05:37:27.166497+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -19877,6 +19877,61 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-161211",
+      "aliases": [],
+      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+      "description": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumentValidator are affected. This issue is fixed in version 26.12.22.",
+      "published": "2026-12-28T22:19:27.943",
+      "updated": "2026-12-30T05:19:36.650",
+      "cvss": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "critical",
+      "cpes": [
+        "validator:the_nu_html_checker"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Validator Nu.Validator"
+      ],
+      "references": [
+        "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1",
+        "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671",
+        "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba",
+        "https://github.com/validator/validator/releases/tag/26.12.22",
+        "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-161211",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-29",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.02955,
+      "epss_percentile": 0.87987,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T18:37:30.642387+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 55.0,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 19.6,
+        "unauth_network": 5,
+        "kev": 20,
+        "epss": 0.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-135332",
       "aliases": [],
       "title": "",
@@ -35829,7 +35884,7 @@
       "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
       "description": "Rocket Terminal Emulator Web Edition (RTE Web) and Rocket Web Deployment Manager (WDM) allow a remote, unauthenticated attacker to proxy WebSocket TCP connections to any addresses and ports accessible by a vulnerable system. In 10.3.x, addresses and ports are restricted to pre-existing connection profiles, however, an attacker may be able to modify these profiles by exploiting other vulnerabilities. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. Fixed in 10.3.1.5.",
       "published": "2026-12-18T17:18:19.860",
-      "updated": "2026-12-29T19:42:54.540",
+      "updated": "2026-12-30T05:19:36.147",
       "cvss": 6.9,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "medium",
@@ -43200,6 +43255,59 @@
         "popularity": 30,
         "cvss": 17.6,
         "epss": 0.3
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-52728",
+      "aliases": [],
+      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+      "description": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.",
+      "published": "2026-12-23T19:18:30.897",
+      "updated": "2026-12-30T05:19:38.957",
+      "cvss": 8.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "severity": "high",
+      "cpes": [
+        "glpi-project:genericobject"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "pluginsGLPI GenericObject"
+      ],
+      "references": [
+        "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md",
+        "https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6",
+        "https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.15",
+        "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-52728",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+      ],
+      "exploit_ref": false,
+      "kev": true,
+      "kev_date_added": "2026-12-29",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00685,
+      "epss_percentile": 0.54233,
+      "x_mentions": null,
+      "sources": [
+        "nvd",
+        "kev"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-29T18:37:30.642387+00:00",
+      "matched": [],
+      "match_type": "kev-only",
+      "tier": null,
+      "score": 47.9,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 17.8,
+        "kev": 20,
+        "epss": 0.1
       },
       "ai_analysis": ""
     },
@@ -118105,52 +118213,6 @@
       "ai_analysis": ""
     },
     {
-      "id": "CVE-2026-52728",
-      "aliases": [],
-      "title": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-      "description": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution.",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "pluginsGLPI GenericObject"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-29",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.00685,
-      "epss_percentile": 0.54233,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T18:37:30.642387+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 40.1,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "rce": 5,
-        "kev": 20,
-        "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
       "id": "CVE-2026-137480",
       "aliases": [],
       "title": "",
@@ -158555,51 +158617,6 @@
         "cvss": 16.4,
         "unauth_network": 5,
         "epss": 0.1
-      },
-      "ai_analysis": ""
-    },
-    {
-      "id": "CVE-2026-161211",
-      "aliases": [],
-      "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-      "description": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service.",
-      "published": "2026-12-29",
-      "updated": "2026-12-29",
-      "cvss": null,
-      "cvss_vector": "",
-      "severity": "",
-      "cpes": [],
-      "packages": [],
-      "vendor_products": [
-        "Validator Nu.Validator"
-      ],
-      "references": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
-      ],
-      "exploit_ref": false,
-      "kev": true,
-      "kev_date_added": "2026-12-29",
-      "ransomware": false,
-      "ssvc_exploitation": "",
-      "epss": 0.02955,
-      "epss_percentile": 0.87987,
-      "x_mentions": null,
-      "sources": [
-        "kev"
-      ],
-      "category": "vuln",
-      "resolved_at": "",
-      "first_seen": "2026-12-29T18:37:30.642387+00:00",
-      "matched": [],
-      "match_type": "kev-only",
-      "tier": null,
-      "score": 35.4,
-      "level": "medium",
-      "score_breakdown": {
-        "popularity": 10,
-        "unauth_network": 5,
-        "kev": 20,
-        "epss": 0.4
       },
       "ai_analysis": ""
     },
