@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:07:33.522350+00:00",
+  "generated_at": "2026-12-31T08:37:29.469692+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -161477,7 +161477,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: disable br_netfilter in user namespaces\n\nbr_netfilter has way too many bugs, schedule for removal and disable\nthe feature in user namespaces.\n\nIn particular, we get more and more gadgets to have bridge ports escape\nrcu_read_lock() protection, then underlying device gets reconfigured\n(macvlan or something else), then reinject into network stack causes\ncrash because net_device is assumed to still have bridge rx data\nassociated with it.\n\nbr_netfilter is an ancient kludge that emulates ip stack from within the\nbridge and then calls into ipv4/ipv6 netfilter hooks to have bridged\nframes processed via iptables/ip6tables by setting the 'call-iptables'\nsysctls to 1. It is NOT related to ebtables or nftables 'bridge' family\nat all.\n\nNote that in addition to call-iptables, sysctls, the bridge also exposes\ncall-iptables per bridge device via netlink and sysfs\n('BROPT_NF_CALL_IPTABLES') toggles.\n\nThose are still available, the brnet structure is scoped to br_netfilter;\nexposing it bridge-wide is a big no-no.\n\nThis relies on brnf_device_event() no longer registering the base\nbr_netfilter hooks, so while BROPT_NF_CALL_IPTABLES can be set, it\nhas no effect because the hooks that evaluate this feature bit\nare never registered.\n\nbrnf_init_net can no longer depend on CONFIG_SYSCTL, else such builds\nnever disable support in user namespaces.",
       "published": "2026-12-29T12:19:05.367",
-      "updated": "2026-12-30T14:20:48.643",
+      "updated": "2026-12-31T08:19:12.637",
       "cvss": 7.1,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
       "severity": "high",
@@ -284925,7 +284925,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: reject KFD fd inherited across execve\n\nA /dev/kfd fd opened without O_CLOEXEC survives execve() of the group\nleader. The old mm is then released through the MMU notifier, which\ndestroys the process queue manager and sets p->mm to NULL. kfd_ioctl()\nand kfd_mmap() still accepted the fd, because they only checked the\ngroup leader.\n\nA later AMDKFD_IOC_CREATE_QUEUE then reached find_available_queue_slot()\nwith a NULL queue_slot_bitmap and oopsed in find_first_zero_bit() with\np->mutex held. The mutex stays locked after the oops, which can block\nthe release worker.\n\nRequire process->mm to match current->mm in kfd_ioctl() and\nkfd_mmap(), so only the task that owns the address space can use the\nfd. This also covers a clone(CLONE_VM) sibling that keeps the old mm\nalive after exec.\n\n(cherry picked from commit 81f329a9bab1fe0c24e6daa3e758c20f9a71124b)",
       "published": "2026-12-29T12:19:15.207",
-      "updated": "2026-12-29T12:19:15.207",
+      "updated": "2026-12-31T08:19:12.923",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -284941,8 +284941,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00286,
+      "epss_percentile": 0.21969,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -284958,7 +284958,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -284968,7 +284969,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc\n\nAll other callers of kfd_process_device_data_by_id deal with\na possible NULL return value except kfd_profiler_pmc.\n\nCheck it after the mutex unlock and return -EINVAL as others\nplace do.\n\n(cherry picked from commit edebe6570cbe9270d948d25a23f89356b2634ef4)",
       "published": "2026-12-29T12:19:15.450",
-      "updated": "2026-12-29T12:19:15.450",
+      "updated": "2026-12-31T08:19:13.020",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -284984,8 +284985,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00286,
+      "epss_percentile": 0.21968,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -285001,7 +285002,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -285055,7 +285057,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/display: Give an unallocated MST payload no old time slots\n\n[why]\ndm_helpers_construct_old_payload() stores the payload start slot in a\nu8. A payload that was never added still has vc_start_slot == -1,\nwhich becomes 255, so the rebuilt time_slots wraps to\nnext_start_slot + 1. drm_dp_remove_payload_part2() then subtracts that\nfrom mgr->next_start_slot and from every other payload's start slot,\ncorrupting the slot accounting. This happens when a stream whose\npayload was never added is removed.\n\n[how]\nGive such a payload zero time slots and zero PBN. Payloads with a\nvalid start slot are unchanged.\n\nFound by CodeQL (CERT-C INT31-C).\n\n(cherry picked from commit 58311a526609637379ea8818e5e427cd7121f668)",
       "published": "2026-12-29T12:19:15.700",
-      "updated": "2026-12-29T12:19:15.700",
+      "updated": "2026-12-31T08:19:13.110",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -285072,8 +285074,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00306,
+      "epss_percentile": 0.24456,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -285089,7 +285091,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -285231,7 +285234,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nLoongArch: Enforce 16-byte alignment for rt_sigreturn() frames\n\nOn LoongArch, get_sigframe() and extframe_alloc() align the rt_sigframe\nand sctx_info records to 16 bytes, but the rt_sigreturn() path does not\ncheck this alignment. However, the retry touch logic such as in function\nprotected_restore_lbt_context() relies on this assumption, allowing\nuserspace to craft a misaligned signal context and trigger a soft lockup\nin the kernel.\n\nFollow arm64's approach and reject misaligned frames early with SIGSEGV:\ncheck \"IS_ALIGNED(regs->regs[3], 16)\" in rt_sigreturn() and \"IS_ALIGNED\n((unsigned long)info, 16)\" for every record in parse_extcontext().",
       "published": "2026-12-29T12:19:16.260",
-      "updated": "2026-12-29T12:19:16.260",
+      "updated": "2026-12-31T08:19:13.217",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -285248,8 +285251,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00306,
+      "epss_percentile": 0.2446,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -285265,7 +285268,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -285275,7 +285279,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nLoongArch: Call fixup_exception() for unaligned accesses\n\nOn LoongArch, atomic memory instructions (AM*) require a natural\nalignment and always raise an EXCCODE_ALE exception when given an\nunaligned address, whereas unaligned regular loads and stores are\neither handled in hardware or emulated in software.\n\nConsult fixup_exception() on the failure paths of both do_ale() and\nemulate_load_store_insn() so that registered exception handlers can\ncatch and recover from unaligned access faults.",
       "published": "2026-12-29T12:19:16.370",
-      "updated": "2026-12-29T12:19:16.370",
+      "updated": "2026-12-31T08:19:13.317",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -285292,8 +285296,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00306,
+      "epss_percentile": 0.24458,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -285309,7 +285313,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -286076,7 +286081,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwatchdog: dw_wdt: manage reset line during system suspend/resume\n\nThe watchdog controller reset line is not currently managed during system\nsuspend/resume. This can lead to an inconsistent hardware state when\nresuming from suspend, as the controller may not be properly reinitialized.\n\nAssert the reset line before disabling clocks during suspend to ensure\nthe controller is held in reset while power is gated. During resume,\ndeassert the reset after clocks are enabled and before restoring register\nstate to guarantee the controller is properly initialized.",
       "published": "2026-12-29T12:19:19.867",
-      "updated": "2026-12-29T12:19:19.867",
+      "updated": "2026-12-31T08:19:13.417",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -286093,8 +286098,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00293,
+      "epss_percentile": 0.22779,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -286110,7 +286115,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -286251,7 +286257,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_conn: Refuse new connections once HCI_UP is cleared\n\nhci_dev_close_sync() clears HCI_UP and later calls hci_conn_hash_flush()\nto delete every connection. A connection created by __hci_conn_add()\nafter the flush has run is never deleted. It keeps the hci_dev_hold()\nreference and the sysfs device taken in __hci_conn_add(), so the\nhci_dev is never freed, and its works can still be queued after the\nworkqueue is drained.\n\nCheck HCI_UP in __hci_conn_add(), which serves both hci_conn_add() and\nhci_conn_add_unset(). All callers hold hdev->lock: the HCI event\nhandlers, create_pa_complete() in hci_sync.c, and the l2cap, sco, iso\nand mgmt paths that reach the hci_connect_*() and hci_bind_*() helpers.\nhci_conn_hash_flush() runs under hdev->lock too, so a connection is\neither added before the flush and deleted by it, or refused.\n\nAlso include lockdep_assert_held() so the locking rule is checked.",
       "published": "2026-12-29T12:19:20.593",
-      "updated": "2026-12-29T12:19:20.593",
+      "updated": "2026-12-31T08:19:13.513",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -286268,8 +286274,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00293,
+      "epss_percentile": 0.2279,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -286285,7 +286291,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -288202,7 +288209,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/probes: Add missing fixup for bctgr and bic\n\nFor the bctgr and bic instructions the probes fixup is missing.\nFor both instructions the instruction address must only be fixed up\nif the branch is not taken. If the branch is taken the instruction\naddress is already correct.\n\nReturn FIXUP_BRANCH_NOT_TAKEN instead of the default FIXUP_PSW_NORMAL\nto reflect that.",
       "published": "2026-12-29T12:19:05.623",
-      "updated": "2026-12-29T12:19:05.623",
+      "updated": "2026-12-31T08:19:12.830",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -288219,8 +288226,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00306,
+      "epss_percentile": 0.24459,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -288236,7 +288243,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -289747,7 +289755,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_core: Convert hci_conn flags to a bitmap\n\nstruct hci_conn stores its flags in a single unsigned long, but the\nHCI_CONN_* enum already has 33 entries (up to HCI_CONN_PA_SYNC_FAILED\n= 32), so on 32-bit architectures set_bit()/test_bit() on the highest\nflags access memory past the flags field, aliasing the adjacent\nconn_reason field.\n\nFix this by declaring flags with DECLARE_BITMAP() sized by a new\n__HCI_CONN_NUM_FLAGS terminator so it can accommodate any number of\nflags.",
       "published": "2026-12-29T16:20:05.463",
-      "updated": "2026-12-29T16:20:05.463",
+      "updated": "2026-12-31T08:19:16.127",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -289763,8 +289771,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00274,
+      "epss_percentile": 0.20356,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -289780,7 +289788,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -290247,7 +290256,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: mgmt: reply to cancelled mgmt commands instead of silently dropping\n\nThe kernel sets HCI_AUTO_OFF when a controller is first registered and\nstarts a 2-second timer. On slower boots bluetoothd and the HCI_AUTO_OFF\ntimer can race: hci_power_off() is already queued while bluetoothd is\nstill in the middle of its adapter setup sequence. hci_cmd_sync_clear()\nthen cancels any pending mgmt commands with -ECANCELED, including the\nMGMT_OP_REMOVE_ADV_MONITOR sent by reset_adv_monitors() early in the\nsetup sequence.\n\nWhen auto_off=1, hci_dev_close_sync() skips __mgmt_power_off() entirely,\nso there is no fallback path to reply to the cancelled commands.\nmgmt_remove_adv_monitor_complete() silently returns on -ECANCELED, leaving\nthe command with no reply. Since bluez's mgmt queue is strictly serialised,\nthis stalls all subsequent commands indefinitely, leaving bluetoothd unable\nto register the adapter.\n\nFix by mapping -ECANCELED to MGMT_STATUS_CANCELLED in mgmt_errno_status()\nand replying to the cancelled command in mgmt_remove_adv_monitor_complete()\ninstead of returning early.",
       "published": "2026-12-29T16:20:06.977",
-      "updated": "2026-12-29T16:20:06.977",
+      "updated": "2026-12-31T08:19:16.233",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -290267,8 +290276,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00304,
+      "epss_percentile": 0.24288,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -290284,7 +290293,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -290893,7 +290903,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkprobes: Make optprobe optimizer multi-generational and asynchronous\n\nCurrently, kprobe_optimizer() holds kprobe_mutex, text_mutex, and\ncpus_read_lock() simultaneously while executing synchronize_rcu_tasks().\nUnder PREEMPT_LAZY and server workloads with long-running CPU-bound kernel\ntasks or heavy cgroup writeback loops, synchronize_rcu_tasks() can block\nfor seconds to minutes. Because text_mutex and cpus_read_lock() are held\nduring this entire wait, any concurrent static key updates, module\nloading/unloading, CPU hotplug, or tracing updates stall, frequently\ntriggering hung-task detector panics.\n\nInstead of penalizing the kernel preemption path with invasive hooks and\nglobal hash lookups, decouple kprobe jump optimization from synchronous\nwaiting entirely:\n\n1. Replace synchronize_rcu_tasks() with call_rcu_tasks(). Locks\n   (text_mutex and cpus_read_lock()) are held only for the brief moment\n   needed to patch instructions via arch_unoptimize_kprobes() and\n   arch_optimize_kprobes() (microseconds), and are completely released\n   while waiting for the Tasks RCU grace period.\n\n2. Introduce a fixed ring of generations (optprobe_gens[OPTPROBE_GEN_MAX])\n   to avoid any dynamic memory allocation (kmalloc) or -ENOMEM failure\n   modes.\n\n3. The last generation slot in the array is reserved as a \"waiting room\"\n   and is not dispatched to RCU until another in-flight generation has\n   finished. While a generation is waiting for its Tasks RCU grace period,\n   any newly registered or unregistered probes accumulate in the waiting\n   room generation without blocking or requiring additional slots.\n\n4. When the Tasks RCU callback fires, it marks the generation as ready\n   and wakes up the optimizer thread to finalize optimization (poking\n   the jump instructions) and free cleaned probe slots. Once finalized,\n   the generation is marked idle, allowing the waiting room generation\n   to be dispatched next.\n\n5. Flushing via wait_for_kprobe_optimizer() waits asynchronously for all\n   in-flight and queued generations to drain without stalling other\n   kernel subsystems.\n\nOn non-preemptive kernels or configs where CONFIG_TASKS_RCU=n,\ncall_rcu_tasks() transparently aliases to call_rcu(), preserving full\nportability.",
       "published": "2026-12-29T16:20:20.467",
-      "updated": "2026-12-29T16:20:20.467",
+      "updated": "2026-12-31T08:19:16.560",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -290910,8 +290920,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00273,
+      "epss_percentile": 0.20148,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -290927,7 +290937,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -293278,7 +293289,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: let umount -f stop waiting for reconnects on hard mounts\n\nRequests waiting in smb2_reconnect() or cifs_reconnect_tcon() for a\nreconnect wait for as long as it takes on hard mounts.  With the server\ngone, writeback stuck there keeps umount -f hanging in sync_filesystem()\nwhile it waits for that writeback, even though retries of reads and\nwrites started before it now give up.\n\nCount umount -f attempts per tcon and stop waiting for reconnects, as on\nsoft mounts, once one is made after the request started waiting, waking\nup such requests on all channels right away.  Do this for the master\ntcon and for the per-user tcons of a multiuser mount, skipping tcons\nanother mount still uses.  Count the references mounts hold on a tcon\nfor that, rather than relying on tc_count, which internal references\nsuch as a reconnect worker also raise: one per tlink in a superblock's\ntree, dropped when the tlink leaves it, and decide under the tree lock so\nthat pruning or building a tlink can't skew it.  Have a handle reopen\nstarted before umount -f stop short of a reconnect it would otherwise\nwait for afterwards, and have a retried read check for umount -f again\nafter backing off.  Requests started after umount -f are unaffected.",
       "published": "2026-12-29T16:20:13.430",
-      "updated": "2026-12-29T16:20:13.430",
+      "updated": "2026-12-31T08:19:16.453",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -293295,8 +293306,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00293,
+      "epss_percentile": 0.22785,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -293312,7 +293323,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
@@ -294503,7 +294515,7 @@
       "title": "",
       "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_qca: Don't use the serdev port after a failed reopen\n\nIf serdev_device_open() fails in qca_port_reopen(), qca_regulator_init()\nor the qca_setup() retry path, the port is left closed but\nHCI_UART_PROTO_READY stays set. The error reaches qca_setup(), whose\nretry loop calls serdev_device_close() again, and hci_uart_close() or\nhci_uart_unregister_device() close it once more later. The HCI core\nalso calls hci_uart_flush() from hci_dev_close_sync() before\nhdev->close(), which writes to the closed port.\n\nserdev_device_close() and serdev_device_write_flush() have no \"not open\"\ncheck. ttyport_open() clears serport->tty when it fails, so both end up\npassing NULL to the tty layer, and the runtime PM usage count is dropped\nonce too often.\n\nKeep HCI_UART_PROTO_READY in sync with the port state in hci_qca: clear\nit when the port is closed, set it only after a successful open, and\nonly call serdev_device_close() when it was set. hci_uart_open() already\ntreats the flag as \"port is open\" and reopens the port when it is\nclear, so the next power on recovers. Make hci_uart_flush() skip the\nport flush when the flag is clear, as it already does for the proto\nflush.",
       "published": "2026-12-29T16:20:10.963",
-      "updated": "2026-12-29T16:20:10.963",
+      "updated": "2026-12-31T08:19:16.353",
       "cvss": null,
       "cvss_vector": "",
       "severity": "",
@@ -294520,8 +294532,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": null,
-      "epss_percentile": null,
+      "epss": 0.00293,
+      "epss_percentile": 0.22782,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -294537,7 +294549,8 @@
       "score": 21.0,
       "level": "low",
       "score_breakdown": {
-        "popularity": 21.0
+        "popularity": 21.0,
+        "epss": 0.0
       },
       "ai_analysis": ""
     },
