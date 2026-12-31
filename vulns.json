@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:37:37.529724+00:00",
+  "generated_at": "2026-12-31T19:07:25.637577+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -26463,6 +26463,56 @@
       "first_seen": "2026-12-11T09:52:39.591250+00:00",
       "matched": [
         "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 51.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 16.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-163632",
+      "aliases": [],
+      "title": "nginx-stream-upsync-module 1.0.0 before 1.4.0 Out-of-Bounds Write via ngx_stream_http_status",
+      "description": "nginx-stream-upsync-module 1.0.0 before 1.4.0 contains an out-of-bounds write vulnerability in src/ngx_stream_upsync_module.c caused by unchecked lengths when copying Consul or etcd reply data. Attackers controlling the registry or the network path can send crafted replies overflowing the 3-byte status, sockaddr, or 1024-byte buffers to crash nginx workers.",
+      "published": "2026-12-31T18:53:10.341Z",
+      "updated": "2026-12-31T18:53:10.341Z",
+      "cvss": 8.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "xiaokai-wang nginx-stream-upsync-module"
+      ],
+      "references": [
+        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/pull/50",
+        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/commit/b16dc5adb121da06580872a814899574b07dad15",
+        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/releases/tag/v1.4.0",
+        "https://github.com/xiaokai-wang/nginx-stream-upsync-module/blob/v1.3.0/src/ngx_stream_upsync_module.c#L3409-L3421",
+        "https://www.vulncheck.com/advisories/nginx-stream-upsync-module-1.0.0-before-1.4.0-out-of-bounds-write-via-ngx-stream-http-status"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T19:07:25.637577+00:00",
+      "matched": [
+        "nginx"
       ],
       "match_type": "exact",
       "tier": 1,
@@ -90933,6 +90983,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-163630",
+      "aliases": [],
+      "title": "imagemagick-webui before 1.1.10 Authentication Bypass via Default JWT_SECRET",
+      "description": "imagemagick-webui before 1.1.10 contains an authentication bypass vulnerability that allows unauthenticated attackers to forge login tokens using a default, publicly published jwt_secret value. Attackers can sign HS256 tokens for any user id to impersonate that user and read, modify, or delete their images, even with REQUIRE_LOGIN enabled.",
+      "published": "2026-12-31T18:53:12.574Z",
+      "updated": "2026-12-31T18:53:12.574Z",
+      "cvss": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PrzemekSkw imagemagick-webui"
+      ],
+      "references": [
+        "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jxq5-gjj5-mrrg",
+        "https://github.com/PrzemekSkw/imagemagick-webui/pull/133",
+        "https://github.com/PrzemekSkw/imagemagick-webui/commit/0883fb544123f3ff6cf31243d0676f46832ac20a",
+        "https://github.com/PrzemekSkw/imagemagick-webui/releases/tag/v1.1.10",
+        "https://github.com/PrzemekSkw/imagemagick-webui/blob/v1.1.9/backend/app/core/config.py#L17",
+        "https://github.com/PrzemekSkw/imagemagick-webui/blob/v1.1.9/docker-compose.yml#L20",
+        "https://www.vulncheck.com/advisories/imagemagick-webui-before-1.1.10-authentication-bypass-via-default-jwt-secret"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T19:07:25.637577+00:00",
+      "matched": [
+        "imagemagick"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 43.6,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 18.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-140095",
       "aliases": [
         "GHSA-3qgw-g8j9-rcg4"
@@ -142338,6 +142440,58 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-163631",
+      "aliases": [],
+      "title": "imagemagick-webui before 1.1.10 Arbitrary File Read/Write via Terminal Mode Format Prefix",
+      "description": "imagemagick-webui before 1.1.10 contains an incomplete blocklist in ImageMagickService._validate_raw_token() that allows authenticated users to read and write arbitrary files by using ImageMagick format prefixes before absolute paths. Attackers can submit raw commands to POST /api/operations/raw to read other users' images or overwrite application Python modules, gaining code execution as the server account.",
+      "published": "2026-12-31T18:53:11.481Z",
+      "updated": "2026-12-31T18:53:11.481Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "PrzemekSkw imagemagick-webui"
+      ],
+      "references": [
+        "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jxq5-gjj5-mrrg",
+        "https://github.com/PrzemekSkw/imagemagick-webui/security/advisories/GHSA-jp5f-6fpj-q869",
+        "https://github.com/PrzemekSkw/imagemagick-webui/pull/133",
+        "https://github.com/PrzemekSkw/imagemagick-webui/commit/f5def62a7609b54124bb160fabce85a89b5e32d4",
+        "https://github.com/PrzemekSkw/imagemagick-webui/releases/tag/v1.1.10",
+        "https://github.com/PrzemekSkw/imagemagick-webui/blob/v1.1.9/backend/app/services/imagemagick.py#L100-L104",
+        "https://github.com/PrzemekSkw/imagemagick-webui/blob/v1.1.9/backend/app/services/imagemagick.py#L429-L438",
+        "https://www.vulncheck.com/advisories/imagemagick-webui-before-1.1.10-arbitrary-file-read-write-via-terminal-mode-format-prefix"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T19:07:25.637577+00:00",
+      "matched": [
+        "imagemagick"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 37.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.4
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-114952",
       "aliases": [],
       "title": "",
@@ -184089,6 +184243,57 @@
       "score_breakdown": {
         "popularity": 20,
         "cvss": 9.6
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-163646",
+      "aliases": [],
+      "title": "pH7Builder before 18.5.0 DOM-based XSS via f_n Parameter in Signup Avatar Tooltip",
+      "description": "pH7Builder before 18.5.0 contains a DOM-based cross-site scripting vulnerability that allows unauthenticated attackers to inject script by supplying the f_n signup parameter. Attackers can send a crafted signup link whose payload is decoded by the tipTip tooltip via jQuery .html(), executing script when visitors hover the avatar image.",
+      "published": "2026-12-31T18:52:54.472Z",
+      "updated": "2026-12-31T18:52:54.472Z",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "ph7software ph7builder"
+      ],
+      "references": [
+        "https://github.com/pH7Software/pH7-Social-Dating-CMS/commit/424630cfd2a1c43e6bf79162959ac7804e6df794",
+        "https://github.com/pH7Software/pH7-Social-Dating-CMS/releases/tag/v18.5.0",
+        "https://github.com/pH7Software/pH7-Social-Dating-CMS/blob/v18.4.1/templates/themes/base/js/global.js#L84-L118",
+        "https://github.com/pH7Software/pH7-Social-Dating-CMS/blob/v18.4.1/static/js/jquery/tipTip.js",
+        "https://github.com/pH7Software/pH7-Social-Dating-CMS/blob/v18.4.1/_protected/app/system/modules/user/controllers/SignupController.php#L46-L48",
+        "https://www.vulncheck.com/advisories/ph7builder-before-18.5.0-dom-based-xss-via-f-n-parameter-in-signup-avatar-tooltip"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T19:07:25.637577+00:00",
+      "matched": [
+        "jquery"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 29.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 10.6,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
