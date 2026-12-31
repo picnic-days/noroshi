@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:37:35.114060+00:00",
+  "generated_at": "2026-12-31T04:37:35.803279+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -90299,9 +90299,9 @@
       "id": "CVE-2026-160790",
       "aliases": [],
       "title": "",
-      "description": "MikoPBX through 2026.11.1 contains an unauthenticated path traversal vulnerability in the /pbxcore/api/cdr/v2/playback endpoint, where the nginx location validates the view parameter and then removes every occurrence of the document root from it with string.gsub, allowing the removal to reassemble traversal sequences and blocked file extensions after validation. Unauthenticated remote attackers can read arbitrary files from the appliance, including /etc/passwd and the mikopbx.db configuration database that stores SIP trunk and extension credentials. This vulnerability bypasses the fixes for GHSA-29cw-5q24-xq86 and GHSA-v6rc-m82g-g2hx. Exploitation evidence was first observed by VulnCheck Canary Intelligence on 2026-12-19.",
+      "description": "MikoPBX before 2026.12.32 contains an unauthenticated path traversal vulnerability in the /pbxcore/api/cdr/v2/playback endpoint, where the nginx location validates the view parameter and then removes every occurrence of the document root from it with string.gsub, allowing the removal to reassemble traversal sequences and blocked file extensions after validation. Unauthenticated remote attackers can read arbitrary files from the appliance, including /etc/passwd and the mikopbx.db configuration database that stores SIP trunk and extension credentials. This vulnerability bypasses the fixes for GHSA-29cw-5q24-xq86 and GHSA-v6rc-m82g-g2hx. Exploitation evidence was first observed by VulnCheck Canary Intelligence on 2026-12-19.",
       "published": "2026-12-28T23:18:33.113",
-      "updated": "2026-12-29T16:19:57.343",
+      "updated": "2026-12-31T04:18:02.810",
       "cvss": 8.7,
       "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
       "severity": "high",
@@ -90310,6 +90310,7 @@
       "vendor_products": [],
       "references": [
         "https://github.com/mikopbx/Core/commit/8ff1d52a1d2933dcf8b398dde0bebe9899b910fe",
+        "https://github.com/mikopbx/Core/releases/tag/2026.12.32",
         "https://github.com/mikopbx/Core/security/advisories/GHSA-29cw-5q24-xq86",
         "https://github.com/mikopbx/Core/security/advisories/GHSA-v6rc-m82g-g2hx",
         "https://www.vulncheck.com/advisories/mikopbx-2026.11.1-unauthenticated-path-traversal-via-cdr-v2-playback-endpoint"
@@ -90319,8 +90320,8 @@
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.01117,
-      "epss_percentile": 0.67944,
+      "epss": 0.01384,
+      "epss_percentile": 0.73891,
       "x_mentions": null,
       "sources": [
         "nvd"
@@ -98767,6 +98768,279 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-30T21:37:42.882479+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 42.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145377",
+      "aliases": [],
+      "title": "",
+      "description": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:52.157",
+      "updated": "2026-12-31T04:07:42.100",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00601,
+      "epss_percentile": 0.50171,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 42.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145397",
+      "aliases": [],
+      "title": "",
+      "description": "An out-of-bounds write issue was addressed with improved memory handling. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:53.877",
+      "updated": "2026-12-31T03:58:09.370",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00619,
+      "epss_percentile": 0.51099,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 42.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145404",
+      "aliases": [],
+      "title": "",
+      "description": "A type confusion issue was addressed with improved checks. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:54.673",
+      "updated": "2026-12-31T03:59:10.920",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150142",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00703,
+      "epss_percentile": 0.55003,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 42.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145406",
+      "aliases": [],
+      "title": "",
+      "description": "A type confusion issue was addressed with improved checks. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:54.880",
+      "updated": "2026-12-31T04:00:12.000",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150142",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00619,
+      "epss_percentile": 0.51099,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 42.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 17.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145409",
+      "aliases": [],
+      "title": "",
+      "description": "A use-after-free issue was addressed with improved memory management. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:55.100",
+      "updated": "2026-12-31T04:01:48.237",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150142",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00522,
+      "epss_percentile": 0.45639,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
       "matched": [
         "apple-webkit"
       ],
@@ -116755,6 +117029,60 @@
       "category": "vuln",
       "resolved_at": "",
       "first_seen": "2026-12-29T17:07:35.646415+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 40.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 15.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-132528",
+      "aliases": [],
+      "title": "",
+      "description": "A race condition was addressed with improved locking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+      "published": "2026-12-14T22:18:36.870",
+      "updated": "2026-12-31T04:05:24.997",
+      "cvss": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00458,
+      "epss_percentile": 0.41022,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
       "matched": [
         "apple-webkit"
       ],
@@ -137957,6 +138285,169 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-132525",
+      "aliases": [],
+      "title": "",
+      "description": "A type confusion issue was addressed with improved checks. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to an unexpected process crash.",
+      "published": "2026-12-14T22:18:36.527",
+      "updated": "2026-12-31T04:04:48.017",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00648,
+      "epss_percentile": 0.52598,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 38.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145405",
+      "aliases": [],
+      "title": "",
+      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to an unexpected process crash.",
+      "published": "2026-12-14T22:18:54.777",
+      "updated": "2026-12-31T03:59:30.533",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00602,
+      "epss_percentile": 0.50179,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 38.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145407",
+      "aliases": [],
+      "title": "",
+      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to an unexpected process crash.",
+      "published": "2026-12-14T22:18:54.990",
+      "updated": "2026-12-31T04:00:45.007",
+      "cvss": 6.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150142",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00529,
+      "epss_percentile": 0.4605,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 38.1,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 13.0,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-142635",
       "aliases": [
         "GHSA-559m-v249-7qw2"
@@ -141174,6 +141665,53 @@
         "cvss": 7.0,
         "kev": 20,
         "epss": 0.4
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-162918",
+      "aliases": [],
+      "title": "",
+      "description": "OpenSID before 2607.0.1 exposes the PlaywrightController test-support endpoints (/playwright/artisan, /playwright/query, /playwright/select and /playwright/user) without any authentication or authorization check. The controller only verifies that ENVIRONMENT is \"development\" or \"testing\" (or that demo mode is enabled), so any remote unauthenticated attacker who can reach an instance running in such a configuration - which includes the project's Docker deployment, where CI_ENV is set to development - can invoke arbitrary Laravel Artisan commands and execute arbitrary SQL statements, including writes, against the application database. This permits disclosure and modification of all stored data (for example, user password hashes, the application key, SMTP credentials, and third-party API tokens) and execution of destructive commands such as migrate:fresh or db:wipe, resulting in a complete loss of confidentiality, integrity, and availability of the application and its database.",
+      "published": "2026-12-31T04:14:11.265Z",
+      "updated": "2026-12-31T04:14:11.265Z",
+      "cvss": 9.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "critical",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "OpenSID OpenSID"
+      ],
+      "references": [
+        "https://github.com/OpenSID/OpenSID/releases/tag/v2607.0.1",
+        "https://github.com/OpenSID/OpenSID/blob/v2607.0.0/donjo-app/controllers/PlaywrightController.php"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "laravel"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 37.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 18.4,
+        "unauth_network": 5
       },
       "ai_analysis": ""
     },
@@ -171892,6 +172430,121 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-132522",
+      "aliases": [],
+      "title": "",
+      "description": "An out-of-bounds read was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may result in the disclosure of process memory.",
+      "published": "2026-12-14T22:18:36.167",
+      "updated": "2026-12-31T04:03:11.010",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:visionos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00528,
+      "epss_percentile": 0.45993,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 8.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-145424",
+      "aliases": [],
+      "title": "",
+      "description": "A cross-origin issue was addressed with improved tracking of security origins. This issue is fixed in HomeView Software Version 27.3, Safari 27.3, iOS 27.3 and iPadOS 27.3, iPadOS 26.7.4, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. A malicious website may exfiltrate data cross-origin.",
+      "published": "2026-12-14T22:18:56.267",
+      "updated": "2026-12-31T04:09:21.330",
+      "cvss": 4.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+      "severity": "medium",
+      "cpes": [
+        "apple:safari",
+        "apple:homeview_software",
+        "apple:ipados",
+        "apple:iphone_os",
+        "apple:macos",
+        "apple:tvos",
+        "apple:visionos",
+        "apple:watchos"
+      ],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://support.apple.com/en-us/150141",
+        "https://support.apple.com/en-us/150142",
+        "https://support.apple.com/en-us/150143",
+        "https://support.apple.com/en-us/150146",
+        "https://support.apple.com/en-us/150147",
+        "https://support.apple.com/en-us/150148",
+        "https://support.apple.com/en-us/150149",
+        "https://support.apple.com/en-us/150186"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": 0.00341,
+      "epss_percentile": 0.28883,
+      "x_mentions": null,
+      "sources": [
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T04:37:35.803279+00:00",
+      "matched": [
+        "apple-webkit"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 33.7,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 8.6,
+        "unauth_network": 5,
+        "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-137905",
       "aliases": [],
       "title": "",
@@ -189531,39 +190184,35 @@
     },
     {
       "id": "CVE-2026-161312",
-      "aliases": [
-        "GHSA-c2f4-jhh5-6jxf"
-      ],
-      "title": "Forge: Prototype pollution in forge.form.serialize() via form field names",
-      "description": "### Summary\n`forge.form.serialize()` built its result object from form field names without own-property checks, so a field named `__proto__[x]` or `constructor[prototype][x]` set `x` on `Object.prototype`. Someone who can add a named input to a form that a page serializes with `forge.form` can change the page's application logic. Fixed in node-forge 1.4.5.\n\n### Details\n`forge.form.serialize(form, sep, dict)` (`lib/form.js`) turns each field name into a path, split on the separator (default `.`) and on square brackets, and walks the result object along it. `_addField()` tested `if(obj[name])` and descended with `obj = obj[name]`, which follow inherited properties, and looked up names in the `dict` argument with `in`. As a result:\n\n- `__proto__[x]`, `__proto__.x` or `a[__proto__][x]` set `x` on `Object.prototype`;\n- `constructor[prototype][x]` reached `Object.prototype` through `Object`, and `constructor[x]` set `x` on `Object`;\n- a `dict` entry mapping a name to `__proto__` did the same.\n\nWith an HTML `<input form=\"ID\" name=\"__proto__[isAdmin]\" value=\"true\">` placed anywhere on the page, the input joins the form with that ID, and after serialization every object inherits `isAdmin === \"true\"`. This needs no script execution, only the ability to add an element with a chosen name, for example through user content that a sanitizer allows to contain `<input>`.\n\n`forge.form` requires jQuery and is only part of the `forge.all` browser bundle (`lib/index.all.js`); `require('node-forge')` and `dist/forge.min.js` do not include it. This is the same class of issue as GHSA-6wvx-3r32-xmcg in `forge.http`.\n\nThe fix uses own-property checks for the result object and the `dict` argument, and ignores the rest of a field name from a `__proto__` segment on. Field names such as `constructor` or `toString` are now stored as ordinary keys of the result.\n\n### Patches\nFixed in node-forge 1.4.5.\n\n### Workarounds\nDon't use `forge.form.serialize()` on forms that can contain elements from untrusted content, or remove inputs whose names contain `__proto__`, `constructor` or `prototype` before serializing.\n\n### Related\n- CWE-1321: https://cwe.mitre.org/data/definitions/1321.html\n- HTML `form` attribute (form-associated elements): https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#attr-fae-form\n-GHSA-6wvx-3r32-xmcg / CVE-2026-118777 (prototype pollution in `forge.http` cookie handling, fixed in 1.4.1): https://github.com/digitalbazaar/forge/security/advisories/GHSA-6wvx-3r32-xmcg\n\n### Proof of concept\nOn a page that loads jQuery and the forge.all bundle:\n\n    <form id=\"profile\"><input name=\"display[name]\" value=\"alice\"></form>\n    <input form=\"profile\" type=\"hidden\" name=\"__proto__[isAdmin]\" value=\"true\">\n\n    forge.form.serialize($('#profile'));\n    ({}).isAdmin;\n    // 1.4.4 and earlier: \"true\"\n    // 1.4.5: undefined\n\nThe same happens with the names `__proto__.isAdmin` and `constructor[prototype][isAdmin]`. Regression tests are in tests/security/ghsa-c2f4-jhh5-6jxf.js.\n\n### Impact\nWeb pages that use `forge.form.serialize()` from the node-forge `forge.all` browser bundle are affected when someone else can add a named input to the serialized form, for example through HTML injection that can't run script or through user-defined field names. They can add string properties to `Object.prototype` (and `Object`), which changes checks such as `if(user.isAdmin)` on every object in the page, or replace `Object.prototype` methods and break the page. Applications that use `require('node-forge')` or `dist/forge.min.js` don't include `forge.form` and are not affected.",
-      "published": "2026-12-29T18:48:06Z",
-      "updated": "2026-12-29T18:48:10Z",
+      "aliases": [],
+      "title": "",
+      "description": "Forge, also called node-forge, is a native implementation of Transport Layer Security in JavaScript. Prior to 1.4.5, forge.form.serialize() follows inherited properties while building its result from bracketed or dotted form field names. A page using the forge.all browser bundle and jQuery can have Object.prototype or Object modified when attacker-controlled HTML contributes a field name containing proto or constructor[prototype], allowing inherited authorization-like flags or methods to be changed and page logic or availability to be affected. This issue is fixed in version 1.4.5.",
+      "published": "2026-12-28T23:18:35.640",
+      "updated": "2026-12-31T04:12:16.460",
       "cvss": 4.2,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
       "severity": "medium",
-      "cpes": [],
-      "packages": [
-        "npm:node-forge"
+      "cpes": [
+        "digitalbazaar:forge"
       ],
+      "packages": [],
       "vendor_products": [],
       "references": [
-        "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf",
-        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-161312",
         "https://github.com/digitalbazaar/forge/commit/f09d93d12d43709382d452dca5be7300fc2400ad",
         "https://github.com/digitalbazaar/forge/releases/tag/v1.4.5",
-        "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf"
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf",
+        "https://github.com/digitalbazaar/forge/security/advisories/GHSA-c2f4-jhh5-6jxf"
       ],
       "exploit_ref": false,
       "kev": false,
       "kev_date_added": "",
       "ransomware": false,
       "ssvc_exploitation": "",
-      "epss": 0.00356,
-      "epss_percentile": 0.30731,
+      "epss": 0.00538,
+      "epss_percentile": 0.46651,
       "x_mentions": null,
       "sources": [
-        "ghsa"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
