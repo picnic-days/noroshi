@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:07:28.197098+00:00",
+  "generated_at": "2026-12-31T13:37:34.525888+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -25946,6 +25946,71 @@
         "popularity": 30,
         "cvss": 17.6,
         "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-146619",
+      "aliases": [],
+      "title": "Galaxy-importer: arbitrary code execution during collection import documentation generation",
+      "description": "A flaw was found in Red Hat Ansible Automation Platform's Automation Hub. When a collection is imported, the documentation-generation step loads plugin files as Python modules, causing their module-level code to execute inside the Hub import worker before any content review or approval. A low-privileged authenticated user able to submit a collection can therefore execute arbitrary code on the Hub worker.",
+      "published": "2026-12-31T13:11:32.061Z",
+      "updated": "2026-12-31T13:17:49.193",
+      "cvss": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "severity": "high",
+      "cpes": [
+        "ansible_automation_platform:2"
+      ],
+      "packages": [],
+      "vendor_products": [
+        "Red Hat Red Hat Ansible Automation Platform 2",
+        "ansible-automation-platform-24/hub-rhel8",
+        "ansible-automation-platform-24/hub-rhel9-operator",
+        "ansible-automation-platform-25/hub-rhel8",
+        "ansible-automation-platform-25/hub-rhel9-operator",
+        "ansible-automation-platform-26/hub-rhel9",
+        "ansible-automation-platform-26/hub-rhel9-operator",
+        "ansible-automation-platform-27/hub-rhel9",
+        "ansible-automation-platform-27/hub-rhel9-operator",
+        "ansible-automation-platform-installer",
+        "automation-hub",
+        "python3.11-galaxy-importer",
+        "python3.12-galaxy-importer",
+        "python3x-galaxy-importer",
+        "python-galaxy-importer"
+      ],
+      "references": [
+        "https://access.redhat.com/security/cve/CVE-2026-146619",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2592435",
+        "https://lava.security/blog/ansible-galaxy-zero-day-breach"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T13:37:34.525888+00:00",
+      "matched": [
+        "python"
+      ],
+      "match_type": "exact",
+      "tier": 1,
+      "score": 52.6,
+      "level": "high",
+      "score_breakdown": {
+        "popularity": 30,
+        "cvss": 17.6,
+        "rce": 5
       },
       "ai_analysis": ""
     },
@@ -303200,6 +303265,56 @@
         "popularity": 14.0,
         "cvss": 4.6,
         "epss": 0.1
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-163483",
+      "aliases": [],
+      "title": "SlowBooks Pro 2026 before 2.9.2 Race Condition via create_batch_payment and create_bill_payment",
+      "description": "SlowBooks Pro 2026 before 2.9.2 contains a race condition vulnerability that allows authenticated users to over-apply payments because create_batch_payment() and create_bill_payment() check balance_due without row locks. Attackers with payment entry rights can send concurrent payment requests against the same invoice or bill on PostgreSQL deployments to drive balance_due negative and mark documents paid.",
+      "published": "2026-12-31T13:04:10.141Z",
+      "updated": "2026-12-31T13:17:58.523",
+      "cvss": 2.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "severity": "low",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "VonHoltenCodes SlowBooks-Pro-2026"
+      ],
+      "references": [
+        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/security/advisories/GHSA-rm5h-555g-vpjj",
+        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/commit/99cfc94d9ab071f08a80ede9097aeb9bb14397b0",
+        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/releases/tag/v2.9.2",
+        "https://github.com/VonHoltenCodes/SlowBooks-Pro-2026/blob/v2.9.1/app/routes/batch_payments.py#L81-L102",
+        "https://www.vulncheck.com/advisories/slowbooks-pro-2026-before-2.9.2-race-condition-via-create-batch-payment-and-create-bill-payment"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org",
+        "nvd"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T13:37:34.525888+00:00",
+      "matched": [
+        "postgresql"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 18.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 4.6
       },
       "ai_analysis": ""
     },
