@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T21:07:27.918466+00:00",
+  "generated_at": "2026-12-31T21:24:41.670962+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -156509,6 +156509,57 @@
       "ai_analysis": ""
     },
     {
+      "id": "CVE-2026-163681",
+      "aliases": [],
+      "title": "Blood before 0.0.27 Denial of Service via Quadratic Protobuf Map Decoding",
+      "description": "Blood before 0.0.27 contains an inefficient algorithmic complexity vulnerability in bproto-generated protobuf decoders for map fields that linearly scan prior entries for each key. Unauthenticated remote attackers can send a small protobuf or gRPC message with many distinct map keys to cause O(n^2) comparisons and stall server workers through CPU exhaustion.",
+      "published": "2026-12-31T21:16:14.015Z",
+      "updated": "2026-12-31T21:16:14.015Z",
+      "cvss": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "severity": "high",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "anomalyco blood"
+      ],
+      "references": [
+        "https://github.com/anomalyco/blood/security/advisories/GHSA-xh9g-vrx9-f333",
+        "https://github.com/anomalyco/blood/commit/853edb93c6361017f5f18c6174226a09def67aca",
+        "https://github.com/anomalyco/blood/releases/tag/v0.0.27",
+        "https://github.com/anomalyco/blood/blob/v0.0.26/pkg/proto/gen/generate/codec.blood#L250-L258",
+        "https://github.com/anomalyco/blood/blob/v0.0.26/pkg/proto/gen/generate/codec.blood#L394-L401",
+        "https://www.vulncheck.com/advisories/blood-before-0.0.27-denial-of-service-via-quadratic-protobuf-map-decoding"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T21:24:41.670962+00:00",
+      "matched": [
+        "protobuf"
+      ],
+      "match_type": "keyword",
+      "tier": 2,
+      "score": 36.4,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 14.0,
+        "cvss": 17.4,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-14661",
       "aliases": [],
       "title": "",
@@ -176691,6 +176742,56 @@
         "popularity": 21.0,
         "cvss": 6.2,
         "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "CVE-2026-163682",
+      "aliases": [],
+      "title": "MCP Registry 0.0.1 before 1.8.44 Namespace Takeover via Reused GitHub Login",
+      "description": "MCP Registry 0.0.1 before 1.8.44 contains an incorrect authorization vulnerability that allows attackers to take over namespaces by registering released GitHub user or organization logins. ExchangeToken() and buildPermissions() in github_at.go grant io.github.<login>/* publish rights without binding to numeric account IDs, letting attackers publish, edit, or change status of the former owner's server entries.",
+      "published": "2026-12-31T21:16:12.864Z",
+      "updated": "2026-12-31T21:16:12.864Z",
+      "cvss": 6.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [
+        "modelcontextprotocol registry"
+      ],
+      "references": [
+        "https://github.com/modelcontextprotocol/registry/security/advisories/GHSA-8p79-pvq8-5m34",
+        "https://github.com/modelcontextprotocol/registry/commit/ba835d7bdc6c983fe11ffc2a8605dea5d2cc598b",
+        "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.44",
+        "https://github.com/modelcontextprotocol/registry/blob/v1.8.43/internal/api/handlers/v0/auth/github_at.go#L144-L151",
+        "https://github.com/modelcontextprotocol/registry/blob/v1.8.43/internal/api/handlers/v0/auth/github_at.go#L391-L421",
+        "https://www.vulncheck.com/advisories/mcp-registry-0.0.1-before-1.8.44-namespace-takeover-via-reused-github-login"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "cve.org"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2026-12-31T21:24:41.670962+00:00",
+      "matched": [
+        "mcp"
+      ],
+      "match_type": "exact",
+      "tier": 2,
+      "score": 32.2,
+      "level": "medium",
+      "score_breakdown": {
+        "popularity": 20,
+        "cvss": 12.2
       },
       "ai_analysis": ""
     },
