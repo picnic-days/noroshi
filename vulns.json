@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:07:31.197319+00:00",
+  "generated_at": "2027-01-01T00:37:28.570856+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -124755,6 +124755,46 @@
       "ai_analysis": ""
     },
     {
+      "id": "OUT-openai-01MB7AAGHASVXSPJ2ZP2PPWX8S",
+      "aliases": [],
+      "title": "OpenAI: Elevated errors with ChatGPT Work and Projects",
+      "description": "OpenAI の公式ステータスページに掲載された障害",
+      "published": "2027-01-01T00:27:46Z",
+      "updated": "2026-12-31T20:09:00Z",
+      "cvss": null,
+      "cvss_vector": "",
+      "severity": "",
+      "cpes": [],
+      "packages": [],
+      "vendor_products": [],
+      "references": [
+        "https://status.openai.com"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "status:openai"
+      ],
+      "category": "outage",
+      "resolved_at": "2026-12-31T20:09:00Z",
+      "first_seen": "2027-01-01T00:37:28.570856+00:00",
+      "matched": [
+        "openai"
+      ],
+      "match_type": "status",
+      "tier": null,
+      "score": 40.0,
+      "level": "medium",
+      "score_breakdown": {},
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-132779",
       "aliases": [],
       "title": "",
@@ -148344,20 +148384,18 @@
       "aliases": [],
       "title": "",
       "description": "handleThreadReuse() in library/serverHelpers.c in uFTP before 4.2.0 has a race condition. It joins a prior data-channel worker thread only when workerData.threadHasBeenCreated == 1, but that flag is set asynchronously inside the spawned worker thread (connectionWorkerHandle() in dataChannel/dataChannel.c) after pthread_create() returns in parseCommandPasv/Epsv/Port/Eprt (ftpCommandElaborate.c). Pipelining back-to-back PASV/EPSV/PORT/EPRT commands in a single TCP segment spawns two concurrent workers for the same client slot sharing workerData.serverSsl and clientSsl; their concurrent workerCleanup(), resetWorkerData(), and SSL_free() paths (ftpData.c) double-free and use-after-free the same OpenSSL objects, crashing the daemon and corrupting the heap.",
-      "published": "2026-12-31T23:35:25.718Z",
-      "updated": "2026-12-31T23:35:25.718Z",
+      "published": "2027-01-01T00:19:42.157",
+      "updated": "2027-01-01T00:19:42.157",
       "cvss": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "severity": "high",
       "cpes": [],
       "packages": [],
-      "vendor_products": [
-        "uFTP Project uFTP"
-      ],
+      "vendor_products": [],
       "references": [
-        "https://github.com/kingk85/uFTP/security/advisories/GHSA-mr59-wr44-vcg6",
         "https://github.com/kingk85/uFTP/commit/3cceb67fe6f7aaad6ca6b90bf092b51ab220c766",
-        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0"
+        "https://github.com/kingk85/uFTP/releases/tag/v4.2.0",
+        "https://github.com/kingk85/uFTP/security/advisories/GHSA-mr59-wr44-vcg6"
       ],
       "exploit_ref": false,
       "kev": false,
@@ -148368,7 +148406,7 @@
       "epss_percentile": null,
       "x_mentions": null,
       "sources": [
-        "cve.org"
+        "nvd"
       ],
       "category": "vuln",
       "resolved_at": "",
