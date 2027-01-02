@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T11:37:24.350020+00:00",
+  "generated_at": "2027-01-02T12:07:26.113080+00:00",
   "items": [
     {
       "id": "CVE-2026-131524",
@@ -174159,6 +174159,54 @@
       "ai_analysis": ""
     },
     {
+      "id": "GHSA-xg66-4vrq-cx95",
+      "aliases": [],
+      "title": "Denial of service in vLLM video chat via unbounded fps parameter",
+      "description": "### Summary\n\nA vLLM OpenAI-compatible server serving a video-capable multimodal model accepted request-controlled `media_io_kwargs` on `/v1/chat/completions` and `/v1/responses`. The inner values were passed through to the video decoder without validation. In `DynamicVideoBackend.compute_frames_index_to_sample`, attacker-controlled `fps` set the loop count, allowing a small request to consume substantial CPU and saturate media decoding workers.\n\n### Impact\n\nBefore the fix, a client able to submit requests could use a very large `fps` with the `opencv_dynamic` backend to make the server perform many redundant iterations. Concurrent requests could saturate the media-decode pool and stall multimodal serving.\n\nThe issue affected servers serving video-capable models. An API key did not prevent the attack because any client authorized to call the endpoint could supply the decoder options.\n\n### Root cause\n\n`compute_frames_index_to_sample` used `n = int(math.floor(duration * fps))` as the number of loop iterations. `fps` could be supplied through request `media_io_kwargs.video`, and iterations beyond the source frame count still performed work even though they produced duplicate indices.\n\n### Fix\n\nStarting with vLLM 0.31.0, these HTTP endpoints reject non-empty per-request `mm_processor_kwargs` and `media_io_kwargs` by default, blocking the request-controlled decoder settings used by this report. The sampler still lacks an independent iteration cap. Enable `--trust-request-mm-kwargs` only when all API clients are trusted.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/58830.",
+      "published": "2027-01-02T11:16:14Z",
+      "updated": "2027-01-02T11:16:15Z",
+      "cvss": 5.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-xg66-4vrq-cx95"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2027-01-02T12:07:26.113080+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 25.6,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 10.6,
+        "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
       "id": "CVE-2026-59392",
       "aliases": [],
       "title": "",
@@ -178929,6 +178977,53 @@
         "popularity": 10,
         "cvss": 7.4,
         "unauth_network": 5
+      },
+      "ai_analysis": ""
+    },
+    {
+      "id": "GHSA-57v8-j3x2-943f",
+      "aliases": [],
+      "title": "Out-of-bounds device read in the GPTQ dequant/GEMM CUDA kernel via an unvalidated act-order g_idx",
+      "description": "The CUDA GPTQ dequant/GEMM kernel reads the group index for the scales and zero-points straight from the\nmodel-supplied act-order permutation g_idx and uses it to index the scales / qzeros matrices with no bounds\ncheck. A GPTQ checkpoint whose g_idx contains an out-of-range group index makes the kernel read GPU global\nmemory far outside the scales allocation. The host entry gptq_gemm performs no validation of g_idx, groups,\nor bit.\n\nLocation (the same upstream exllama kernel is vendored by both projects):\n  vLLM:   csrc/libtorch_stable/quantization/gptq/q_gemm.cu   (the read at line ~1224)\n  SGLang: sgl-kernel/csrc/gemm/gptq/gptq_kernel.cu\n\nIn gemm_half_q_half_alt_4bit_kernel (and the reconstruct_* and other bit-width paths):\n\n    int g  = g_idx[g_h + (k + tmp_k) * 2];   // g = model-supplied act-order group index, unclamped\n    half scale_f = scales[g * width + w];    // raw device read -> OOB when g >= groups\n    ... zeros[g * zero_width + z_w] ...       // same\n\nscales has `groups` rows (groups = b_gptq_qzeros.size(0)); nothing clamps g to [0, groups). The\nreconstruct_* path indexes the same way through MatrixView_half::item() (matrix_view.cuh:\n`return data[row * width + column];`, no bounds check). gptq_gemm passes the group number straight through\nto gemm_half_q_half_cuda and has no TORCH_CHECK on g_idx values, groups, or bit. The MoE and other quant\npaths in the same codebase do validate their metadata with TORCH_CHECK; this GPTQ/exllama path does not.\n\nTwo lower-severity siblings in the same entry:\n  groups == 0 -> device divide-by-zero (int groupsize = size_k / groups; at multiple sites). DoS.\n  bit == 0    -> host SIGFPE (temp_dq size = b_q_weight.size(0) * 32 / bit). DoS.\n\nImpact:\nA crafted GPTQ checkpoint (attacker controls the act-order g_idx) loaded and run on the CUDA backend causes\nthe dequant kernel to read GPU memory out of bounds. Out-of-bounds bytes flow into the dequantized weights\nand therefore into the model output (information disclosure across allocations); depending on the address,\nthe illegal access aborts the CUDA context (denial of service). Reachable by anyone who can get a victim to\nload a model - the standard untrusted-checkpoint threat model these serving stacks operate under.\n\nSuggested fix:\nAt the gptq_gemm entry, TORCH_CHECK that every g_idx value is in [0, groups), that groups > 0, and that bit\nis in {2, 3, 4, 8} (or clamp g inside the kernel). This matches the validation already present on the sibling\nMoE / quant paths.\n\n## Affected versions\n\n- Package: `vllm` (PyPI).\n- Affected versions: `>= 0.2.6, < 0.30.0`.\n- First stable patched version: `0.30.0`.\n\nThis range describes the presence of the reported `g_idx` kernel read. Through vLLM's model-file callers, that read is reachable in 0.2.6 through 0.21.0; the 0.22.0–0.29.0 callers use the ExLlama permutation path instead. PR #54809 removed the reported `g_idx` path and added a positive-group-count check.\n\nThe separate bit-width concern in the low-level `gptq_gemm` entry point was outside the scope of #54809. The existing vLLM model callers passed only 4 or 8 bits. vLLM 0.36.0 removed that entry point in [#73517](https://github.com/vllm-project/vllm/pull/73517). The first patched version above applies to the reported `g_idx` issue.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/54809.",
+      "published": "2027-01-02T11:15:36Z",
+      "updated": "2027-01-02T11:15:36Z",
+      "cvss": 6.1,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:L",
+      "severity": "medium",
+      "cpes": [],
+      "packages": [
+        "pip:vllm"
+      ],
+      "vendor_products": [
+        "vllm-project/vllm"
+      ],
+      "references": [
+        "https://github.com/vllm-project/vllm/security/advisories/GHSA-57v8-j3x2-943f"
+      ],
+      "exploit_ref": false,
+      "kev": false,
+      "kev_date_added": "",
+      "ransomware": false,
+      "ssvc_exploitation": "",
+      "epss": null,
+      "epss_percentile": null,
+      "x_mentions": null,
+      "sources": [
+        "repo-advisory"
+      ],
+      "category": "vuln",
+      "resolved_at": "",
+      "first_seen": "2027-01-02T12:07:26.113080+00:00",
+      "matched": [
+        "vllm"
+      ],
+      "match_type": "exact",
+      "tier": 3,
+      "score": 22.2,
+      "level": "low",
+      "score_breakdown": {
+        "popularity": 10,
+        "cvss": 12.2
       },
       "ai_analysis": ""
     },
